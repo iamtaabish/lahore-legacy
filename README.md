@@ -170,7 +170,7 @@ The site loads Tag Manager and pushes `virtual_page_view` on every page change, 
 - **Arrows on photo rows** for mouse users, and a **back-to-top** button on long pages (`js/ease.js`).
 
 ## Link previews
-`index.html` has Open Graph and Twitter tags pointing at `assets/og/lahore-legacy.jpg` (1200×630, Badshahi Mosque from the air, ~150 KB). If the domain changes, update the `https://lahorelegacy.com/` URLs there. WhatsApp and Facebook cache previews: a link shared before the update can keep showing the old preview for a while; use the Facebook Sharing Debugger ("Scrape again") to refresh it.
+`index.html` has Open Graph and Twitter tags pointing at `assets/og/lahore-explore.jpg` (1200×630, Badshahi Mosque from the air, ~145 KB). If the domain changes, update the `https://lahorelegacy.com/` URLs there. WhatsApp and Facebook cache previews: a link shared before the update can keep showing the old preview for a while; use the Facebook Sharing Debugger ("Scrape again") to refresh it.
 
 ## SEO
 `index.html` has keyword-rich title/description/keywords meta tags, Open Graph + Twitter cards, and two JSON-LD blocks (WebSite + an ItemList of all 24 places). `js/app.js`'s `setPageMeta()` also sets a unique `<title>` and meta description per route (place page, trail, plan, map, quiz) for browser history and sharing. `robots.txt` and `sitemap.xml` are in place.
