@@ -2977,3 +2977,11 @@ p, li, dd, .story, .lead { max-width: 72ch; }
 .ec__body { grid-area: body; padding-top: 0.6rem; }
 .week .ec__ph, .ec--compact .ec__ph { aspect-ratio: 5 / 2; }
 .notice[hidden] { display: none; }
+
+/* photo strip on place / person pages */
+.xgal { margin: 1.4rem 0 1.6rem; }
+.xgal__h { display: flex; align-items: center; gap: 0.45rem; font-size: 1.05rem; margin: 0 0 0.7rem; color: var(--dim); }
+.xgal__h svg { width: 1em; height: 1em; }
+.xgal__strip .strip__item { flex-basis: min(46%, 300px); }
+@media (max-width: 560px) { .xgal__strip .strip__item { flex-basis: 72%; } }
+.xperson + .xgal, .xperson .xgal { clear: both; }

@@ -79,7 +79,60 @@ LL.SITE_ZONE = {
   LL.ASSETS.extras["gaddafi"].gallery.push({ file: "Gaddafi Stadium during PSL 2026.jpg", caption: "Gaddafi Stadium during PSL 2026" });
   LL.ASSETS.extras["jallo"].gallery.push({ file: "Botanical Garden Jallo, Lahore 24.jpg", caption: "Botanical Garden, Jallo" });
   LL.ASSETS.extras["lahore-zoo"].gallery.push({ file: "Entrance lahore zoo.jpeg", caption: "Entrance to Lahore Zoo" });
-  LL.ASSETS.extras["madho-lal-hussain"] = { name: "Shah Hussain", gallery: [{ file: "Painting of the Punjabi Sufi saint Shah Hussain Qalandar, ca.1770.jpg", caption: "Shah Hussain, painting c. 1770" }] };
+  LL.ASSETS.extras["madho-lal-hussain"] = { name: "Shrine of Madho Lal Hussain", gallery: [{ file: "Painting of the Punjabi Sufi saint Shah Hussain Qalandar, ca.1770.jpg", caption: "Shah Hussain, painting c. 1770" }] };
+
+  /* at least three real photos for every place and person (Wikimedia Commons).
+     add() skips files a gallery already has; first:true puts a photo in front. */
+  const A = LL.ASSETS;
+  function add(key, files, opt = {}) {
+    const box = A.locations[key] || A.extras[key] || (A.extras[key] = { name: opt.name || key, gallery: [] });
+    box.gallery = box.gallery || [];
+    const have = new Set(box.gallery.map((x) => x.file));
+    const fresh = files.filter(([f]) => !have.has(f)).map(([file, caption]) => ({ file, caption }));
+    if (opt.first) box.gallery.unshift(...fresh); else box.gallery.push(...fresh);
+  }
+  /* historical sites with fewer than three */
+  add("hazuri-bagh", [["Hazuri Bagh Baradari Lahore.jpg", "The marble baradari"], ["The Hazuri Bagh - Baradari 01.jpg", "Ranjit Singh's baradari"], ["Hazuri Bagh Lahore 1847.jpg", "Hazuri Bagh in 1847, lithograph"], ["Bara Dari South facing side of the 12 Door Building July 1 2005.jpg", "The baradari, south side"]]);
+  add("delhi-gate", [["Delhi Gate Lahore Walled City.jpg", "Delhi Gate"], ["Delhi Gate, Lahore.jpg", "Delhi Gate"], ["Delhi Gate - Lahore - Pakistan.jpg", "Delhi Gate from the street"], ["Delhi darwaza lahore.jpg", "Delhi Darwaza"]]);
+  add("sunehri-masjid", [["Sunehri Masjid (The Golden Mosque).jpg", "The Golden Mosque"], ["00-Sunheri Masjid LAhore- By @ibneazhar (4).jpg", "Sunehri Masjid"], ["Sunehri Mosque Domes.jpg", "The gilded domes"]]);
+  add("nur-jahan-tomb", [["Tomb of Noor Jahan at Shahdara.jpg", "Tomb of Nur Jahan, Shahdara"], ["Tomb of Nur Jahan 1.jpg", "Tomb of Nur Jahan"], ["-Pakistan- Tomb of Queen Noor Jahan,Shahdara, Near Lahore-By @ibneazhar Sep 2016 (25).jpg", "Inside the tomb"]]);
+  add("gcu", [["Government College University, Lahore - Clock tower and main building.jpg", "Clock tower and main building"], ["Government College University, Lahore - Tower1.jpg", "The GCU tower"], ["View of Bukhari Auditorium - Government College University, Lahore.jpg", "Bukhari Auditorium"]]);
+  add("gulabi-bagh", [["Gulabi Bagh (view from the Front).JPG", "Gulabi Bagh gateway"], ["Behind view of the Gulabi Bagh (Dai Anga's Tomb).JPG", "Behind the gateway: Dai Anga's tomb"], ["The Tomb Of Dai Anga.JPG", "Tomb of Dai Anga"]]);
+  add("shah-jamal", [["Shah Jamal Mosque.JPG", "The mosque at the shrine"], ["Shah Jamal Grave.JPG", "Grave of Shah Jamal"]]);
+  /* places */
+  add("nca", [["The National College of Arts birdhouse in Istanbul Square, Lahore.jpg", "A birdhouse made by NCA students"]]);
+  add("javed-manzil", [["Allama Iqbal's residence.JPG", "Allama Iqbal's residence"], ["Arch of Javed Manzil.JPG", "An arch at Javed Manzil"]]);
+  add("liberty", [["Liberty Roundabout Fountain Lahore.jpg", "The Liberty roundabout fountain"], ["Liberty Chowk, Lahore, Time lapse.jpg", "Liberty Chowk at night"], ["Liberty Chowk, Lahore.JPG", "Liberty Chowk"]]);
+  add("mm-alam", [["MM Alam Road 1.jpg", "MM Alam Road at night"], ["Traffic jam at MM Alam Road.jpg", "Evening traffic on MM Alam Road"], ["Freddy's Cafe on M.M Alam road Lahore.jpg", "A café on MM Alam Road"]]);
+  add("anarkali", [["Street view anarkali lahore.jpg", "Anarkali at night"], ["Main gate of anar kali.jpg", "The gate of Anarkali Bazaar"], ["Anarkali Bazar, Lahore.jpg", "An old church in Anarkali Bazaar"], ["By @ibneAzhar-Mauoselum of Qutubud Din Aibak-Anarkali Bazar-Lahore-Pakistan (12).JPG", "Qutb-ud-din Aibak's tomb, in Anarkali"]]);
+  add("emporium", [["Food Court, Emporium Mall.jpg", "The food court"], ["View of pedestrian walkway in Emporium Mall.jpg", "Inside Emporium Mall"]]);
+  add("expo-centre", [["Expo Center Lahore.JPG", "Expo Centre Lahore"]]);
+  add("bagh-e-jinnah", [["Quaid-e-Azam Library in Jinnah Garden.jpg", "Quaid-e-Azam Library in the garden"], ["Ali Imran-Tennis Courts in Lawrence Gardens (Bagh-e-Jinnah) June 4 2004.jpg", "Tennis courts in the gardens"], ["Terminalia arjuna - Bagh-e-Jinnah.jpg", "An old arjun tree"]]);
+  add("safari-zoo", [["Lahore safari park.jpg", "Lahore Safari Zoo"]], { name: "Lahore Safari Zoo" });
+  add("jallo", [["Botanical Garden Jallo, Lahore 27.jpg", "Botanical Garden, Jallo"], ["Butterfly House, Botanical Garden Jallo, Lahore 19.jpg", "The Butterfly House"]]);
+  add("wagah", [["International border at Wagah - evening flag lowering ceremony.jpg", "The evening flag-lowering"], ["Taking down the flags, Wagah Border.jpg", "Taking down the flags"], ["A rsoud Flag ceremony at Wahga Border Lahore2.jpg", "Crowds at the ceremony"]]);
+  add("canal", [["Canal Road, Lahore - panoramio.jpg", "Canal Road"], ["In March 2015 the Spring start. Canal get decorated. it feels amazing. Canal Bridge Jail Road, Lahore.JPG", "The canal decorated for spring"], ["Auto-rickshaw on Canal Bank Road Lahore 2009-06.jpg", "A rickshaw on Canal Bank Road"]]);
+  add("bahria-eiffel", [["Eiffel Tower replica in Bahria Town.jpg", "The Eiffel Tower replica"], ["Eiffel Tower Bahria Town Lahore.jpg", "Eiffel Tower, Bahria Town"], ["Eiffel tower replica Lahore, Pakistan.jpg", "The replica by day"], ["View from top of Eiffel Tower, Bahria Town, Lahore.jpg", "The view from the top"]], { name: "Eiffel Tower replica, Bahria Town" });
+  add("changa-manga", [["Main Entrance Gate Forest Park Changa Manga - panoramio.jpg", "The forest park gate"], ["Lake and hanging bridge at Forest Park Changa Manga - panoramio.jpg", "Lake and hanging bridge"], ["Tram Forest Park Changa Manga - panoramio.jpg", "The forest train"]]);
+  add("miani-sahib", [["Sa'adat Hasan Manto (8325397649).jpg", "Manto's grave at Miani Sahib"]], { name: "Miani Sahib Graveyard" });
+  add("model-town-graveyard", [["Faiz Ahmed Faiz grave.jpg", "Faiz Ahmed Faiz's grave"]], { name: "Model Town Graveyard" });
+  add("mian-mir", [["Shrine of Sufi Mian Mir, Lahore.jpg", "Shrine of Mian Mir"], ["Pigeons in Shrine of Mian Mir, Lahaore.jpg", "Pigeons in the courtyard"], ["Mian-mir-tomb-ceiling.JPG", "The tomb's ceiling"]], { first: true });
+  add("madho-lal-hussain", [["Shrine of Hazrat Maddho Lal Hussain.jpg", "Shrine of Madho Lal Hussain"], ["The shrine of Hazrat Maddho Lal Hussain, Lahore.JPG", "The shrine, Baghbanpura"], ["The graves of Maddho Lal and Shah Hussein, Lahore.JPG", "The graves of Madho Lal and Shah Hussain"], ["Interior of the Maddho Lal Hussein shrine.JPG", "Inside the shrine"], ["Shrine of Hazrat Maddho Lal Hussain 1.jpg", "The shrine, Baghbanpura"]], { first: true });
+  add("bibi-pak-daman", [["Shrine of Bibi Pak Daman Front View..jpg", "The shrine, front"], ["Shrine of Bibi Pak Daman Front Door View.jpg", "The shrine door"], ["Bibi-Pak-Daman Way-Back.jpg", "The bazaar lane to the shrine"]]);
+  add("gora-kabristan", [["Gora kabristan lahore headstone sutherland bamba 1957.jpg", "Headstone of Princess Bamba Sutherland"], ["Grave of princess bamba Southerland.jpg", "Princess Bamba's grave"], ["Graves dated back from August 1935 and before.jpg", "Graves from the 1930s and earlier"]]);
+  add("safari-zoo", [["Wild-safari-lahore-12.jpg", "Lahore Safari Zoo"]]);
+  /* people: portraits first, then the places tied to them */
+  add("p-iqbal", [["Iqbal and son Javid in 1930.jpg", "With his son Javid, 1930"], ["Tomb of Allama Iqbal next to Badshahi Mosque main entrance.jpg", "His tomb beside Badshahi Mosque"], ["AllamaIqbal Tomb Night.jpg", "Iqbal's tomb at night"]]);
+  add("p-shah-hussain", [["Miniature painting of Sufi saint, Madho Lal Hussain.jpg", "Miniature of Shah Hussain"], ["Shrine of Hazrat Maddho Lal Hussain.jpg", "His shrine in Baghbanpura"], ["The graves of Maddho Lal and Shah Hussein, Lahore.JPG", "His grave beside Madho Lal"]]);
+  add("p-mian-mir", [["Shrine of Sufi Mian Mir, Lahore.jpg", "His shrine in Lahore"], ["Mian Mir Grave.jpg", "His grave"], ["Pigeons in Shrine of Mian Mir, Lahaore.jpg", "The shrine courtyard"]]);
+  add("p-ranjit-singh", [["Portrait of Maharaja Ranjit Singh (nimbate), by Kehar Singh, ca.1849.jpg", "Portrait by Kehar Singh, c. 1849"], ["Oval-shaped tondo portrait painting of Maharaja Ranjit Singh, Lucknow, Awadh, ca.1810–20 (cropped).jpg", "An early portrait, c. 1810–20"], ["Tomb (Marri) of Ranjit Singh, Lahore. 02.jpg", "His samadhi in Lahore"]]);
+  add("p-ganga-ram", [["Sir Ganga Ram Samadhi 18.jpg", "His samadhi in Lahore"], ["GPO Mall Road Lahore.jpg", "The GPO on The Mall, one of his buildings"]]);
+  add("p-faiz", [["Faiz, London 1983.jpg", "Faiz in London, 1983"], ["Pakistan monument faiz ahmed faiz statue.jpg", "A figure of Faiz at the Pakistan Monument Museum"], ["Faiz Ahmed Faiz grave.jpg", "His grave in Model Town, Lahore"]]);
+  add("p-manto", [["Sa'adat Hasan Manto (8325397649).jpg", "His gravestone at Miani Sahib"], ["Kisan Kanya 1937.jpg", "Kisan Kanya (1937), a film he wrote"]]);
+  add("p-noor-jehan", [["Noor Jehan in Zeenat.jpg", "In Zeenat (1945)"], ["Noor Jehan's gravestone.jpg", "Her grave in Lahore"]]);
+  add("p-bhagat-singh", [["Bhagat Singh 1929.jpg", "Bhagat Singh in 1929"]], { first: true });
+  add("p-bhagat-singh", [["Bhagat Singh prison photo.jpg", "In prison, late 1920s"]]);
+  add("p-wasim-akram", [["Wasim Akram.jpg", "Wasim Akram, 2007"], ["Wasim Akram 1.jpg", "Wasim Akram"], ["Wasim Akram 2.jpg", "Wasim Akram"]]);
 })();
 
 /* ---------------- places beyond the 24 heritage sites ----------------
@@ -242,7 +295,7 @@ LL.PLACES = [
     q: "Lahore Zoo, Shahrah-e-Quaid-e-Azam, Lahore", tags: ["parks", "family", "kids"],
   },
   {
-    id: "safari-zoo", kind: "park", cat: "Safari park", zone: "south",
+    id: "safari-zoo", kind: "park", cat: "Safari park", zone: "south", photo: "safari-zoo",
     name: { en: "Lahore Safari Zoo", ur: "لاہور سفاری زو" },
     about: "A large safari park on Raiwind Road, upgraded and reopened in 2024 with new attractions.",
     hint: "Here, you are the one inside the cage — the bus.",
@@ -282,7 +335,7 @@ LL.PLACES = [
     q: "Canal Road, Lahore", tags: ["spots"],
   },
   {
-    id: "bahria-eiffel", kind: "park", cat: "Famous spot", zone: "south",
+    id: "bahria-eiffel", kind: "park", cat: "Famous spot", zone: "south", photo: "bahria-eiffel",
     name: { en: "Eiffel Tower replica, Bahria Town", ur: "ایفل ٹاور، بحریہ ٹاؤن" },
     about: "Yes, Lahore has an Eiffel Tower. It's a favourite evening photo stop in Bahria Town.",
     hint: "Paris, about 6,000 km closer.",
@@ -304,7 +357,7 @@ LL.PLACES = [
 
   /* ===== GRAVEYARDS & SHRINES ===== */
   {
-    id: "miani-sahib", kind: "rest", cat: "Graveyard", zone: "mall",
+    id: "miani-sahib", kind: "rest", cat: "Graveyard", zone: "mall", photo: "miani-sahib",
     name: { en: "Miani Sahib Graveyard", ur: "قبرستان میانی صاحب" },
     about: "Lahore's oldest and largest graveyard, from the Mughal era, right in the middle of the city.",
     hint: "A great short-story writer lies here. Even the city cannot agree exactly where.",
@@ -326,7 +379,7 @@ LL.PLACES = [
     q: "Gora Kabristan, Jail Road, Lahore", tags: ["rest", "history"],
   },
   {
-    id: "model-town-graveyard", kind: "rest", cat: "Graveyard", zone: "south",
+    id: "model-town-graveyard", kind: "rest", cat: "Graveyard", zone: "south", photo: "model-town-graveyard",
     name: { en: "Model Town Graveyard", ur: "ماڈل ٹاؤن قبرستان" },
     about: "A quiet neighbourhood graveyard where some of Urdu literature's biggest names rest.",
     hint: "A poet who wrote 'Bol, ke lab azad hain tere' lies here. So does a famous literary couple.",
@@ -496,6 +549,19 @@ LL.EVENTS = [
   { id: "basant-2027", title: "Basant 2027 (Jashn-e-Baharan)", cat: "Festival", venue: "Across Lahore", zone: "walled",
     month: "2027-02", price: "free", status: "listed", access: "Not confirmed",
     about: "Lahore's kite festival returned in February 2026 after years of a ban. Whether it will be allowed in 2027 has not been announced.", source: null },
+  /* naat & mehfil — religious nights; dates follow the Islamic calendar */
+  { id: "shab-e-meraj-2027", title: "Shab-e-Meraj: mehfil-e-naat & prayers", cat: "Naat & mehfil", venue: "Mosques across Lahore", zone: "walled", photo: "wazir-khan-mosque",
+    start: "2027-01-05", moon: true, price: "free", status: "listed", access: "Not confirmed",
+    about: "On the night of 27 Rajab, mosques across Lahore hold mehfil-e-naat, Quran recitation and special prayers. Expected on the night of 5 January 2027 — the exact night depends on the moon.", source: "https://en.dailypakistan.com.pk/09-Dec-2026/when-is-rajab-1448-in-pakistan-moon-sighting-set-for-december-10" },
+  { id: "shab-e-barat-2027", title: "Shab-e-Barat: mahafil-e-naat & qirat", cat: "Naat & mehfil", venue: "Badshahi Mosque & mosques across Lahore", zone: "walled", site: "badshahi-mosque",
+    start: "2027-01-23", moon: true, price: "free", status: "listed", access: "Not confirmed",
+    about: "On the 15th night of Sha'ban, the Punjab Auqaf Department usually arranges mahafil-e-qirat, hamd-o-naat and durood-o-salam in Lahore's mosques. Expected on the night of 23 January 2027, by moon sighting.", source: "https://www.thenews.com.pk/print/1047667-shab-e-barat-observed-with-religious-spirit" },
+  { id: "shabina-qadr-2027", title: "Laylatul Qadr: Mehfil-e-Shabina at Badshahi Mosque", cat: "Naat & mehfil", venue: "Badshahi Mosque", zone: "walled", site: "badshahi-mosque",
+    month: "2027-03", moon: true, price: "free", status: "listed", access: "Not confirmed",
+    about: "On the 27th night of Ramadan, a Mehfil-e-Shabina and a special collective prayer are held at Badshahi Mosque under the Punjab Auqaf Department. Ramadan 2027 is expected to begin around 8–9 February, so this night should fall in early March.", source: "https://www.app.com.pk/?p=967386" },
+  { id: "mawlid-2027", title: "Eid Milad-un-Nabi ﷺ: Mawlid conference & mehfil-e-milad", cat: "Naat & mehfil", venue: "Minar-e-Pakistan (Greater Iqbal Park)", zone: "walled", site: "minar-e-pakistan",
+    month: "2027-08", moon: true, price: "free", status: "listed", access: "Not confirmed",
+    about: "On the night of 11–12 Rabi ul Awwal, Minhaj-ul-Quran has for decades held its International Mawlid-un-Nabi Conference at Minar-e-Pakistan, with naat and speeches, while mehfil-e-milad gatherings fill mosques and streets across the city. Expected in mid-August 2027; the 2027 conference has not been announced yet.", source: "https://www.minhaj.org/english/Lahore/tid/77/The-Annual-International-Mawlid-Conference.html" },
   /* past */
   { id: "basant-2026", title: "Basant 2026", cat: "Festival", venue: "Across Lahore", zone: "walled",
     start: "2026-02-06", end: "2026-02-08", price: "free", status: "verified", access: "Not confirmed",

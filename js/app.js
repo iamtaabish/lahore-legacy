@@ -747,8 +747,8 @@
 
     const strip = $("#strip");
     const photos = LL.Photos.candidates(id, 500);
-    // only two photos up front; the rest stay for the visit (or the full page)
-    photos.slice(0, 2).forEach((g, i) => {
+    // three photos up front; the rest stay for the visit (or the full page)
+    photos.slice(0, 3).forEach((g, i) => {
       const b = document.createElement("button");
       b.className = "strip__item";
       b.setAttribute("aria-label", cap(g));
@@ -757,8 +757,8 @@
       b.addEventListener("click", () => lightbox(id, i));
       strip.appendChild(b);
     });
-    if (photos.length > 2) strip.insertAdjacentHTML("beforeend", `<a class="strip__item strip__more" href="#/learn/${id}"><span class="strip__veil">${ico("eye")}<b>+${photos.length - 2}</b><small>more views — best seen in person</small></span></a>`);
-    if (photos[2]) { const m = media(id, { width: 330, start: 2, label: false }); m.classList.add("strip__blur"); strip.lastElementChild.prepend(m); }
+    if (photos.length > 3) strip.insertAdjacentHTML("beforeend", `<a class="strip__item strip__more" href="#/learn/${id}"><span class="strip__veil">${ico("eye")}<b>+${photos.length - 3}</b><small>more views — best seen in person</small></span></a>`);
+    if (photos[3]) { const m = media(id, { width: 330, start: 3, label: false }); m.classList.add("strip__blur"); strip.lastElementChild.prepend(m); }
 
     $("#share-place").addEventListener("click", () => shareText(s.name.en, `${s.name.en} — ${s.line.en}\n${t("directions")}: ${maps(s.name.en + ", Lahore")}`, location.href));
     beenBox(id);

@@ -12,7 +12,7 @@
 window.LL = window.LL || {};
 
 LL.City = (function () {
-  const { esc, media } = LL.UI;
+  const { esc, media, cap, lightbox } = LL.UI;
   const $ = (s, r = document) => r.querySelector(s);
   const site = (id) => LL.SITES.find((s) => s.id === id);
   const place = (id) => LL.PLACES.find((p) => p.id === id);
@@ -46,6 +46,37 @@ LL.City = (function () {
       if (!hasPhoto(k)) return;
       const m = media(k, { width: +box.dataset.w || 500, start: +box.dataset.start || 0, eager: box.hasAttribute("data-eager") });
       box.appendChild(m);
+    });
+  }
+  /* a row of real photos: gallery items from..from+n, each opens full size */
+  function gallery(key, from = 1, n = 3, more) {
+    const total = hasPhoto(key) ? LL.Photos.candidates(key, 500).length : 0;
+    if (total < 2) return "";
+    const start = total > n ? from : Math.min(from, Math.max(0, total - n));
+    const shown = Math.min(n, total - start);
+    const extra = more && total > start + shown ? total - start - shown : 0;
+    return `<section class="xgal"><h2 class="xgal__h">${ico("eye")} Photos</h2>
+      <div class="strip xgal__strip" data-xgal="${esc(key)}" data-from="${start}" data-n="${shown}">${extra ? `<a class="strip__item strip__more" href="${more}"><span class="strip__veil">${ico("eye")}<b>+${extra}</b><small>more photos</small></span></a>` : ""}</div></section>`;
+  }
+  function fillGalleries(el) {
+    el.querySelectorAll("[data-xgal]").forEach((box) => {
+      const key = box.dataset.xgal, from = +box.dataset.from, n = +box.dataset.n;
+      const list = LL.Photos.candidates(key, 500);
+      const moreTile = box.querySelector(".strip__more");
+      for (let i = from; i < from + n; i++) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "strip__item";
+        b.setAttribute("aria-label", cap(list[i]) || "Photo");
+        b.appendChild(media(key, { width: 500, start: i, label: false }));
+        if (cap(list[i])) b.insertAdjacentHTML("beforeend", `<span>${esc(cap(list[i]))}</span>`);
+        b.addEventListener("click", () => lightbox(key, i));
+        box.insertBefore(b, moreTile);
+        // a file that will not load makes the resolver fall through to the next one:
+        // drop that tile instead of showing a repeat
+        const want = list[i];
+        LL.Photos.resolve(key, 500, i).then((got) => { if (!got || (got.url !== want.url && got.url !== want.alt)) b.remove(); });
+      }
+      if (moreTile && list[from + n]) { const m = media(key, { width: 330, start: from + n, label: false }); m.classList.add("strip__blur"); moreTile.prepend(m); }
     });
   }
   const href = (it) => it.kind ? `#/place/${it.id}` : `#/site/${it.id}`;
@@ -99,8 +130,9 @@ LL.City = (function () {
   const isPast = (e) => !e.daily && e.weekly == null && nextDate(e) === null;
   function when(e) {
     if (e.daily || e.weekly != null) return e.time;
-    if (e.start) { const s = D(e.start); return e.end ? `${fmt(s, { day: "numeric", month: "short" })} – ${fmt(D(e.end))}` : fmt(s); }
-    if (e.month) return `${fmt(D(e.month + "-01"), { month: "long", year: "numeric" })} · dates TBA`;
+    const moon = e.moon ? " · expected, by moon sighting" : "";
+    if (e.start) { const s = D(e.start); return (e.end ? `${fmt(s, { day: "numeric", month: "short" })} – ${fmt(D(e.end))}` : fmt(s)) + moon; }
+    if (e.month) return `${fmt(D(e.month + "-01"), { month: "long", year: "numeric" })} · ${e.moon ? "expected, by moon sighting" : "dates TBA"}`;
     return "Date TBA";
   }
   const STATUS = {
@@ -111,7 +143,7 @@ LL.City = (function () {
     const nd = nextDate(e), st = STATUS[e.status];
     const d = nd && !e.daily && e.weekly == null ? nd : e.start ? D(e.start) : null;
     const link = e.place ? `#/place/${e.place}` : e.site ? `#/site/${e.site}` : null;
-    const ph = e.place ? (place(e.place) || {}).photo : e.site || "day";
+    const ph = e.photo || (e.place ? (place(e.place) || {}).photo : e.site) || "day";
     return `<article class="ec${opt.compact ? " ec--compact" : ""}">
       <div class="ec__ph" data-xph="${esc(ph || "day")}" data-w="500">${art(e.title, "flag")}</div>
       <div class="ec__date">${d ? `<b>${d.getDate()}</b><span>${fmt(d, { month: "short" })}</span>` : e.weekly != null || e.daily ? `<b>${ico("clock")}</b><span>${e.daily ? "Daily" : "Weekly"}</span>` : `<b>?</b><span>TBA</span>`}</div>
@@ -294,6 +326,7 @@ LL.City = (function () {
           <p class="eyebrow">${esc(p.cat)} · ${esc(LL.ZONES[p.zone].en)}</p><h1>${esc(p.name.en)}</h1><p class="xplace__ur" lang="ur" dir="rtl">${esc(p.name.ur)}</p></div></header>
       <div class="wrap-narrow xplace__body">
         <p class="teaser">${esc(p.about)}</p>
+        ${gallery(p.photo, 1, 3, `#/placeall/${p.id}`)}
         <div class="mystery"><span class="mystery__ico">${ico("eye")}</span><div><small>A clue before you go</small><p>${esc(p.hint)}</p></div></div>
         ${info(p)}
         <div class="actions"><a class="btn btn--gold btn--sm" href="${maps(p.q)}" target="_blank" rel="noopener">${ico("pin")} Directions ↗</a>
@@ -306,6 +339,7 @@ LL.City = (function () {
         <a class="reveal-link" href="#/placeall/${p.id}">Show all information →</a>
       </div></article>`;
     photo($("#main"));
+    fillGalleries($("#main"));
   }
   function placeAll(id) {
     const p = place(id);
@@ -316,6 +350,7 @@ LL.City = (function () {
       <div class="wrap-narrow learn__body">
         <div class="xall__ph" data-xph="${esc(p.photo || "")}" data-w="960">${art(p.name.en)}</div>
         <section class="learn__section"><h2 class="learn__h2">The full story</h2><p>${esc(p.more)}</p></section>
+        ${gallery(p.photo, 1, 99)}
         ${p.notable ? `<section class="learn__section"><h2 class="learn__h2">Notable names</h2><ul class="xlist">${p.notable.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>` : ""}
         ${who.length ? `<section class="learn__section"><h2 class="learn__h2">People linked to this place</h2><div class="pgrid pgrid--sm">${who.map(personCard).join("")}</div></section>` : ""}
         <section class="learn__section"><h2 class="learn__h2">Before you go</h2>${info(p)}<ul class="xlist">${p.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
@@ -324,6 +359,7 @@ LL.City = (function () {
         <div class="learn__back-cta"><a class="btn btn--gold" href="${maps(p.q)}" target="_blank" rel="noopener">${ico("pin")} Directions ↗</a></div>
       </div>`);
     photo($("#main"));
+    fillGalleries($("#main"));
   }
   function nearby(p) {
     const list = LL.PLACES.filter((x) => x.id !== p.id && x.zone === p.zone).slice(0, 4);
@@ -346,19 +382,24 @@ LL.City = (function () {
       <div class="xperson__card"><div class="xperson__ph" data-xph="${esc(p.photo || "")}" data-w="960">${art(p.name.en)}</div>
         <div><p class="eyebrow">${esc(p.role)} · ${esc(p.years)}</p><h1>${esc(p.name.en)}</h1><p class="xplace__ur" lang="ur" dir="rtl">${esc(p.name.ur)}</p></div></div>
       <p class="teaser">${esc(p.about)}</p>
+      ${gallery(p.photo, 1, 3, `#/personall/${p.id}`)}
       <div class="mystery"><span class="mystery__ico">${ico("eye")}</span><div><small>Did you know?</small><p>${esc(p.hint)}</p></div></div>
       ${m.length ? `<section class="block"><h2>Find ${esc(p.name.en.split(" (")[0])} in Lahore</h2><div class="xgrid xgrid--4">${m.map((x) => card(x)).join("")}</div></section>` : ""}
       <a class="reveal-link" href="#/personall/${p.id}">Read the full life story →</a>
     </article>`;
     photo($("#main"));
+    fillGalleries($("#main"));
   }
   function personAll(id) {
     const p = person(id);
     if (!p) { location.hash = "#/explore/people"; return; }
     $("#main").innerHTML = page({ back: `#/person/${p.id}`, backLabel: p.name.en, eyebrow: `${p.role} · ${p.years}`, title: p.name.en, ur: p.name.ur }, `
-      <div class="wrap-narrow learn__body"><section class="learn__section"><h2 class="learn__h2">Life & legacy</h2><p>${esc(p.more)}</p></section>
+      <div class="wrap-narrow learn__body">${p.photo ? `<div class="xall__ph" data-xph="${esc(p.photo)}" data-w="960">${art(p.name.en)}</div>` : ""}<section class="learn__section"><h2 class="learn__h2">Life & legacy</h2><p>${esc(p.more)}</p></section>
+      ${gallery(p.photo, 1, 99)}
       ${meet(p).length ? `<section class="learn__section"><h2 class="learn__h2">Places connected to them</h2><ul class="xlist">${meet(p).map((x) => `<li><a href="${href(x)}">${esc(x.name.en)}</a></li>`).join("")}</ul></section>` : ""}
       <p class="hint">Written from published biographies. Spotted a mistake? <a href="/chat">Tell our guide</a>.</p></div>`);
+    photo($("#main"));
+    fillGalleries($("#main"));
   }
 
   /* ---------------- events page ---------------- */
