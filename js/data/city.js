@@ -1,5 +1,5 @@
 /* =========================================================================
-   LAHORE UNVEILED — THE WIDER CITY
+   LAHORE EXPLORE — THE WIDER CITY
    Modern places, parks & famous spots, food near heritage, personalities,
    graveyards & shrines, and cultural events.
    Checked December 2026. Anything not confirmed by an organiser or venue
@@ -11,10 +11,10 @@
 window.LL = window.LL || {};
 
 LL.BRAND = {
-  name: "Lahore Unveiled",
+  name: "Lahore Explore",
   first: "Lahore",
-  second: "Unveiled",
-  ur: "دریافتِ لاہور",
+  second: "Explore",
+  ur: "لاہور کی سیر",
   tagline: "Every side of Lahore — history, modern life, parks, people and events.",
   checked: "13 December 2026",
 };
@@ -52,7 +52,34 @@ LL.SITE_ZONE = {
     "lahore-zoo": g("Lahore Zoo", [["Lahore Zoo1.jpg", "Lahore Zoo"], ["Lahore Zoo (15070956614).jpg", "Lahore Zoo"]]),
     "shah-jamal": g("Shrine of Shah Jamal", [["Shah Jamal Shrine.JPG", "Shrine of Shah Jamal"], ["Shah Jamal Shrine 1.JPG", "Shrine of Shah Jamal"]]),
     "mian-mir": g("Shrine of Mian Mir", [["Mian Mir Grave.jpg", "Grave of Hazrat Mian Mir"]]),
+    "anarkali": g("Anarkali Bazaar", [["Inside view of anarkali bazar.jpg", "Inside Anarkali Bazaar"]]),
+    "bibi-pak-daman": g("Bibi Pak Daman", [["B Bi Pak Daman June5 2004 (6).jpg", "Bibi Pak Daman"]]),
+    "changa-manga": g("Changa Manga Forest", [["Changa Manga Forest.jpg", "Changa Manga Forest"]]),
+    "gora-kabristan": g("Gora Kabristan", [["Gora Qabristan Lahore.jpg", "Gora Kabristan, Jail Road"]]),
+    "expo-centre": g("Expo Centre Lahore", [["Lahore Expo Centre.jpg", "Expo Centre Lahore"]]),
+    "canal": g("Lahore Canal", [["LahoreCanalPunjabUniversity.jpg", "The canal by Punjab University"]]),
+    "mm-alam": g("MM Alam Road", [["MM Alam Road 4.jpg", "MM Alam Road"]]),
+    "wagah": g("Wagah Border Ceremony", [["Wagah border ceremony2.jpg", "The flag ceremony at Wagah"]]),
+    "fort-road": g("Fort Road Food Street", [["Food Street Lahore.jpg", "Fort Road Food Street"], ["Night View of Badshahi Mosque from Lahore Fort Food Street.jpg", "The mosque from Food Street at night"]]),
+    "p-iqbal": g("Allama Muhammad Iqbal", [["Muhammad Iqbal in 1931.jpg", "Allama Iqbal in 1931"]]),
+    "p-shah-hussain": g("Shah Hussain", [["Painting of the Punjabi Sufi saint Shah Hussain Qalandar, ca.1770.jpg", "Shah Hussain, painting c. 1770"]]),
+    "p-mian-mir": g("Hazrat Mian Mir", [["Painting of the Sufi saint Mian Mir, commissioned by Dara Shikoh, ca.1635 (detail).jpg", "Mian Mir, painting c. 1635"]]),
+    "p-ranjit-singh": g("Maharaja Ranjit Singh", [["Maharaj Ranjit Singh.jpg", "Maharaja Ranjit Singh"]]),
+    "p-ganga-ram": g("Sir Ganga Ram", [["Sir Ganga Ram.jpg", "Sir Ganga Ram"]]),
+    "p-faiz": g("Faiz Ahmed Faiz", [["Faiz Ahmed Faiz (cropped).jpg", "Faiz Ahmed Faiz"]]),
+    "p-manto": g("Saadat Hasan Manto", [["Saadat Hasan Manto.jpg", "Saadat Hasan Manto"]]),
+    "p-noor-jehan": g("Noor Jehan", [["Humjoli 1946.jpg", "Noor Jehan in Humjoli (1946)"]]),
+    "p-bhagat-singh": g("Bhagat Singh", [["Lahore conspiracy case poster 9th Oct 193o jindal sunam 12x9 copy (cropped).jpg", "Bhagat Singh"]]),
+    "p-bapsi-sidhwa": g("Bapsi Sidhwa", [["Bapsi sidhwa 2008.jpg", "Bapsi Sidhwa, 2008"]]),
+    "p-wasim-akram": g("Wasim Akram", [["Wasim-akram-gesf-2018-7878.jpg", "Wasim Akram, 2018"]]),
   });
+  LL.ASSETS.extras["tollinton"].gallery.unshift({ file: "Tollington market, Mall Road, Lahore, Pakistan.jpg", caption: "Tollinton Market, The Mall" });
+  LL.ASSETS.extras["jilani-park"].gallery.unshift({ file: "Jilani Park (Race Course Park) Lahore - panoramio.jpg", caption: "Jilani Park" });
+  LL.ASSETS.extras["packages-mall"].gallery.unshift({ file: "Packages Mall, Lahore 4.jpg", caption: "Packages Mall" });
+  LL.ASSETS.extras["gaddafi"].gallery.push({ file: "Gaddafi Stadium during PSL 2026.jpg", caption: "Gaddafi Stadium during PSL 2026" });
+  LL.ASSETS.extras["jallo"].gallery.push({ file: "Botanical Garden Jallo, Lahore 24.jpg", caption: "Botanical Garden, Jallo" });
+  LL.ASSETS.extras["lahore-zoo"].gallery.push({ file: "Entrance lahore zoo.jpeg", caption: "Entrance to Lahore Zoo" });
+  LL.ASSETS.extras["madho-lal-hussain"] = { name: "Shah Hussain", gallery: [{ file: "Painting of the Punjabi Sufi saint Shah Hussain Qalandar, ca.1770.jpg", caption: "Shah Hussain, painting c. 1770" }] };
 })();
 
 /* ---------------- places beyond the 24 heritage sites ----------------
@@ -113,7 +140,7 @@ LL.PLACES = [
     q: "Liberty Market, Gulberg III, Lahore", tags: ["shopping", "food"],
   },
   {
-    id: "mm-alam", kind: "modern", cat: "Cafés & dining", zone: "gulberg",
+    id: "mm-alam", kind: "modern", cat: "Cafés & dining", zone: "gulberg", photo: "mm-alam",
     name: { en: "MM Alam Road", ur: "ایم ایم عالم روڈ" },
     about: "Lahore's restaurant row in Gulberg — cafés, dessert bars and fine dining side by side.",
     hint: "Named after a fighter pilot. Now it fights over the best brunch.",
@@ -123,7 +150,7 @@ LL.PLACES = [
     q: "MM Alam Road, Gulberg, Lahore", tags: ["food", "nightlife"],
   },
   {
-    id: "anarkali", kind: "modern", cat: "Old bazaar", zone: "mall",
+    id: "anarkali", kind: "modern", cat: "Old bazaar", zone: "mall", photo: "anarkali",
     name: { en: "Anarkali Bazaar", ur: "انارکلی بازار" },
     about: "One of the oldest surviving bazaars in South Asia, named after the legend of Anarkali.",
     hint: "Old Anarkali feeds you. New Anarkali dresses you.",
@@ -163,7 +190,7 @@ LL.PLACES = [
     q: "Gaddafi Stadium, Lahore", tags: ["sports", "events"],
   },
   {
-    id: "expo-centre", kind: "modern", cat: "Exhibition venue", zone: "south",
+    id: "expo-centre", kind: "modern", cat: "Exhibition venue", zone: "south", photo: "expo-centre",
     name: { en: "Expo Centre Lahore", ur: "ایکسپو سینٹر لاہور" },
     about: "The city's biggest exhibition halls — the Lahore International Book Fair is held here.",
     hint: "In January, the whole city seems to come here for books.",
@@ -235,7 +262,7 @@ LL.PLACES = [
     q: "Jallo Park, Lahore", tags: ["parks", "family", "kids"],
   },
   {
-    id: "wagah", kind: "park", cat: "Famous spot", zone: "east",
+    id: "wagah", kind: "park", cat: "Famous spot", zone: "east", photo: "wagah",
     name: { en: "Wagah Border Ceremony", ur: "واہگہ بارڈر پریڈ" },
     about: "Every evening before sunset, soldiers of two countries lower their flags in a loud, stamping ceremony.",
     hint: "Watch the boots. Then watch the crowd on the other side.",
@@ -245,7 +272,7 @@ LL.PLACES = [
     q: "Wagah Border, Lahore", tags: ["spots", "history"],
   },
   {
-    id: "canal", kind: "park", cat: "Famous spot", zone: "gulberg",
+    id: "canal", kind: "park", cat: "Famous spot", zone: "gulberg", photo: "canal",
     name: { en: "Lahore Canal", ur: "لاہور نہر" },
     about: "The green ribbon through the city — a tree-lined drive that lights up on national days.",
     hint: "On 14 August, the floats on the water tell a story. Each year a new one.",
@@ -265,7 +292,7 @@ LL.PLACES = [
     q: "Eiffel Tower, Bahria Town, Lahore", tags: ["spots", "family"],
   },
   {
-    id: "changa-manga", kind: "park", cat: "Forest · day trip", zone: "out",
+    id: "changa-manga", kind: "park", cat: "Forest · day trip", zone: "out", photo: "changa-manga",
     name: { en: "Changa Manga Forest", ur: "چھانگا مانگا جنگل" },
     about: "One of the oldest planted forests in the world, a drive south-west of Lahore, with a little forest train.",
     hint: "Every tree here was planted by hand — in the 1860s.",
@@ -288,7 +315,7 @@ LL.PLACES = [
     q: "Miani Sahib Graveyard, Lahore", tags: ["rest", "people"],
   },
   {
-    id: "gora-kabristan", kind: "rest", cat: "Christian cemetery", zone: "mall",
+    id: "gora-kabristan", kind: "rest", cat: "Christian cemetery", zone: "mall", photo: "gora-kabristan",
     name: { en: "Gora Kabristan", ur: "گورا قبرستان" },
     about: "A colonial-era Christian cemetery on Jail Road with Victorian headstones and surprising stories.",
     hint: "A princess of the last Sikh king's family rests among British soldiers.",
@@ -332,7 +359,7 @@ LL.PLACES = [
     q: "Shah Jamal Shrine, Lahore", tags: ["rest", "spiritual", "music"],
   },
   {
-    id: "madho-lal-hussain", kind: "rest", cat: "Sufi shrine", zone: "east",
+    id: "madho-lal-hussain", kind: "rest", cat: "Sufi shrine", zone: "east", photo: "madho-lal-hussain",
     name: { en: "Shrine of Madho Lal Hussain", ur: "مزار مادھو لال حسین" },
     about: "Resting place of Shah Hussain, the 16th-century Punjabi Sufi poet, near Shalimar Gardens.",
     hint: "Once a year, thousands of lamps are lit here. The festival is named after them.",
@@ -343,7 +370,7 @@ LL.PLACES = [
     q: "Madho Lal Hussain Shrine, Baghbanpura, Lahore", tags: ["rest", "spiritual", "music"],
   },
   {
-    id: "bibi-pak-daman", kind: "rest", cat: "Shrine & graveyard", zone: "mall",
+    id: "bibi-pak-daman", kind: "rest", cat: "Shrine & graveyard", zone: "mall", photo: "bibi-pak-daman",
     name: { en: "Bibi Pak Daman", ur: "بی بی پاک دامن" },
     about: "One of Lahore's oldest shrines, dedicated to six holy women, hidden in the lanes near Garhi Shahu.",
     hint: "Six women, one shrine, and centuries of devotion in a quiet lane.",
@@ -358,12 +385,12 @@ LL.PLACES = [
 /* ---------------- food near historical places ----------------
    Prices: coming soon (we only publish prices we have checked). */
 LL.FOOD = [
-  { id: "haveli-restaurant", name: "Haveli Restaurant", near: ["badshahi-mosque", "lahore-fort"], where: "Fort Road Food Street", known: "Rooftop dining facing Badshahi Mosque", hours: "Listed 1 pm–1 am (weekends from 9 am) — confirm" },
-  { id: "coocos-den", name: "Cooco's Den", near: ["badshahi-mosque", "lahore-fort"], where: "Fort Road Food Street", known: "Old haveli turned rooftop restaurant, full of paintings", hours: "Listed noon–1 am — confirm" },
-  { id: "andaaz", name: "Andaaz", near: ["badshahi-mosque", "lahore-fort"], where: "Fort Road Food Street", known: "Rooftop views and karahi", hours: "Confirm locally" },
-  { id: "phajja", name: "Phajja Siri Paye", near: ["badshahi-mosque", "hazuri-bagh"], where: "Heera Mandi, behind Badshahi Mosque", known: "Legendary siri paye breakfast", hours: "Early morning — confirm" },
+  { id: "haveli-restaurant", photo: "fort-road", name: "Haveli Restaurant", near: ["badshahi-mosque", "lahore-fort"], where: "Fort Road Food Street", known: "Rooftop dining facing Badshahi Mosque", hours: "Listed 1 pm–1 am (weekends from 9 am) — confirm" },
+  { id: "coocos-den", photo: "fort-road", name: "Cooco's Den", near: ["badshahi-mosque", "lahore-fort"], where: "Fort Road Food Street", known: "Old haveli turned rooftop restaurant, full of paintings", hours: "Listed noon–1 am — confirm" },
+  { id: "andaaz", photo: "fort-road", name: "Andaaz", near: ["badshahi-mosque", "lahore-fort"], where: "Fort Road Food Street", known: "Rooftop views and karahi", hours: "Confirm locally" },
+  { id: "phajja", photo: "fort-road", name: "Phajja Siri Paye", near: ["badshahi-mosque", "hazuri-bagh"], where: "Heera Mandi, behind Badshahi Mosque", known: "Legendary siri paye breakfast", hours: "Early morning — confirm" },
   { id: "gawalmandi", name: "Gawalmandi Food Street", near: ["data-darbar", "wazir-khan-mosque"], where: "Gawalmandi, near the Walled City", known: "Traditional Lahori street food in an old-city setting", hours: "Evenings — confirm" },
-  { id: "old-anarkali", name: "Old Anarkali Food Street", near: ["anarkali-tomb", "lahore-museum", "gcu"], where: "Old Anarkali", known: "Lahori classics: nihari, chanay, kulfi", hours: "Evenings — confirm" },
+  { id: "old-anarkali", photo: "anarkali", name: "Old Anarkali Food Street", near: ["anarkali-tomb", "lahore-museum", "gcu"], where: "Old Anarkali", known: "Lahori classics: nihari, chanay, kulfi", hours: "Evenings — confirm" },
   { id: "pak-tea-house-food", name: "Pak Tea House", near: ["lahore-museum", "gcu"], where: "The Mall, Neela Gumbad", known: "Tea and snacks in a historic writers' café", hours: "Confirm locally" },
   { id: "delhi-gate-street", name: "Delhi Gate street food", near: ["delhi-gate", "shahi-hammam", "wazir-khan-mosque"], where: "Inside Delhi Gate, Walled City", known: "Halwa puri, lassi and sweets along the Royal Trail", hours: "Mornings best" },
   { id: "lakshmi-chowk", name: "Lakshmi Chowk", near: ["railway-station", "minar-e-pakistan"], where: "McLeod Road", known: "A food crossroads famous for karahi and late-night eating", hours: "Late evening" },
@@ -372,7 +399,7 @@ LL.FOOD = [
 /* ---------------- personalities ----------------
    place: links to a page on this site where you can "meet" them in Lahore */
 LL.PEOPLE = [
-  { id: "iqbal", name: { en: "Allama Muhammad Iqbal", ur: "علامہ محمد اقبال" }, years: "1877–1938", role: "Poet-philosopher", photo: "iqbal-tomb",
+  { id: "iqbal", name: { en: "Allama Muhammad Iqbal", ur: "علامہ محمد اقبال" }, years: "1877–1938", role: "Poet-philosopher", photo: "p-iqbal",
     about: "The poet who dreamed of Pakistan. He lived his last years in Lahore and is buried beside Badshahi Mosque.",
     hint: "The rooms where he spent his last years are still kept for visitors.",
     more: "Born in Sialkot, Iqbal studied at Government College Lahore and later in Cambridge, Heidelberg and Munich. His Urdu and Persian poetry — Bang-e-Dara, Bal-e-Jibril, Asrar-e-Khudi — shaped Muslim thought in South Asia, and his 1930 Allahabad address is remembered as the first call for a separate Muslim homeland. He died at Javed Manzil, Lahore, in 1938 and is buried at Hazuri Bagh.",
@@ -382,47 +409,47 @@ LL.PEOPLE = [
     hint: "He wrote one of the oldest books on Sufism in Persian — in Lahore.",
     more: "Ali bin Usman Hujwiri came to Lahore from Ghazni around 1039 and stayed until his death. His book Kashf al-Mahjub ('Unveiling of the Hidden') is one of the earliest treatises on Sufism in Persian. His shrine, Data Darbar, is the most visited shrine in Pakistan, and Lahore is still called Data ki Nagri, the city of Data.",
     places: [["site", "data-darbar"]] },
-  { id: "shah-hussain", name: { en: "Shah Hussain", ur: "شاہ حسین" }, years: "1538–1599", role: "Punjabi Sufi poet",
+  { id: "shah-hussain", name: { en: "Shah Hussain", ur: "شاہ حسین" }, years: "1538–1599", role: "Punjabi Sufi poet", photo: "p-shah-hussain",
     about: "The poet of Punjabi kafis — songs of longing still sung by qawwals and folk singers.",
     hint: "The lamps of Mela Chiraghan are lit for him.",
     more: "Shah Hussain was born in Lahore and became one of the first great poets of Punjabi Sufi verse, writing short kafis about love, longing and the self. He is buried at Baghbanpura beside his disciple Madho Lal, and his annual urs, Mela Chiraghan, fills the area with lamps and music.",
     places: [["place", "madho-lal-hussain"], ["site", "shalimar-gardens"]] },
-  { id: "mian-mir", name: { en: "Hazrat Mian Mir", ur: "حضرت میاں میر" }, years: "c. 1550–1635", role: "Sufi saint",
+  { id: "mian-mir", name: { en: "Hazrat Mian Mir", ur: "حضرت میاں میر" }, years: "c. 1550–1635", role: "Sufi saint", photo: "p-mian-mir",
     about: "A Sufi of Lahore honoured by Mughal princes and in Sikh tradition alike.",
     hint: "A Mughal crown prince called himself his student.",
     more: "Mian Mir was a Qadiri Sufi who lived simply in Lahore and was the spiritual master of Prince Dara Shikoh. Sikh tradition says he laid the foundation stone of the Harmandir Sahib in Amritsar. His shrine draws visitors of different faiths.",
     places: [["place", "mian-mir"]] },
-  { id: "ranjit-singh", name: { en: "Maharaja Ranjit Singh", ur: "مہاراجہ رنجیت سنگھ" }, years: "1780–1839", role: "Founder of the Sikh Empire", photo: "ranjit-samadhi",
+  { id: "ranjit-singh", name: { en: "Maharaja Ranjit Singh", ur: "مہاراجہ رنجیت سنگھ" }, years: "1780–1839", role: "Founder of the Sikh Empire", photo: "p-ranjit-singh",
     about: "The 'Lion of Punjab', who ruled a vast empire from Lahore Fort for forty years.",
     hint: "The Koh-i-Noor diamond was once kept in his fort's treasury.",
     more: "Ranjit Singh took Lahore in 1799 and made it the capital of the Sikh Empire, which stretched from the Khyber Pass to Kashmir. He held the Koh-i-Noor diamond, rebuilt parts of Lahore Fort and the city walls, and is commemorated by his samadhi between the Fort and Badshahi Mosque.",
     places: [["site", "ranjit-samadhi"], ["site", "lahore-fort"], ["place", "gora-kabristan"]] },
-  { id: "ganga-ram", name: { en: "Sir Ganga Ram", ur: "سر گنگا رام" }, years: "1851–1927", role: "Engineer & philanthropist", photo: "lahore-museum",
+  { id: "ganga-ram", name: { en: "Sir Ganga Ram", ur: "سر گنگا رام" }, years: "1851–1927", role: "Engineer & philanthropist", photo: "p-ganga-ram",
     about: "Often called the father of modern Lahore — he designed many of The Mall's landmark buildings.",
     hint: "Count the buildings on The Mall he designed. You'll need two hands.",
     more: "Ganga Ram was a civil engineer whose buildings define colonial Lahore: the General Post Office, the Lahore Museum, the Mayo School of Arts (now NCA), Hailey College of Commerce and more. He also founded the Sir Ganga Ram Hospital, which still serves the city. Writer Saadat Hasan Manto wrote a famous story about his statue in 1947.",
     places: [["site", "lahore-museum"], ["place", "nca"]] },
-  { id: "faiz", name: { en: "Faiz Ahmed Faiz", ur: "فیض احمد فیض" }, years: "1911–1984", role: "Poet", photo: "alhamra",
+  { id: "faiz", name: { en: "Faiz Ahmed Faiz", ur: "فیض احمد فیض" }, years: "1911–1984", role: "Poet", photo: "p-faiz",
     about: "The most loved Urdu poet of the 20th century, whose verses became songs of protest and love.",
     hint: "Every February, Alhamra fills up for three days in his name.",
     more: "Faiz studied at Government College Lahore, edited The Pakistan Times, and was jailed for his politics — some of his best poems were written in prison. Collections like Naqsh-e-Faryadi and Dast-e-Saba made him the voice of hope and resistance. He was nominated for the Nobel Prize and is buried in the Model Town graveyard. The Faiz Festival at Alhamra celebrates him every year.",
     places: [["place", "model-town-graveyard"], ["place", "alhamra"], ["place", "pak-tea-house"]] },
-  { id: "manto", name: { en: "Saadat Hasan Manto", ur: "سعادت حسن منٹو" }, years: "1912–1955", role: "Short-story writer",
+  { id: "manto", name: { en: "Saadat Hasan Manto", ur: "سعادت حسن منٹو" }, years: "1912–1955", role: "Short-story writer", photo: "p-manto",
     about: "The fearless storyteller of Partition, who moved to Lahore in 1948 and wrote some of his greatest stories here.",
     hint: "He wrote his own epitaph months before he died.",
     more: "Manto moved from Bombay to Lahore in 1948. His Partition stories — Toba Tek Singh, Thanda Gosht, Khol Do — were so frank that he was tried for obscenity several times. He lived on Lakshmi Mansions off The Mall and died in Lahore in 1955. He is buried in Miani Sahib.",
     places: [["place", "miani-sahib"], ["place", "pak-tea-house"]] },
-  { id: "noor-jehan", name: { en: "Madam Noor Jehan", ur: "ملکہ ترنم نور جہاں" }, years: "1926–2000", role: "Singer & actress",
+  { id: "noor-jehan", name: { en: "Madam Noor Jehan", ur: "ملکہ ترنم نور جہاں" }, years: "1926–2000", role: "Singer & actress", photo: "p-noor-jehan",
     about: "Malika-e-Tarannum, the Queen of Melody — the voice of Pakistani film music for half a century.",
     hint: "Lahore's film studios were her home for half a century.",
     more: "Born in Kasur, Noor Jehan became a film star in Bombay before moving to Pakistan in 1947 and settling in Lahore, the centre of the film industry (Lollywood). She sang thousands of songs in Urdu and Punjabi, and her 1965 war songs are still remembered. She died in Karachi in 2000.",
     places: [] },
-  { id: "bhagat-singh", name: { en: "Bhagat Singh", ur: "بھگت سنگھ" }, years: "1907–1931", role: "Revolutionary",
+  { id: "bhagat-singh", name: { en: "Bhagat Singh", ur: "بھگت سنگھ" }, years: "1907–1931", role: "Revolutionary", photo: "p-bhagat-singh",
     about: "The young revolutionary who studied and was executed in Lahore, and became a hero across Punjab.",
     hint: "He was hanged at 23. The jail is gone; a chowk remembers him.",
     more: "Bhagat Singh studied at the National College in Lahore and became a leading figure in the armed struggle against British rule. He was hanged at Lahore Central Jail on 23 March 1931 with Rajguru and Sukhdev. The jail was later demolished; the area is now Shadman, and the chowk at the site is linked to his memory.",
     places: [] },
-  { id: "chughtai", name: { en: "Abdur Rahman Chughtai", ur: "عبدالرحمٰن چغتائی" }, years: "1897–1975", role: "Painter",
+  { id: "chughtai", name: { en: "Abdur Rahman Chughtai", ur: "عبدالرحمٰن چغتائی" }, years: "1897–1975", role: "Painter", photo: "lahore-museum",
     about: "The painter who gave Pakistan its own art style, born inside Lahore's Walled City.",
     hint: "Look at the old Pakistani stamps. You've probably already seen his work.",
     more: "Born in Lahore's Walled City, Chughtai developed a flowing, Mughal-and-Persian-inspired style and became Pakistan's first major modern painter. He designed some of Pakistan's early postage stamps, and a museum of his work is kept in Lahore.",
@@ -432,12 +459,12 @@ LL.PEOPLE = [
     hint: "Their house had a name. Writers still talk about evenings there.",
     more: "Ashfaq Ahmed wrote stories and plays and became famous for his TV talks, Zavia. Bano Qudsia's novel Raja Gidh is a classic of Urdu fiction. They lived in Model Town in a house called Dastan Sarai, and are buried side by side in the Model Town graveyard.",
     places: [["place", "model-town-graveyard"]] },
-  { id: "bapsi-sidhwa", name: { en: "Bapsi Sidhwa", ur: "باپسی سدھوا" }, years: "1938–2024", role: "Novelist",
+  { id: "bapsi-sidhwa", name: { en: "Bapsi Sidhwa", ur: "باپسی سدھوا" }, years: "1938–2024", role: "Novelist", photo: "p-bapsi-sidhwa",
     about: "The Lahore novelist whose 'Ice Candy Man' showed Partition through a child's eyes.",
     hint: "A famous film director turned her Lahore novel into a film called 'Earth'.",
     more: "Bapsi Sidhwa grew up in Lahore's Parsi community. Her novel Ice Candy Man (Cracking India) tells the story of Partition in Lahore through a young Parsi girl, and was filmed by Deepa Mehta as Earth (1998). Her other novels include The Crow Eaters. She died in 2024.",
     places: [] },
-  { id: "wasim-akram", name: { en: "Wasim Akram", ur: "وسیم اکرم" }, years: "b. 1966", role: "Cricketer", photo: "gaddafi",
+  { id: "wasim-akram", name: { en: "Wasim Akram", ur: "وسیم اکرم" }, years: "b. 1966", role: "Cricketer", photo: "p-wasim-akram",
     about: "The Sultan of Swing — born in Lahore, and one of the greatest fast bowlers ever.",
     hint: "Two balls in a World Cup final are still replayed in Lahore's tea stalls.",
     more: "Born in Lahore, Wasim Akram played for Pakistan from 1984 to 2003 and took over 900 international wickets. His two wickets in a row in the 1992 World Cup final helped Pakistan win the cup. He is widely regarded as one of the best left-arm fast bowlers in history.",

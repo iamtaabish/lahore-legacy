@@ -72,8 +72,9 @@ LL.City = (function () {
   }
   function foodCard(f) {
     const near = f.near.map(site).filter(Boolean);
+    const ph = f.photo || (near[0] && near[0].id);
     return `<div class="fc">
-      <span class="fc__ico">${ico("cash")}</span>
+      <span class="fc__ph" data-xph="${esc(ph || "")}">${art(f.name, "cash")}${!f.photo && near[0] ? `<small class="fc__phnote">Near ${esc(near[0].name.en)}</small>` : ""}</span>
       <b>${esc(f.name)}</b>
       <span class="fc__where">${ico("pin")} ${esc(f.where)}</span>
       <p>${esc(f.known)}</p>
@@ -110,7 +111,9 @@ LL.City = (function () {
     const nd = nextDate(e), st = STATUS[e.status];
     const d = nd && !e.daily && e.weekly == null ? nd : e.start ? D(e.start) : null;
     const link = e.place ? `#/place/${e.place}` : e.site ? `#/site/${e.site}` : null;
+    const ph = e.place ? (place(e.place) || {}).photo : e.site || "day";
     return `<article class="ec${opt.compact ? " ec--compact" : ""}">
+      <div class="ec__ph" data-xph="${esc(ph || "day")}" data-w="500">${art(e.title, "flag")}</div>
       <div class="ec__date">${d ? `<b>${d.getDate()}</b><span>${fmt(d, { month: "short" })}</span>` : e.weekly != null || e.daily ? `<b>${ico("clock")}</b><span>${e.daily ? "Daily" : "Weekly"}</span>` : `<b>?</b><span>TBA</span>`}</div>
       <div class="ec__body">
         <span class="ec__cat">${esc(e.cat)}</span>
@@ -394,6 +397,7 @@ LL.City = (function () {
       });
       $("#enone").hidden = [...els.children].some((c) => !c.hidden);
     };
+    photo($("#main"));
     ["#ef-date", "#ef-cat", "#ef-price", "#ef-venue", "#ef-access"].forEach((s) => $(s).addEventListener("change", f));
     if (past) $("#ef-date").disabled = true;
   }
@@ -531,6 +535,7 @@ LL.City = (function () {
       </section>`).join("")}
       ${evs.length ? `<section class="vday"><h3>On during your visit</h3><div class="elist">${evs.map((e) => eventCard(e, { compact: true })).join("")}</div></section>` : ""}
       <p class="hint">Times are estimates. Fees as last checked (${esc(LL.BRAND.checked)}) — confirm at the gate.</p>`;
+    photo(out);
   }
 
   /* ---------------- search across the whole city ---------------- */

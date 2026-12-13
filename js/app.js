@@ -1,5 +1,5 @@
 /* =========================================================================
-   LAHORE UNVEILED — APP (router + pages)
+   LAHORE EXPLORE — APP (router + pages)
    Routes:  #/            home: two paths (plan a visit / virtual tour) + places
             #/site/<id>   one place, ~1 minute
             #/tour[/<id>] virtual tour, full screen, place by place
@@ -120,7 +120,7 @@
         <div class="hero__photo" id="hero-photo"></div>
         <div class="hero__media-cap" id="hero-cap"><span id="hero-cap-text"></span><button class="hero__vbtn" id="hero-vbtn" hidden aria-label="Pause video">❚❚</button></div>
         <div class="hero__inner">
-          <p class="eyebrow">${esc(LL.BRAND.name)} · <span lang="ur">${esc(LL.BRAND.ur)}</span></p>
+          <p class="eyebrow">${esc(LL.BRAND.name)}<span lang="ur"> · ${esc(LL.BRAND.ur)}</span></p>
           <h1>All of Lahore, <em>one discovery at a time.</em></h1>
           <p class="hero__lead">Lahore's history, modern life, parks, people and events are scattered across a hundred pages. We bring them together — and keep a few secrets for when you get there.</p>
           <div class="search" role="search">
@@ -206,22 +206,30 @@
     const heroBox = $("#hero-photo"), vbtn = $("#hero-vbtn");
     if (vbtn) vbtn.hidden = true;
     let si = 0;
+    // slides fetch their photo only just before they are shown, not all 30+ at once
+    const heroW = innerWidth > 900 ? 1280 : 960;
     const hSlides = LL.SITES.map((s, i) => {
       const div = document.createElement("div");
       div.className = "slide" + (i === 0 ? " is-on" : "");
-      const img = media(s.id, { width: 1400 });
-      if (i > 2) img.loading = "lazy";
-      div.appendChild(img);
       heroBox.appendChild(div);
-      return { el: div, s };
+      return { el: div, s, m: null };
     });
+    const fill = (i) => { const x = hSlides[i % hSlides.length]; if (!x.m) { x.m = media(x.s.id, { width: heroW, eager: i === 0 }); x.el.appendChild(x.m); } return x.m; };
+    fill(0); fill(1);
     function cinemaGo(n) {
       hSlides[si].el.classList.remove("is-on");
       si = ((n % hSlides.length) + hSlides.length) % hSlides.length;
       hSlides[si].el.classList.add("is-on");
+      fill(si + 1);
     }
-    cinemaGo(0);
-    const cinemaT = setInterval(() => cinemaGo(si + 1), 1800);
+    const cinemaT = setInterval(() => {
+      if (document.hidden) return;
+      for (let k = 1; k <= 3; k++) {
+        const m = fill(si + k);
+        if (m.classList.contains("is-ready")) { cinemaGo(si + k); return; }
+        if (!m.classList.contains("is-placeholder")) return;
+      }
+    }, 1800);
     LL.Motion.parallax(heroBox);
 
     LL.City.wireHome(main());
@@ -263,7 +271,7 @@
       const name = $("#cert-name").value.trim();
       LL.Progress.setName(name);
       const cv = await LL.Share.certificate(name);
-      LL.Share.deliver(cv, "lahore-unveiled-certificate.png", t("certTitle"));
+      LL.Share.deliver(cv, "lahore-explore-certificate.png", t("certTitle"));
     });
     return () => { clearInterval(cinemaT); stopRows(); };
   }
@@ -586,7 +594,7 @@
       setTimeout(() => LL.FX && LL.FX.confetti && LL.FX.confetti(), 400);
       $("#persona-share").addEventListener("click", async () => {
         const title = pick(res.title), monument = siteData ? siteData.name.en : winner;
-        const text = `I'm "${title}" (${monument}) according to the Lahore Unveiled quiz!`;
+        const text = `I'm "${title}" (${monument}) according to the Lahore Explore quiz!`;
         if (navigator.share) { try { await navigator.share({ title: "Lahore Personality Quiz", text, url: location.href }); } catch(e) {} }
         else { try { await navigator.clipboard.writeText(text); toast("Copied!"); } catch(e) {} }
       });
@@ -1539,7 +1547,7 @@
   }
   function sharePlan(p, stops) {
     const url = location.href.split("#")[0] + `#/plan/${p.id}`;
-    const text = `${p.title.en} (Lahore Unveiled)\n${stops.map((s, i) => `${i + 1}. ${s.name.en}${s.time ? " · " + s.time : ""}`).join("\n")}\n\n${t("routeAll")}: ${routeUrl(stops)}`;
+    const text = `${p.title.en} (Lahore Explore)\n${stops.map((s, i) => `${i + 1}. ${s.name.en}${s.time ? " · " + s.time : ""}`).join("\n")}\n\n${t("routeAll")}: ${routeUrl(stops)}`;
     shareText(p.title.en, text, url);
   }
 
@@ -1622,21 +1630,21 @@
 
   /* a distinct <title> and meta description per route — small SEO/sharing win
      even though the site is a single hash-routed page for crawlers */
-  const DEFAULT_TITLE = "Lahore Unveiled — Everything Lahore: Historical & Modern Places, Parks, Events, People & Visit Plans";
+  const DEFAULT_TITLE = "Lahore Explore — Everything Lahore: Historical & Modern Places, Parks, Events, People & Visit Plans";
   const DEFAULT_DESC = "A free guide to all of Lahore: 30+ historical places, modern spots, parks, graveyards and shrines, personalities, cultural events and a visit planner by time and budget. English and Urdu.";
   function setPageMeta(r) {
     const metaDesc = document.querySelector('meta[name="description"]');
     const set = (title, desc) => { document.title = title; if (metaDesc && desc) metaDesc.setAttribute("content", desc); };
     const ct = LL.City.title(r); if (ct) return set(ct[0], ct[1]);
-    if (r.page === "site") { const s = site(r.param); if (s) return set(`${s.name.en} — Visiting Times, Tickets & History | Lahore Unveiled`, `${s.name.en}, Lahore: ${s.line.en} Visiting times, tickets and what to see, from Lahore Unveiled's free city guide.`); }
-    if (r.page === "trail") return set("Royal Trail in 360° — Walk Through the Walled City | Lahore Unveiled", "Walk the Royal Trail in 360°, from Delhi Gate to Wazir Khan's square, across Lahore's Walled City.");
-    if (r.page === "plan") return set("Plan a Visit to Lahore's Heritage Sites | Lahore Unveiled", "Ready-made tour plans for Lahore's heritage sites, from 2 hours to a full day, with directions and tips.");
-    if (r.page === "map") return set("Map of Lahore's Heritage Sites | Lahore Unveiled", "An interactive map of Lahore's 24 heritage places, sorted by what's nearest you.");
-    if (r.page === "quiz") return set("Lahore Heritage Quiz — How Well Do You Know Lahore? | Lahore Unveiled", "A 60-second quiz on Lahore's heritage. Answer what you can, then share your score.");
-    if (r.page === "learn") { const s = site(r.param); if (s) return set(`${s.name.en} — Full History, Facts & Story | Lahore Unveiled`, `Deep read: the full story, key facts, what to look for, photo spots and historical comparison for ${s.name.en}, Lahore.`); }
-    if (r.page === "myths") return set("Myth or Truth? — Lahore Heritage Facts & Legends | Lahore Unveiled", "15 claims about Lahore's heritage — test yourself on myths, truths and legends.");
-    if (r.page === "persona") return set("Which Lahore Monument Are You? — Personality Quiz | Lahore Unveiled", "Take a 7-question quiz to discover which Lahore monument matches your personality.");
-    if (r.page === "1947") return set("Lahore 1947 — Stories from the Partition | Lahore Unveiled", "Three quiet stories from 1947: personal accounts from the year Lahore became two cities.");
+    if (r.page === "site") { const s = site(r.param); if (s) return set(`${s.name.en} — Visiting Times, Tickets & History | Lahore Explore`, `${s.name.en}, Lahore: ${s.line.en} Visiting times, tickets and what to see, from Lahore Explore's free city guide.`); }
+    if (r.page === "trail") return set("Royal Trail in 360° — Walk Through the Walled City | Lahore Explore", "Walk the Royal Trail in 360°, from Delhi Gate to Wazir Khan's square, across Lahore's Walled City.");
+    if (r.page === "plan") return set("Plan a Visit to Lahore's Heritage Sites | Lahore Explore", "Ready-made tour plans for Lahore's heritage sites, from 2 hours to a full day, with directions and tips.");
+    if (r.page === "map") return set("Map of Lahore's Heritage Sites | Lahore Explore", "An interactive map of Lahore's 24 heritage places, sorted by what's nearest you.");
+    if (r.page === "quiz") return set("Lahore Heritage Quiz — How Well Do You Know Lahore? | Lahore Explore", "A 60-second quiz on Lahore's heritage. Answer what you can, then share your score.");
+    if (r.page === "learn") { const s = site(r.param); if (s) return set(`${s.name.en} — Full History, Facts & Story | Lahore Explore`, `Deep read: the full story, key facts, what to look for, photo spots and historical comparison for ${s.name.en}, Lahore.`); }
+    if (r.page === "myths") return set("Myth or Truth? — Lahore Heritage Facts & Legends | Lahore Explore", "15 claims about Lahore's heritage — test yourself on myths, truths and legends.");
+    if (r.page === "persona") return set("Which Lahore Monument Are You? — Personality Quiz | Lahore Explore", "Take a 7-question quiz to discover which Lahore monument matches your personality.");
+    if (r.page === "1947") return set("Lahore 1947 — Stories from the Partition | Lahore Explore", "Three quiet stories from 1947: personal accounts from the year Lahore became two cities.");
     set(DEFAULT_TITLE, DEFAULT_DESC);
   }
 
@@ -1691,7 +1699,7 @@
 
     overlay.innerHTML =
       '<div class="ll-intro__globe-wrap"><div class="ll-intro__sphere" aria-hidden="true">' + facesHTML + '</div></div>' +
-      '<div class="ll-intro__copy"><div class="ll-intro__brand">Lahore Unveiled</div></div>' +
+      '<div class="ll-intro__copy"><div class="ll-intro__brand">Lahore Explore</div></div>' +
       '<div class="ll-intro__tap">tap to enter ›</div>';
     document.body.appendChild(overlay);
 

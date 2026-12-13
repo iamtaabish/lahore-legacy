@@ -1,6 +1,6 @@
 {
-  "name": "Lahore Unveiled",
-  "short_name": "Lahore Unveiled",
+  "name": "Lahore Explore",
+  "short_name": "Lahore Explore",
   "description": "Everything Lahore: historical and modern places, parks, people, events and a visit planner.",
   "start_url": "./#/",
   "scope": "./",

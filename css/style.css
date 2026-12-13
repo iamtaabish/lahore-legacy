@@ -2681,7 +2681,7 @@ p, li, dd, .story, .lead { max-width: 72ch; }
 }
 
 /* =========================================================================
-   LAHORE UNVEILED — the wider city
+   LAHORE EXPLORE — the wider city
    ========================================================================= */
 .soon { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--kashi); background: rgba(31, 90, 120, 0.1); border: 1px dashed rgba(31, 90, 120, 0.45); border-radius: 99px; padding: 0.05rem 0.55rem; vertical-align: middle; }
 .hero__lead { max-width: 34em; color: var(--dim); font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.55; margin: -0.4rem 0 1.1rem; }
@@ -2948,3 +2948,32 @@ p, li, dd, .story, .lead { max-width: 72ch; }
 .xc__ph .media, .pc__ph .media, .xplace__ph .media, .xperson__ph .media, .xall__ph .media { transition: opacity 0.5s var(--ease); }
 .notice { display: block; }
 .notice > .ico { display: inline-block; vertical-align: -3px; margin: 0 0.4rem 0 0; }
+/* forms never wider than their column */
+.xbar--ev label, .vform label, .weekend__form label { min-width: 0; }
+.xbar select, .vform select, .vform input[type="date"], .weekend__form select { width: 100%; min-width: 0; max-width: 100%; }
+.visit { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .visit { grid-template-columns: minmax(320px, 420px) minmax(0, 1fr); } }
+@media (max-width: 520px) { .xbar--ev { grid-template-columns: 1fr 1fr; } }
+/* a failed hero photo falls back to the dark backdrop, never to text over the headline */
+.hero__photo .noimg, .site__photo .noimg { display: none; }
+
+/* photos on food and event cards */
+.fc { padding-top: 0; overflow: hidden; }
+.fc__ph { position: relative; display: block; margin: 0 -1.05rem 0.5rem; aspect-ratio: 16 / 9; overflow: hidden; background: var(--walnut); }
+.fc__ph .media { position: absolute; inset: 0; z-index: 1; }
+.fc__ph .media:not(.is-ready) { opacity: 0; }
+.fc__ph .is-placeholder { display: none; }
+.fc__ph img { width: 100%; height: 100%; object-fit: cover; }
+.fc__ph .xart__mark { font-size: 2.2rem; margin: 0; }
+.fc__phnote { position: absolute; z-index: 2; left: 8px; bottom: 8px; font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 99px; background: rgba(20, 10, 4, 0.7); color: #F7EEDC; }
+.ec { grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: "ph ph" "date body"; padding-top: 0; overflow: hidden; }
+.ec__ph { grid-area: ph; position: relative; margin: 0 -1rem; aspect-ratio: 21 / 9; overflow: hidden; background: var(--walnut); }
+.ec__ph .media { position: absolute; inset: 0; z-index: 1; }
+.ec__ph .media:not(.is-ready) { opacity: 0; }
+.ec__ph .is-placeholder { display: none; }
+.ec__ph img { width: 100%; height: 100%; object-fit: cover; }
+.ec__ph .xart__mark { font-size: 2rem; margin: 0; }
+.ec__date { grid-area: date; margin-top: -26px; position: relative; z-index: 2; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); }
+.ec__body { grid-area: body; padding-top: 0.6rem; }
+.week .ec__ph, .ec--compact .ec__ph { aspect-ratio: 5 / 2; }
+.notice[hidden] { display: none; }
