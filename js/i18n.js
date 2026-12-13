@@ -64,7 +64,7 @@ LL.I18N = (function () {
     playAgain: "Play again",
     best: "Best",
     resultLine: (r, t) => `${r} correct out of ${t}`,
-    shareText: (r, t) => `I got ${r}/${t} on the Lahore Legacy quiz. How well do you know Lahore?`,
+    shareText: (r, t) => `I got ${r}/${t} on the Lahore Unveiled quiz. How well do you know Lahore?`,
     tourEyebrow: (i, n) => `Virtual tour · ${i} of ${n}`,
     tourStart: "Start the tour",
     fullStory: "Full story, timings & tickets",

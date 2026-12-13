@@ -1,5 +1,5 @@
 /* =========================================================================
-   LAHORE LEGACY — APP (router + pages)
+   LAHORE UNVEILED — APP (router + pages)
    Routes:  #/            home: two paths (plan a visit / virtual tour) + places
             #/site/<id>   one place, ~1 minute
             #/tour[/<id>] virtual tour, full screen, place by place
@@ -85,8 +85,8 @@
 
   /* ---------------- header ---------------- */
   function header() {
-    [["places", "#/"], ["plan", "#/plan"], ["me", "#/me"]].forEach(([k]) => {
-      const a = $(`#nav-${k}`); if (a) a.innerHTML = `${ico(k)}<span>${t(k)}</span>`;
+    [["places", "Explore"], ["plan", "Plan"], ["events", "Events"], ["me", null]].forEach(([k, label]) => {
+      const a = $(`#nav-${k}`); if (a) a.innerHTML = `${ico(k === "events" ? "flag" : k)}<span>${label || t(k)}</span>`;
     });
     const chatNav = $("#nav-chat"); if (chatNav) chatNav.innerHTML = `${ico("chat")}<span>Chat</span>`;
     $("#footer-lang").textContent = "";
@@ -98,7 +98,8 @@
     $("#progress-pill").classList.toggle("pill--near-rank", pct > 80 && !!rk.next);
     const ft = $("#footer-text"); if (ft) ft.textContent = t("footer");
     const r = route();
-    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("is-active", a.dataset.r === (r.page === "site" ? "home" : r.page)));
+    const navOf = { site: "home", learn: "home", explore: "home", place: "home", placeall: "home", person: "home", personall: "home", visit: "plan" };
+    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("is-active", a.dataset.r === (navOf[r.page] || r.page)));
   }
 
   /* ---------------- home ---------------- */
@@ -119,15 +120,17 @@
         <div class="hero__photo" id="hero-photo"></div>
         <div class="hero__media-cap" id="hero-cap"><span id="hero-cap-text"></span><button class="hero__vbtn" id="hero-vbtn" hidden aria-label="Pause video">❚❚</button></div>
         <div class="hero__inner">
-          <p class="eyebrow">${t("heroEyebrow")}</p>
-          <h1>${t("heroTitle")}</h1>
+          <p class="eyebrow">${esc(LL.BRAND.name)} · <span lang="ur">${esc(LL.BRAND.ur)}</span></p>
+          <h1>All of Lahore, <em>one discovery at a time.</em></h1>
+          <p class="hero__lead">Lahore's history, modern life, parks, people and events are scattered across a hundred pages. We bring them together — and keep a few secrets for when you get there.</p>
           <div class="search" role="search">
             <span class="search__icon">${ico("search")}</span>
-            <input id="q" type="search" autocomplete="off" placeholder="${t("searchPh", TOTAL())}" aria-label="${t("searchPh", TOTAL())}">
+            <input id="q" type="search" autocomplete="off" placeholder="Search places, people, events — try &quot;Faiz&quot; or &quot;park&quot;" aria-label="Search Lahore">
             <div class="search__results" id="results" hidden></div>
           </div>
           <div class="hero-dock">
-            <a class="dock-btn" href="#/plan">${ico("plan")} ${t("actPlan")}</a>
+            <a class="dock-btn dock-btn--main" href="#/explore">${ico("search")} Explore Lahore</a>
+            <a class="dock-btn" href="#/visit">${ico("plan")} Plan a Visit</a>
           </div>
           <a class="hero__cue" href="#explore" aria-label="${t("cue")}"><span>${t("cue")}</span><i></i></a>
         </div>
@@ -150,25 +153,13 @@
       <div class="marquee" id="marquee"></div>
 
       <section class="glance wrap" id="explore">
-        <div><b data-count="${TOTAL()}">${TOTAL()}</b><span>${t("glPlaces")}</span></div>
-        <div><b data-count="${LL.PLANS.length}">${LL.PLANS.length}</b><span>${t("glPlans")}</span></div>
-        <div><b data-count="${LL.AREAS.length}">${LL.AREAS.length}</b><span>${t("glAreas")}</span></div>
+        <div><b data-count="${TOTAL()}">${TOTAL()}</b><span>historical places</span></div>
+        <div><b data-count="${LL.PLACES.length}">${LL.PLACES.length}</b><span>modern places, parks & shrines</span></div>
+        <div><b data-count="${LL.PEOPLE.length}">${LL.PEOPLE.length}</b><span>personalities</span></div>
+        <div><b data-count="${LL.EVENTS.length}">${LL.EVENTS.length}</b><span>events tracked</span></div>
       </section>
 
-      <section class="all-sites wrap" id="all-sites">
-        <div class="all-sites__group">
-          <h3 class="all-sites__area rv">Must Visit <small>Top picks</small></h3>
-          <div class="sites-grid" data-ids="badshahi-mosque,lahore-fort,wazir-khan-mosque,minar-e-pakistan,shalimar-gardens,data-darbar,jahangir-tomb,shahi-hammam"></div>
-        </div>
-        ${LL.AREAS.map((a) => {
-          const areaSites = LL.SITES.filter((s) => s.area === a.id);
-          if (!areaSites.length) return "";
-          return `<div class="all-sites__group">
-            <h3 class="all-sites__area rv">${esc(a.name.en)} <small>${t("placesCount", areaSites.length)}</small></h3>
-            <div class="sites-grid" data-ids="${areaSites.map((s) => s.id).join(",")}"></div>
-          </div>`;
-        }).join("")}
-      </section>
+      ${LL.City.homeSections()}
 
       ${stamps >= CERT_AT ? `<section class="wrap"><div class="band band--cert">
         <div><p class="eyebrow">✓ ${stamps}/${TOTAL()}</p><h2>${t("certTitle")}</h2><p>${t("certLead")}</p></div>
@@ -233,10 +224,7 @@
     const cinemaT = setInterval(() => cinemaGo(si + 1), 1800);
     LL.Motion.parallax(heroBox);
 
-    // swipe rows
-    main().querySelectorAll(".sites-grid").forEach((row) => {
-      row.dataset.ids.split(",").forEach((id) => { const s = site(id); if (s) row.appendChild(homeCard(s)); });
-    });
+    LL.City.wireHome(main());
     LL.Ease && LL.Ease.rowArrows(main());
     LL.Delight.marquee($("#marquee"), LL.SITES.map((x) => esc(x.name.en)));
     const stopRows = LL.Delight.rows(main());
@@ -260,13 +248,14 @@
       }).filter((x) => x.score).sort((a, b) => b.score - a.score).slice(0, 6).map((x) => x.s);
     };
     const drawRes = () => {
-      const list = find(q.value);
+      const list = find(q.value), more = LL.City.search(q.value).slice(0, Math.max(3, 8 - list.length));
       res.hidden = !q.value.trim();
-      res.innerHTML = list.length ? list.map((s) => `<a class="sr-item" href="#/site/${s.id}" data-ph="${s.id}"><span><b>${esc(s.name.en)}</b><small>${esc((area(s.area) || { name: { en: "" } }).name.en)} · ${esc(s.era.en)}</small></span></a>`).join("") : `<p class="sr-none">${t("noResults")}</p>`;
+      res.innerHTML = list.length || more.length ? list.map((s) => `<a class="sr-item" href="#/site/${s.id}" data-ph="${s.id}"><span><b>${esc(s.name.en)}</b><small>${esc((area(s.area) || { name: { en: "" } }).name.en)} · ${esc(s.era.en)}</small></span></a>`).join("")
+        + more.map((h) => `<a class="sr-item" href="${h.href}"${h.ph && (LL.ASSETS.extras[h.ph] || LL.ASSETS.locations[h.ph]) ? ` data-ph="${esc(h.ph)}"` : ""}><span><b>${esc(h.name)}</b><small>${esc(h.sub)}</small></span></a>`).join("") : `<p class="sr-none">${t("noResults")}</p>`;
       res.querySelectorAll("[data-ph]").forEach((el) => { const m = media(el.dataset.ph, { width: 330 }); m.classList.add("sr-ph"); el.prepend(m); });
     };
     q.addEventListener("input", drawRes);
-    q.addEventListener("keydown", (e) => { if (e.key === "Enter") { const f = find(q.value)[0]; if (f) go(`#/site/${f.id}`); } if (e.key === "Escape") { q.value = ""; drawRes(); } });
+    q.addEventListener("keydown", (e) => { if (e.key === "Enter") { const f = find(q.value)[0], g = LL.City.search(q.value)[0]; if (f) go(`#/site/${f.id}`); else if (g) go(g.href); } if (e.key === "Escape") { q.value = ""; drawRes(); } });
 
     const form = $("#cert-form");
     if (form) form.addEventListener("submit", async (e) => {
@@ -274,7 +263,7 @@
       const name = $("#cert-name").value.trim();
       LL.Progress.setName(name);
       const cv = await LL.Share.certificate(name);
-      LL.Share.deliver(cv, "lahore-legacy-certificate.png", t("certTitle"));
+      LL.Share.deliver(cv, "lahore-unveiled-certificate.png", t("certTitle"));
     });
     return () => { clearInterval(cinemaT); stopRows(); };
   }
@@ -317,24 +306,6 @@
     if (lv === "new") return `<span class="status status--new">${t("stNew")}</span>`;
     const g = LL.Game.status(id);
     return `<span class="status status--${lv}">${lv === "visited" ? `${ico("check")} ${t(g.gps ? "stVerified" : "stVisited")}` : lv === "stamp" ? `★ ${t("stamped")}` : `${ico("eye")} ${t("stSeen")}`}</span>`;
-  }
-
-  /* large photo card for the home page 24-sites grid */
-  function homeCard(s) {
-    const a = document.createElement("a");
-    a.className = "hc";
-    a.href = `#/site/${s.id}`;
-    a.appendChild(media(s.id, { width: 700, start: 0 }));
-    const seen = LL.Game.level(s.id) !== "new";
-    a.insertAdjacentHTML("beforeend", `
-      <div class="hc__overlay" aria-hidden="true"></div>
-      ${seen ? `<span class="hc__seen" aria-label="Visited">✓</span>` : ""}
-      <div class="hc__body">
-        <span class="hc__gem" aria-hidden="true">◆</span>
-        <b class="hc__name">${esc(s.name.en)}</b>
-        <span class="hc__cta">Explore <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-      </div>`);
-    return a;
   }
 
   /* compact row card used in the "every place" list */
@@ -458,6 +429,8 @@
             <h2 class="learn__h2">Gallery</h2>
             <div class="strip" id="learn-strip"></div>
           </section>
+
+          ${(s.visit && (s.visit.en || s.visit).length) ? `<section class="learn__section"><h2 class="learn__h2">Visiting</h2><dl class="quick">${(s.visit.en ? s.visit.en : s.visit).map(([k, v]) => `<div><dt>${fx(k)}</dt><dd>${fx(v)}</dd></div>`).join("")}</dl></section>` : ""}
 
           <section class="block check" id="check"></section>
 
@@ -613,7 +586,7 @@
       setTimeout(() => LL.FX && LL.FX.confetti && LL.FX.confetti(), 400);
       $("#persona-share").addEventListener("click", async () => {
         const title = pick(res.title), monument = siteData ? siteData.name.en : winner;
-        const text = `I'm "${title}" (${monument}) according to the Lahore Legacy quiz!`;
+        const text = `I'm "${title}" (${monument}) according to the Lahore Unveiled quiz!`;
         if (navigator.share) { try { await navigator.share({ title: "Lahore Personality Quiz", text, url: location.href }); } catch(e) {} }
         else { try { await navigator.clipboard.writeText(text); toast("Copied!"); } catch(e) {} }
       });
@@ -658,42 +631,37 @@
     LL.Motion.reveal(main(), ".story-1947");
   }
 
-  /* ---------------- site info section (story / facts / secrets / look) ---------------- */
-  function siteInfoSection(s) {
-    if (!s || !s.story) return "";
-    // si-ur = Urdu variant (hidden by default, shown when section has .is-ur class)
-    // si-en = English variant (shown by default)
-    const urStory = s.story.ur ? `<p class="si-text si-ur" lang="ur" dir="rtl">${esc(s.story.ur)}</p>` : "";
-    const enStory = s.story.en ? `<p class="si-text si-en">${esc(s.story.en)}</p>` : "";
-
-    function block(icon, labelUr, labelEn, itemsUr, itemsEn, extra) {
-      if (!itemsUr.length && !itemsEn.length) return "";
-      const liUr = itemsUr.map(f => `<li class="si-item si-ur" lang="ur" dir="rtl">${esc(f)}</li>`).join("");
-      const liEn = itemsEn.map(f => `<li class="si-item si-en">${esc(f)}</li>`).join("");
-      return `<div class="si-block${extra ? " " + extra : ""}">
-        <h3 class="si-label"><span class="si-icon">${icon}</span><span class="si-ur" lang="ur" dir="rtl">${labelUr}</span><span class="si-en">${labelEn}</span></h3>
-        <ul class="si-list">${liUr}${liEn}</ul>
-      </div>`;
-    }
-
-    const factsHtml = s.facts ? block("✦", "اہم باتیں", "Key Facts", (s.facts.ur || []).slice(0, 4), (s.facts.en || []).slice(0, 4)) : "";
-    const secretsHtml = s.secrets ? block("◈", "چھپے راز", "Hidden Secrets", (s.secrets.ur || []).slice(0, 2), (s.secrets.en || []).slice(0, 2), "si-block--secrets") : "";
-    const lookHtml = s.look ? block("◎", "کیا دیکھیں", "What to See", (s.look.ur || []).slice(0, 3), (s.look.en || []).slice(0, 3)) : "";
-
-    return `<section class="site-info rv" id="site-info">
-      <div class="si-head">
-        <h2 class="si-title"><span class="si-ur" lang="ur" dir="rtl">اس جگہ کے بارے میں</span><span class="si-en">About This Place</span></h2>
-        <div class="lang-tog" id="lang-tog">
-          <button class="lang-btn lang-btn--active" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="ur">اردو</button>
-        </div>
-      </div>
-      <div class="si-story">${urStory}${enStory}</div>
-      ${factsHtml}${secretsHtml}${lookHtml}
+  /* ---------------- place page: a teaser, not the whole story ---------------- */
+  const firstSentences = (txt, n) => (String(txt || "").split(/\n+/)[0].match(/[^.!?۔]+[.!?۔]+/g) || [txt || ""]).slice(0, n).join(" ").trim();
+  function teaserSection(s) {
+    const en = firstSentences(s.story && s.story.en, 2), ur = s.story && s.story.ur ? firstSentences(s.story.ur, 2) : null;
+    const hint = (s.secrets && s.secrets.en && s.secrets.en[0]) ? s.secrets.en[0].split(/[,—:;]/)[0].replace(/\.$/, "") : null;
+    return `<section class="teaser-box">
+      ${cblk(`<p class="teaser">${fx(en)}</p>`, ur ? `<p class="teaser">${fx(ur)}</p>` : null)}
+      ${hint ? `<div class="mystery"><span class="mystery__ico">${ico("eye")}</span><div><small>A clue before you go</small><p>${fx(hint)}…</p></div></div>` : ""}
     </section>`;
   }
+  function sealedSection(s) {
+    const chapters = (s.history && s.history.en) || [];
+    const nF = ((s.facts && s.facts.en) || []).length, nS = ((s.secrets && s.secrets.en) || []).length, nL = ((s.look && s.look.en) || []).length;
+    const nP = ((LL.PHOTO_SPOTS || {})[s.id] || []).length;
+    return `<section class="sealed rv">
+      <h2>What's waiting inside</h2>
+      <p>We've kept the full story for the day you stand there. Here's only what you'll find.</p>
+      ${chapters.length ? `<ol class="sealed__chapters">${chapters.map((c, i) => `<li><span>Chapter ${i + 1}</span><b>${esc(c.heading || "")}</b></li>`).join("")}</ol>` : ""}
+      <ul class="sealed__list">
+        ${nF ? `<li>${ico("book")} ${nF} key facts</li>` : ""}${nS ? `<li>${ico("eye")} ${nS} hidden secret${nS === 1 ? "" : "s"}</li>` : ""}
+        ${nL ? `<li>${ico("search")} ${nL} things to look for</li>` : ""}${nP ? `<li>${ico("camera")} ${nP} photo spot${nP === 1 ? "" : "s"}</li>` : ""}
+      </ul>
+    </section>`;
+  }
+  function foodNear(id) {
+    const list = (LL.FOOD || []).filter((f) => f.near.includes(id)).slice(0, 3);
+    if (!list.length) return "";
+    return `<section class="block food-near"><h2>${ico("cash")} Eat nearby</h2><ul class="food-near__list">${list.map((f) => `<li><b>${esc(f.name)}</b><span>${esc(f.where)} · ${esc(f.known)}</span><small class="soon">Prices coming soon</small></li>`).join("")}</ul>
+      <a class="row__more" href="#/explore/food">More food near heritage →</a></section>`;
+  }
 
-  /* ---------------- place page ---------------- */
   function sitePage(id) {
     const s = site(id);
     if (!s) return go("#/");
@@ -720,12 +688,10 @@
         </header>
 
         <div class="site__body wrap-narrow">
-          <section class="site__gallery">
-            <div class="gallery-head">
-              <h2 class="gallery-h">Photos <span class="gallery-count" id="photo-count"></span></h2>
-              <button class="btn btn--ghost btn--sm" id="see-photos">${ico("eye")} View all</button>
-            </div>
-            <div class="strip" id="strip"></div>
+          ${teaserSection(s)}
+
+          <section class="site__gallery site__gallery--peek">
+            <div class="strip strip--peek" id="strip"></div>
           </section>
 
           <dl class="quick">${(LL.QUICK[id] || []).map(([k, v]) => `<div><dt>${t("quick")[k]}</dt><dd>${fx(v && typeof v === "object" ? v.en : v || "")}</dd></div>`).join("")}</dl>
@@ -741,24 +707,19 @@
             <p class="hint">${t("directionsNote")}. ${t("visitNote")}</p>
           </section>
 
-          ${siteInfoSection(s)}
+          ${sealedSection(s)}
 
           <section class="block nearby" id="nearby" hidden><h2>${t("nearbyTitle")}</h2><div class="row__scroll" id="nearby-row"></div></section>
 
-          <a class="deepread deepread--cta rv" href="#/learn/${id}">
-            <span class="deepread__icon">${ico("book")}</span>
-            <span class="deepread__body">
-              <strong>Dig deeper — Full history &amp; story</strong>
-              <span>Architecture, key facts, what to look for, photo spots &amp; sources</span>
-            </span>
-            <span class="deepread__arrow">→</span>
-          </a>
+          ${foodNear(id)}
 
           <a class="next" href="#/site/${next.id}">
             <span class="next__label">${t("next")} →</span>
             <span class="next__name">${esc(next.name.en)}</span>
             <span class="next__media" id="next-media"></span>
           </a>
+
+          <a class="reveal-link" href="#/learn/${id}">Show all information →</a>
         </div>
       </article>`;
 
@@ -773,14 +734,13 @@
     LL.Motion.parallax(sp);
     const sfxAudio = null;
     document.body.insertAdjacentHTML("beforeend", '<div id="readbar" class="readbar"></div>');
-    LL.Motion.reveal(main(), ".quick > div, .been, .deepread, .site__gallery, .site-info, .visit dl > div, .next");
+    LL.Motion.reveal(main(), ".quick > div, .been, .site__gallery, .sealed, .visit dl > div, .next");
     $("#next-media").appendChild(media(next.id, { width: 500 }));
 
     const strip = $("#strip");
     const photos = LL.Photos.candidates(id, 500);
-    const countEl = $("#photo-count");
-    if (countEl && photos.length) countEl.textContent = `(${photos.length})`;
-    photos.forEach((g, i) => {
+    // only two photos up front; the rest stay for the visit (or the full page)
+    photos.slice(0, 2).forEach((g, i) => {
       const b = document.createElement("button");
       b.className = "strip__item";
       b.setAttribute("aria-label", cap(g));
@@ -789,36 +749,10 @@
       b.addEventListener("click", () => lightbox(id, i));
       strip.appendChild(b);
     });
+    if (photos.length > 2) strip.insertAdjacentHTML("beforeend", `<a class="strip__item strip__more" href="#/learn/${id}"><span class="strip__veil">${ico("eye")}<b>+${photos.length - 2}</b><small>more views — best seen in person</small></span></a>`);
+    if (photos[2]) { const m = media(id, { width: 330, start: 2, label: false }); m.classList.add("strip__blur"); strip.lastElementChild.prepend(m); }
 
-    const langTog = $("#lang-tog");
-    if (langTog) {
-      langTog.addEventListener("click", (e) => {
-        const btn = e.target.closest(".lang-btn");
-        if (!btn) return;
-        const lang = btn.dataset.lang;
-        const isUr = lang === "ur";
-        langTog.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("lang-btn--active", b === btn));
-        const info = $("#site-info");
-        if (!info) return;
-        info.classList.toggle("is-ur", isUr);
-        // global rule `html:not(.mode-mix) [lang="ur"] { display:none !important }` hides
-        // all lang="ur" elements; override it directly for site-info context
-        info.querySelectorAll('[lang="ur"]').forEach(el => {
-          if (isUr) {
-            const t = el.tagName.toLowerCase();
-            el.style.setProperty("display", t === "li" ? "list-item" : t === "p" ? "block" : "inline", "important");
-          } else {
-            el.style.removeProperty("display");
-          }
-        });
-        info.querySelectorAll(".si-en").forEach(el => {
-          if (isUr) el.style.setProperty("display", "none", "important");
-          else el.style.removeProperty("display");
-        });
-      });
-    }
     $("#share-place").addEventListener("click", () => shareText(s.name.en, `${s.name.en} — ${s.line.en}\n${t("directions")}: ${maps(s.name.en + ", Lahore")}`, location.href));
-    $("#see-photos").addEventListener("click", () => lightbox(id, 0));
     beenBox(id);
     nearbyBox(id);
     badgeNudge(id);
@@ -1605,7 +1539,7 @@
   }
   function sharePlan(p, stops) {
     const url = location.href.split("#")[0] + `#/plan/${p.id}`;
-    const text = `${p.title.en} (Lahore Legacy)\n${stops.map((s, i) => `${i + 1}. ${s.name.en}${s.time ? " · " + s.time : ""}`).join("\n")}\n\n${t("routeAll")}: ${routeUrl(stops)}`;
+    const text = `${p.title.en} (Lahore Unveiled)\n${stops.map((s, i) => `${i + 1}. ${s.name.en}${s.time ? " · " + s.time : ""}`).join("\n")}\n\n${t("routeAll")}: ${routeUrl(stops)}`;
     shareText(p.title.en, text, url);
   }
 
@@ -1688,20 +1622,21 @@
 
   /* a distinct <title> and meta description per route — small SEO/sharing win
      even though the site is a single hash-routed page for crawlers */
-  const DEFAULT_TITLE = "Lahore Legacy — Lahore Heritage Guide: Places to Visit, Tour Plans & 360° Walled City Tour";
-  const DEFAULT_DESC = "A free guide to Lahore's heritage: Badshahi Mosque, Lahore Fort, Shalimar Gardens and 21 more. Visiting times, tickets, ready-made tour plans and a 360° Walled City walk. English and Urdu.";
+  const DEFAULT_TITLE = "Lahore Unveiled — Everything Lahore: Historical & Modern Places, Parks, Events, People & Visit Plans";
+  const DEFAULT_DESC = "A free guide to all of Lahore: 30+ historical places, modern spots, parks, graveyards and shrines, personalities, cultural events and a visit planner by time and budget. English and Urdu.";
   function setPageMeta(r) {
     const metaDesc = document.querySelector('meta[name="description"]');
     const set = (title, desc) => { document.title = title; if (metaDesc && desc) metaDesc.setAttribute("content", desc); };
-    if (r.page === "site") { const s = site(r.param); if (s) return set(`${s.name.en} — Visiting Times, Tickets & History | Lahore Legacy`, `${s.name.en}, Lahore: ${s.line.en} Visiting times, tickets and what to see, from Lahore Legacy's free heritage guide.`); }
-    if (r.page === "trail") return set("Royal Trail in 360° — Walk Through the Walled City | Lahore Legacy", "Walk the Royal Trail in 360°, from Delhi Gate to Wazir Khan's square, across Lahore's Walled City.");
-    if (r.page === "plan") return set("Plan a Visit to Lahore's Heritage Sites | Lahore Legacy", "Ready-made tour plans for Lahore's heritage sites, from 2 hours to a full day, with directions and tips.");
-    if (r.page === "map") return set("Map of Lahore's Heritage Sites | Lahore Legacy", "An interactive map of Lahore's 24 heritage places, sorted by what's nearest you.");
-    if (r.page === "quiz") return set("Lahore Heritage Quiz — How Well Do You Know Lahore? | Lahore Legacy", "A 60-second quiz on Lahore's heritage. Answer what you can, then share your score.");
-    if (r.page === "learn") { const s = site(r.param); if (s) return set(`${s.name.en} — Full History, Facts & Story | Lahore Legacy`, `Deep read: the full story, key facts, what to look for, photo spots and historical comparison for ${s.name.en}, Lahore.`); }
-    if (r.page === "myths") return set("Myth or Truth? — Lahore Heritage Facts & Legends | Lahore Legacy", "15 claims about Lahore's heritage — test yourself on myths, truths and legends.");
-    if (r.page === "persona") return set("Which Lahore Monument Are You? — Personality Quiz | Lahore Legacy", "Take a 7-question quiz to discover which Lahore monument matches your personality.");
-    if (r.page === "1947") return set("Lahore 1947 — Stories from the Partition | Lahore Legacy", "Three quiet stories from 1947: personal accounts from the year Lahore became two cities.");
+    const ct = LL.City.title(r); if (ct) return set(ct[0], ct[1]);
+    if (r.page === "site") { const s = site(r.param); if (s) return set(`${s.name.en} — Visiting Times, Tickets & History | Lahore Unveiled`, `${s.name.en}, Lahore: ${s.line.en} Visiting times, tickets and what to see, from Lahore Unveiled's free city guide.`); }
+    if (r.page === "trail") return set("Royal Trail in 360° — Walk Through the Walled City | Lahore Unveiled", "Walk the Royal Trail in 360°, from Delhi Gate to Wazir Khan's square, across Lahore's Walled City.");
+    if (r.page === "plan") return set("Plan a Visit to Lahore's Heritage Sites | Lahore Unveiled", "Ready-made tour plans for Lahore's heritage sites, from 2 hours to a full day, with directions and tips.");
+    if (r.page === "map") return set("Map of Lahore's Heritage Sites | Lahore Unveiled", "An interactive map of Lahore's 24 heritage places, sorted by what's nearest you.");
+    if (r.page === "quiz") return set("Lahore Heritage Quiz — How Well Do You Know Lahore? | Lahore Unveiled", "A 60-second quiz on Lahore's heritage. Answer what you can, then share your score.");
+    if (r.page === "learn") { const s = site(r.param); if (s) return set(`${s.name.en} — Full History, Facts & Story | Lahore Unveiled`, `Deep read: the full story, key facts, what to look for, photo spots and historical comparison for ${s.name.en}, Lahore.`); }
+    if (r.page === "myths") return set("Myth or Truth? — Lahore Heritage Facts & Legends | Lahore Unveiled", "15 claims about Lahore's heritage — test yourself on myths, truths and legends.");
+    if (r.page === "persona") return set("Which Lahore Monument Are You? — Personality Quiz | Lahore Unveiled", "Take a 7-question quiz to discover which Lahore monument matches your personality.");
+    if (r.page === "1947") return set("Lahore 1947 — Stories from the Partition | Lahore Unveiled", "Three quiet stories from 1947: personal accounts from the year Lahore became two cities.");
     set(DEFAULT_TITLE, DEFAULT_DESC);
   }
 
@@ -1711,7 +1646,8 @@
     const r = route();
     setPageMeta(r);
     main().classList.remove("is-in"); void main().offsetWidth; main().classList.add("is-in");
-    if (r.page === "site") cleanup = sitePage(r.param);
+    if (LL.City.PAGES.includes(r.page)) LL.City.render(r, { ico });
+    else if (r.page === "site") cleanup = sitePage(r.param);
     else if (r.page === "me") mePage();
     else if (r.page === "tour") {
       if (r.param && r.param !== "done") { go(`#/site/${r.param}`); return; }
@@ -1755,7 +1691,7 @@
 
     overlay.innerHTML =
       '<div class="ll-intro__globe-wrap"><div class="ll-intro__sphere" aria-hidden="true">' + facesHTML + '</div></div>' +
-      '<div class="ll-intro__copy"><div class="ll-intro__brand">Lahore Legacy</div></div>' +
+      '<div class="ll-intro__copy"><div class="ll-intro__brand">Lahore Unveiled</div></div>' +
       '<div class="ll-intro__tap">tap to enter ›</div>';
     document.body.appendChild(overlay);
 

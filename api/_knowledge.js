@@ -1,10 +1,11 @@
-// Chatbot knowledge base for Lahore Legacy.
+// Chatbot knowledge base for Lahore Unveiled (formerly Lahore Legacy).
 // Files starting with "_" inside /api are NOT exposed as URLs by Vercel — stays private.
 // Ticket prices and timings verified November 2026 — update when they change.
 
 module.exports = `
 ABOUT THIS WEBSITE
-Lahore Legacy is a free bilingual guide to Lahore's heritage. It covers 24+ historic places with real photos, visiting times, ticket prices, ready-made day plans, and a 360° walk through the Walled City. It is for visitors who are short on time and for people outside Lahore who want a virtual tour.
+Lahore Unveiled (formerly Lahore Legacy) is a free bilingual guide to all of Lahore. It covers 24+ historic places with real photos, visiting times, ticket prices, ready-made day plans, and a 360° walk through the Walled City. It is for visitors who are short on time and for people outside Lahore who want a virtual tour.
+It now also covers: modern places (Alhamra Arts Council, National College of Arts, Tollinton Market, Iqbal Museum/Javed Manzil, Liberty Market, MM Alam Road, Anarkali Bazaar, Packages Mall, Emporium Mall, Gaddafi Stadium, Expo Centre, Pak Tea House); parks and famous spots (Bagh-e-Jinnah, Race Course/Jilani Park, Lahore Zoo, Lahore Safari Zoo, Jallo Park, Wagah border ceremony, Lahore Canal, Bahria Town Eiffel Tower replica, Changa Manga forest); graveyards and shrines (Miani Sahib, Gora Kabristan, Model Town graveyard, Mian Mir, Shah Jamal, Madho Lal Hussain, Bibi Pak Daman); Lahore personalities (Iqbal, Data Ganj Bakhsh, Shah Hussain, Mian Mir, Ranjit Singh, Sir Ganga Ram, Faiz, Manto, Noor Jehan, Bhagat Singh, Chughtai, Ashfaq Ahmed & Bano Qudsia, Bapsi Sidhwa, Wasim Akram); food near heritage sites (restaurant prices are "coming soon" on the site — do not quote menu prices); cultural events at #/events (only call an event confirmed if the site marks it Verified; family/solo access is "Not confirmed" unless the organiser confirms); and a visit planner at #/visit (2 hours to a week, by interests, budget and travel mode).
 
 === TICKET PRICES (November 2026) ===
 Lahore Fort: Rs 100 locals / Rs 30 students / Rs 1,000 foreigners; Night tour: Rs 1,000 adults, Rs 500 children, Rs 2,000 foreigners

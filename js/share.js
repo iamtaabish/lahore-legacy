@@ -44,7 +44,7 @@ LL.Share = (function () {
     ctx.textAlign = "center";
     ctx.fillStyle = C.gold2;
     ctx.font = 'italic 34px "IM Fell English", Georgia, serif';
-    ctx.fillText("Lahore Legacy", W / 2, 150);
+    ctx.fillText("Lahore Unveiled", W / 2, 150);
     ctx.fillStyle = C.gold; ctx.fillRect(W / 2 - 40, 180, 80, 2);
   }
 

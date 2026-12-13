@@ -1,7 +1,7 @@
 {
-  "name": "Lahore Legacy",
-  "short_name": "Lahore Legacy",
-  "description": "Lahore's heritage: stories, day plans, a 360° Royal Trail and a quiz.",
+  "name": "Lahore Unveiled",
+  "short_name": "Lahore Unveiled",
+  "description": "Everything Lahore: historical and modern places, parks, people, events and a visit planner.",
   "start_url": "./#/",
   "scope": "./",
   "display": "fullscreen",
