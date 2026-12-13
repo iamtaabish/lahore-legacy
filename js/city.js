@@ -26,7 +26,7 @@ LL.City = (function () {
     historical: { en: "Historical Places", ur: "تاریخی مقامات", line: "Mughal, Sikh and British Lahore — every monument worth the trip.", icon: "fort" },
     modern: { en: "Modern Places", ur: "جدید لاہور", line: "Arts centres, museums, markets, malls and cafés.", icon: "star" },
     parks: { en: "Parks & Famous Spots", ur: "پارک اور مشہور مقامات", line: "Gardens, zoos, forests and the spots everyone talks about.", icon: "leaf" },
-    events: { en: "Cultural Events", ur: "ثقافتی تقریبات", line: "Festivals, qawwali nights, book fairs and more.", icon: "flag" },
+    events: { en: "Cultural Events", ur: "ثقافتی تقریبات", line: "Festivals, book fairs, literature and ceremonies.", icon: "flag" },
     food: { en: "Food near Heritage", ur: "تاریخی جگہوں کے قریب کھانا", line: "Where to eat after the monuments.", icon: "cash" },
     people: { en: "Lahore Personalities", ur: "لاہور کی شخصیات", line: "The poets, saints, rulers and builders of the city.", icon: "me" },
     rest: { en: "Graveyards & Shrines", ur: "قبرستان اور مزارات", line: "Where Lahore's great names rest.", icon: "tomb" },
@@ -135,7 +135,7 @@ LL.City = (function () {
   /* only verified events or standing traditions, in the next 7 days */
   function thisWeek() {
     const end = new Date(today0().getTime() + 7 * DAY);
-    return upcoming().filter((e) => (e.status === "verified" || e.status === "tradition") && !e.daily && nextDate(e) < end);
+    return upcoming().filter((e) => (e.status === "verified" || e.status === "tradition") && nextDate(e) < end);
   }
 
   /* ---------------- home sections ---------------- */
@@ -177,7 +177,7 @@ LL.City = (function () {
           <p>How long you have, what you like and what you want to spend. Prefer to ask? <a href="/chat">Chat with our AI guide</a>.</p></div>
         <form class="weekend__form" id="weekend-form">
           <label>How long<select name="len"><option value="2h">2 hours</option><option value="4h">4 hours</option><option value="day" selected>A whole day</option><option value="weekend">A weekend</option></select></label>
-          <label>I love<select name="int"><option value="history">History</option><option value="modern">Modern Lahore</option><option value="parks">Parks & outdoors</option><option value="food">Food</option><option value="spiritual">Shrines & Sufi music</option></select></label>
+          <label>I love<select name="int"><option value="history">History</option><option value="modern">Modern Lahore</option><option value="parks">Parks & outdoors</option><option value="food">Food</option><option value="spiritual">Shrines & spiritual places</option></select></label>
           <label>Budget<select name="bud"><option value="low">Low — mostly free</option><option value="mid" selected>Medium</option><option value="high">No limit</option></select></label>
           <button class="btn btn--gold">Plan my visit →</button>
         </form>
@@ -367,7 +367,7 @@ LL.City = (function () {
     const list = past ? LL.EVENTS.filter(isPast).sort((a, b) => D(b.start || b.month + "-01") - D(a.start || a.month + "-01")) : upcoming();
     const cats = [...new Set(LL.EVENTS.map((e) => e.cat))];
     const venues = [...new Set(LL.EVENTS.map((e) => e.venue))];
-    $("#main").innerHTML = page({ back: "#/", backLabel: "Home", eyebrow: "What's on", title: "Cultural Events", ur: "ثقافتی تقریبات", lead: "Festivals, qawwali nights, book fairs and ceremonies. We mark what is verified, and never guess who can attend." }, `
+    $("#main").innerHTML = page({ back: "#/", backLabel: "Home", eyebrow: "What's on", title: "Cultural Events", ur: "ثقافتی تقریبات", lead: "Festivals, book fairs, literature and ceremonies. We mark what is verified, and never guess who can attend." }, `
       <div class="wrap">
         <div class="tabs" role="tablist"><a role="tab" href="#/events" aria-selected="${!past}">Upcoming</a><a role="tab" href="#/events/past" aria-selected="${past}">Past</a></div>
         <div class="xbar xbar--ev">
@@ -469,7 +469,7 @@ LL.City = (function () {
     const today = new Date().toISOString().slice(0, 10);
     const o = Object.assign({ from: today, to: "", len: "day", ints: ["history"], start: "walled", bud: "mid", mode: "car", group: "solo" }, saved);
     const opt = (name, list, cur) => list.map(([v, l]) => `<option value="${v}"${v === cur ? " selected" : ""}>${l}</option>`).join("");
-    const INTS = [["history", "History"], ["modern", "Modern Lahore"], ["parks", "Parks & outdoors"], ["food", "Food"], ["spiritual", "Shrines & Sufi music"], ["shopping", "Shopping"], ["family", "Kids & family fun"]];
+    const INTS = [["history", "History"], ["modern", "Modern Lahore"], ["parks", "Parks & outdoors"], ["food", "Food"], ["spiritual", "Shrines & spiritual places"], ["shopping", "Shopping"], ["family", "Kids & family fun"]];
     $("#main").innerHTML = page({ back: "#/", backLabel: "Home", eyebrow: "Plan a visit", title: "Your Lahore, planned", ur: "اپنا دورہ ترتیب دیں", lead: "Pick your dates, time and budget. We build a route that keeps travel short — and leave the surprises for when you get there." }, `
       <div class="wrap visit">
         <form class="vform" id="vform">
@@ -564,7 +564,7 @@ LL.City = (function () {
     const B = LL.BRAND.name;
     if (r.page === "place" || r.page === "placeall") { const p = place(r.param); if (p) return [`${p.name.en}, Lahore — ${p.cat} | ${B}`, `${p.name.en}: ${p.about}`]; }
     if (r.page === "person" || r.page === "personall") { const p = person(r.param); if (p) return [`${p.name.en} — ${p.role} of Lahore | ${B}`, p.about]; }
-    if (r.page === "events") return [`Cultural Events in Lahore — What's On | ${B}`, "Upcoming festivals, qawwali nights, book fairs and ceremonies in Lahore, with what is verified clearly marked."];
+    if (r.page === "events") return [`Cultural Events in Lahore — What's On | ${B}`, "Upcoming festivals, book fairs, literature events and ceremonies in Lahore, with what is verified clearly marked."];
     if (r.page === "visit") return [`Plan a Visit to Lahore — 2 Hours to a Week | ${B}`, "Build your own Lahore plan by dates, time, interests, budget and travel mode."];
     if (r.page === "explore") { const c = CATS[r.param]; return [`${c ? c.en + " in Lahore" : "Explore Lahore"} | ${B}`, c ? c.line : LL.BRAND.tagline]; }
     return null;

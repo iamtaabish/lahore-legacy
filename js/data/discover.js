@@ -43,7 +43,7 @@ LL.PHOTO_SPOTS = {
     { angle:"Marble Pavilion Reflection", tip:"The white marble pavilion on the middle terrace reflects in the still water channels on calm days. Shoot from ground level.", bestTime:"Early morning or late afternoon" }
   ],
   "data-darbar": [
-    { angle:"Thursday Night Qawwali", tip:"Thursday night qawwali draws large, emotionally charged crowds. Shoot musicians' faces in available light — ISO 1600–3200. Respectful, unobtrusive framing.", bestTime:"9:00 PM – midnight, Thursdays" },
+    { angle:"Langar & Devotion", tip:"Pilgrims queue for langar (free food) through the day. Ask before photographing people; wide shots of the courtyard are more respectful than close-ups.", bestTime:"Late morning" },
     { angle:"Marble Courtyard Morning", tip:"The courtyard is at its quietest just after Fajr prayer. Soft light, nearly empty space. Shoes off, slow movement.", bestTime:"6:00–7:30 AM" }
   ],
   "minar-e-pakistan": [

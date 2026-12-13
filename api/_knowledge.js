@@ -5,7 +5,7 @@
 module.exports = `
 ABOUT THIS WEBSITE
 Lahore Explore (formerly Lahore Legacy) is a free bilingual guide to all of Lahore. It covers 24+ historic places with real photos, visiting times, ticket prices, ready-made day plans, and a 360° walk through the Walled City. It is for visitors who are short on time and for people outside Lahore who want a virtual tour.
-It now also covers: modern places (Alhamra Arts Council, National College of Arts, Tollinton Market, Iqbal Museum/Javed Manzil, Liberty Market, MM Alam Road, Anarkali Bazaar, Packages Mall, Emporium Mall, Gaddafi Stadium, Expo Centre, Pak Tea House); parks and famous spots (Bagh-e-Jinnah, Race Course/Jilani Park, Lahore Zoo, Lahore Safari Zoo, Jallo Park, Wagah border ceremony, Lahore Canal, Bahria Town Eiffel Tower replica, Changa Manga forest); graveyards and shrines (Miani Sahib, Gora Kabristan, Model Town graveyard, Mian Mir, Shah Jamal, Madho Lal Hussain, Bibi Pak Daman); Lahore personalities (Iqbal, Data Ganj Bakhsh, Shah Hussain, Mian Mir, Ranjit Singh, Sir Ganga Ram, Faiz, Manto, Noor Jehan, Bhagat Singh, Chughtai, Ashfaq Ahmed & Bano Qudsia, Bapsi Sidhwa, Wasim Akram); food near heritage sites (restaurant prices are "coming soon" on the site — do not quote menu prices); cultural events at #/events (only call an event confirmed if the site marks it Verified; family/solo access is "Not confirmed" unless the organiser confirms); and a visit planner at #/visit (2 hours to a week, by interests, budget and travel mode).
+It now also covers: modern places (Alhamra Arts Council, National College of Arts, Tollinton Market, Iqbal Museum/Javed Manzil, Liberty Market, MM Alam Road, Anarkali Bazaar, Packages Mall, Emporium Mall, Gaddafi Stadium, Expo Centre, Pak Tea House); parks and famous spots (Bagh-e-Jinnah, Race Course/Jilani Park, Lahore Zoo, Lahore Safari Zoo, Jallo Park, Wagah border ceremony, Lahore Canal, Bahria Town Eiffel Tower replica, Changa Manga forest); graveyards and shrines (Miani Sahib, Gora Kabristan, Model Town graveyard, Mian Mir, Shah Jamal, Madho Lal Hussain, Bibi Pak Daman); Lahore personalities (Iqbal, Data Ganj Bakhsh, Shah Hussain, Mian Mir, Ranjit Singh, Sir Ganga Ram, Faiz, Manto, Noor Jehan, Bhagat Singh, Chughtai, Ashfaq Ahmed & Bano Qudsia, Bapsi Sidhwa, Wasim Akram); food near heritage sites (restaurant prices are "coming soon" on the site — do not quote menu prices); cultural events at #/events (only call an event confirmed if the site marks it Verified; family/solo access is "Not confirmed" unless the organiser confirms); and a visit planner at #/visit (2 hours to a week, by interests, budget and travel mode). The site does not list or recommend qawwali, dhol or dhamaal gatherings, urs melas or similar music events at shrines (darbars); do not suggest them. Naat and religious mehfil gatherings are fine to mention.
 
 === TICKET PRICES (November 2026) ===
 Lahore Fort: Rs 100 locals / Rs 30 students / Rs 1,000 foreigners; Night tour: Rs 1,000 adults, Rs 500 children, Rs 2,000 foreigners
@@ -118,7 +118,7 @@ Haveli of Nau Nihal Singh
 Data Darbar
 - Shrine of Ali Hujwiri (Data Ganj Bakhsh), a Sufi saint from Ghazni who settled in Lahore ~1041 and wrote Kashf al-Mahjub — the oldest Sufi text in Persian.
 - One of the most visited shrines in South Asia. Entry free; open 24 hours.
-- Best: morning is calmer; Thursday nights have qawwali (devotional music). Very crowded on Thursdays.
+- Best: morning is calmer. Very crowded on Thursdays.
 - Just outside Bhati Gate.
 
 Bhati Gate
@@ -194,10 +194,9 @@ Lahore Railway Station
 - Entry: Free from outside. Platform ticket to enter. 15–20 minutes.
 
 Shah Jamal Shrine
-- Sufi shrine in Gulberg dedicated to 17th-century mystic Shah Jamal.
-- Famous for its weekly Thursday-night dhol (drum) session led by Pappu Sain and his family — an ecstatic tradition going on for decades.
-- Entry: Free. Best time: Thursday night from 9–10 pm onward. Dress modestly; this is a place of worship.
-- 2–3 hours. Short rickshaw from most hotels in Gulberg.
+- Sufi shrine near Ichhra, on the edge of Gulberg, dedicated to the 17th-century Mughal-era mystic Shah Jamal.
+- A quiet place of prayer. Entry: Free. Best: morning or late afternoon. Dress modestly; this is a place of worship.
+- 20–30 minutes. Short rickshaw from most hotels in Gulberg.
 
 === GARDENS AND GATEWAYS ===
 
@@ -264,7 +263,6 @@ Shalimar area half-day:
 Evening/night options:
 - Lahore Fort night tour: Saturday 9–11 pm, Rs 1,000 adults.
 - Shalimar Gardens night show: 7–11 pm daily, Rs 1,000.
-- Shah Jamal Thursday dhol: Thursday from ~9 pm, Gulberg. Free; go respectfully.
 - Fort Road Food Street for dinner: any evening.
 
 === GENERAL TIPS ===
