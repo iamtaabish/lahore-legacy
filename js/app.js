@@ -666,7 +666,7 @@
   function foodNear(id) {
     const list = (LL.FOOD || []).filter((f) => f.near.includes(id)).slice(0, 3);
     if (!list.length) return "";
-    return `<section class="block food-near"><h2>${ico("cash")} Eat nearby</h2><ul class="food-near__list">${list.map((f) => `<li><b>${esc(f.name)}</b><span>${esc(f.where)} · ${esc(f.known)}</span><small class="soon">Prices coming soon</small></li>`).join("")}</ul>
+    return `<section class="block food-near"><h2>${ico("cash")} Eat nearby</h2><div class="fgrid food-near__grid">${list.map(LL.City.foodCard).join("")}</div>
       <a class="row__more" href="#/explore/food">More food near heritage →</a></section>`;
   }
 
@@ -745,6 +745,7 @@
     LL.Motion.reveal(main(), ".quick > div, .been, .site__gallery, .sealed, .visit dl > div, .next");
     $("#next-media").appendChild(media(next.id, { width: 500 }));
 
+    const fn = $(".food-near"); if (fn) LL.City.photo(fn);
     const strip = $("#strip");
     const photos = LL.Photos.candidates(id, 500);
     // three photos up front; the rest stay for the visit (or the full page)

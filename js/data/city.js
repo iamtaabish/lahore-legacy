@@ -121,6 +121,15 @@ LL.SITE_ZONE = {
   add("bibi-pak-daman", [["Shrine of Bibi Pak Daman Front View..jpg", "The shrine, front"], ["Shrine of Bibi Pak Daman Front Door View.jpg", "The shrine door"], ["Bibi-Pak-Daman Way-Back.jpg", "The bazaar lane to the shrine"]]);
   add("gora-kabristan", [["Gora kabristan lahore headstone sutherland bamba 1957.jpg", "Headstone of Princess Bamba Sutherland"], ["Grave of princess bamba Southerland.jpg", "Princess Bamba's grave"], ["Graves dated back from August 1935 and before.jpg", "Graves from the 1930s and earlier"]]);
   add("safari-zoo", [["Wild-safari-lahore-12.jpg", "Lahore Safari Zoo"]]);
+  /* restaurants and events: their own photos where real ones exist */
+  add("f-haveli", [["Badshahi mosque lahore.png", "Badshahi Mosque from Haveli's rooftop"], ["Night view of Badshahi mosque.jpg", "The mosque at night from the Fort Road rooftops"]], { name: "Haveli Restaurant" });
+  add("f-coocos", [["Coco's den @ Food street @ Walled City @ Lahore (15286370937).jpg", "Cooco's Den on Fort Road"], ["Food Street Lahore.jpg", "Fort Road Food Street"]], { name: "Cooco's Den" });
+  add("f-phajja", [["Paya Curry.JPG", "Paye, the Lahori breakfast Phajja is known for"], ["Siri Paye .JPG", "Siri paye"]], { name: "Phajja Siri Paye" });
+  add("f-gawalmandi", [["Beef Nihari.JPG", "Nihari, a Lahori breakfast"], ["Lahori Biryani, Folk Cuisine of Pakistan.jpg", "Lahori biryani"]], { name: "Gawalmandi" });
+  add("f-lakshmi", [["Lakshmi Building, Lakshmi Chowk, Lahore.JPG", "Lakshmi Building, Lakshmi Chowk"], ["Lakshmi Building, Lakshmi Chowk.JPG", "Lakshmi Chowk"]], { name: "Lakshmi Chowk" });
+  add("f-tea-house", [["Nila Gumbad Lahore cropped.jpg", "Neela Gumbad, next to Pak Tea House"]], { name: "Neela Gumbad" });
+  add("ev-basant", [["Child flying kite at Shahi Qila - Flickr.jpg", "Flying a kite at Lahore Fort on Basant"]], { name: "Basant" });
+  add("ev-llf", [["Lahore literary festival 2026.jpg", "Lahore Literary Festival 2026"], ["Alhamra Arts Council.jpg", "Alhamra Arts Council"]], { name: "Lahore Literary Festival" });
   /* people: portraits first, then the places tied to them */
   add("p-iqbal", [["Iqbal and son Javid in 1930.jpg", "With his son Javid, 1930"], ["Tomb of Allama Iqbal next to Badshahi Mosque main entrance.jpg", "His tomb beside Badshahi Mosque"], ["AllamaIqbal Tomb Night.jpg", "Iqbal's tomb at night"]]);
   add("p-shah-hussain", [["Miniature painting of Sufi saint, Madho Lal Hussain.jpg", "Miniature of Shah Hussain"], ["Shrine of Hazrat Maddho Lal Hussain.jpg", "His shrine in Baghbanpura"], ["The graves of Maddho Lal and Shah Hussein, Lahore.JPG", "His grave beside Madho Lal"]]);
@@ -438,15 +447,15 @@ LL.PLACES = [
 /* ---------------- food near historical places ----------------
    Prices: coming soon (we only publish prices we have checked). */
 LL.FOOD = [
-  { id: "haveli-restaurant", photo: "fort-road", name: "Haveli Restaurant", near: ["badshahi-mosque", "lahore-fort"], where: "Fort Road Food Street", known: "Rooftop dining facing Badshahi Mosque", hours: "Listed 1 pm–1 am (weekends from 9 am) — confirm" },
-  { id: "coocos-den", photo: "fort-road", name: "Cooco's Den", near: ["badshahi-mosque", "lahore-fort"], where: "Fort Road Food Street", known: "Old haveli turned rooftop restaurant, full of paintings", hours: "Listed noon–1 am — confirm" },
-  { id: "andaaz", photo: "fort-road", name: "Andaaz", near: ["badshahi-mosque", "lahore-fort"], where: "Fort Road Food Street", known: "Rooftop views and karahi", hours: "Confirm locally" },
-  { id: "phajja", photo: "fort-road", name: "Phajja Siri Paye", near: ["badshahi-mosque", "hazuri-bagh"], where: "Heera Mandi, behind Badshahi Mosque", known: "Legendary siri paye breakfast", hours: "Early morning — confirm" },
-  { id: "gawalmandi", name: "Gawalmandi Food Street", near: ["data-darbar", "wazir-khan-mosque"], where: "Gawalmandi, near the Walled City", known: "Traditional Lahori street food in an old-city setting", hours: "Evenings — confirm" },
+  { id: "haveli-restaurant", photo: "f-haveli", phnote: "The view from Haveli", name: "Haveli Restaurant", near: ["badshahi-mosque", "lahore-fort"], where: "Fort Road Food Street", known: "Rooftop dining facing Badshahi Mosque", hours: "Listed 1 pm–1 am (weekends from 9 am) — confirm" },
+  { id: "coocos-den", photo: "f-coocos", name: "Cooco's Den", near: ["badshahi-mosque", "lahore-fort"], where: "Fort Road Food Street", known: "Old haveli turned rooftop restaurant, full of paintings", hours: "Listed noon–1 am — confirm" },
+  { id: "andaaz", photo: "fort-road", ps: 1, phnote: "Rooftop view, Fort Road", name: "Andaaz", near: ["badshahi-mosque", "lahore-fort"], where: "Fort Road Food Street", known: "Rooftop views and karahi", hours: "Confirm locally" },
+  { id: "phajja", photo: "f-phajja", phnote: "Paye", name: "Phajja Siri Paye", near: ["badshahi-mosque", "hazuri-bagh"], where: "Heera Mandi, behind Badshahi Mosque", known: "Legendary siri paye breakfast", hours: "Early morning — confirm" },
+  { id: "gawalmandi", photo: "f-gawalmandi", phnote: "Lahori nihari", name: "Gawalmandi Food Street", near: ["data-darbar", "wazir-khan-mosque"], where: "Gawalmandi, near the Walled City", known: "Traditional Lahori street food in an old-city setting", hours: "Evenings — confirm" },
   { id: "old-anarkali", photo: "anarkali", name: "Old Anarkali Food Street", near: ["anarkali-tomb", "lahore-museum", "gcu"], where: "Old Anarkali", known: "Lahori classics: nihari, chanay, kulfi", hours: "Evenings — confirm" },
-  { id: "pak-tea-house-food", name: "Pak Tea House", near: ["lahore-museum", "gcu"], where: "The Mall, Neela Gumbad", known: "Tea and snacks in a historic writers' café", hours: "Confirm locally" },
+  { id: "pak-tea-house-food", photo: "f-tea-house", phnote: "Neela Gumbad, next door", name: "Pak Tea House", near: ["lahore-museum", "gcu"], where: "The Mall, Neela Gumbad", known: "Tea and snacks in a historic writers' café", hours: "Confirm locally" },
   { id: "delhi-gate-street", name: "Delhi Gate street food", near: ["delhi-gate", "shahi-hammam", "wazir-khan-mosque"], where: "Inside Delhi Gate, Walled City", known: "Halwa puri, lassi and sweets along the Royal Trail", hours: "Mornings best" },
-  { id: "lakshmi-chowk", name: "Lakshmi Chowk", near: ["railway-station", "minar-e-pakistan"], where: "McLeod Road", known: "A food crossroads famous for karahi and late-night eating", hours: "Late evening" },
+  { id: "lakshmi-chowk", photo: "f-lakshmi", name: "Lakshmi Chowk", near: ["railway-station", "minar-e-pakistan"], where: "McLeod Road", known: "A food crossroads famous for karahi and late-night eating", hours: "Late evening" },
 ];
 
 /* ---------------- personalities ----------------
@@ -534,19 +543,19 @@ LL.EVENTS = [
   { id: "wagah-daily", title: "Wagah border flag ceremony", cat: "Ceremony", venue: "Wagah Border", zone: "east", place: "wagah",
     daily: true, time: "Daily, before sunset", price: "free", status: "tradition", access: "Not confirmed",
     about: "The famous flag-lowering ceremony, every evening before sunset. Bring an original ID.", source: null },
-  { id: "perveen-shakir-fest", title: "Perveen Shakir Urdu Literature Festival", cat: "Literature", venue: "Alhamra Art Gallery", zone: "mall", place: "alhamra",
+  { id: "perveen-shakir-fest", title: "Perveen Shakir Urdu Literature Festival", cat: "Literature", venue: "Alhamra Art Gallery", zone: "mall", place: "alhamra", ps: 1,
     start: "2026-12-19", price: "unknown", status: "listed", access: "Not confirmed",
     about: "A festival of Urdu literature in memory of the poet Perveen Shakir. Seen on a public events calendar — confirm with the organiser.", source: "https://allevents.in/lahore/december" },
-  { id: "libf-2027", title: "Lahore International Book Fair 2027", cat: "Books", venue: "Expo Centre Lahore (Halls 1–3)", zone: "south", place: "expo-centre",
+  { id: "libf-2027", title: "Lahore International Book Fair 2027", cat: "Books", venue: "Expo Centre Lahore (Halls 1–3)", zone: "south", place: "expo-centre", ps: 1,
     start: "2027-01-20", end: "2027-01-24", price: "unknown", status: "listed", access: "Not confirmed",
     about: "Pakistan's biggest five-day book fair, with publishers from across the country. Dates listed by several event calendars.", source: "https://pakexpo.pk/upcoming-expos/upcoming-expos-in-lahore/" },
-  { id: "faiz-2027", title: "Faiz Festival 2027", cat: "Literature & music", venue: "Alhamra Arts Council", zone: "mall", place: "alhamra",
+  { id: "faiz-2027", title: "Faiz Festival 2027", cat: "Literature & music", venue: "Alhamra Arts Council", zone: "mall", place: "alhamra", photo: "p-faiz",
     month: "2027-02", price: "unknown", status: "listed", access: "Not confirmed",
     about: "Three days of talks, music and theatre for Faiz Ahmed Faiz. Usually held in February — 2027 dates not yet announced.", source: null },
-  { id: "llf-2027", title: "Lahore Literary Festival 2027", cat: "Literature", venue: "Alhamra Arts Council", zone: "mall", place: "alhamra",
+  { id: "llf-2027", title: "Lahore Literary Festival 2027", cat: "Literature", venue: "Alhamra Arts Council", zone: "mall", place: "alhamra", photo: "ev-llf",
     start: "2027-02-19", end: "2027-02-21", price: "unknown", status: "listed", access: "Not confirmed",
     about: "Writers, historians and artists from around the world. Dates from a travel listing — not yet confirmed by the festival.", source: "https://tripmarshals.com/events/lahore-literary-festival-llf" },
-  { id: "basant-2027", title: "Basant 2027 (Jashn-e-Baharan)", cat: "Festival", venue: "Across Lahore", zone: "walled",
+  { id: "basant-2027", title: "Basant 2027 (Jashn-e-Baharan)", cat: "Festival", venue: "Across Lahore", zone: "walled", photo: "ev-basant",
     month: "2027-02", price: "free", status: "listed", access: "Not confirmed",
     about: "Lahore's kite festival returned in February 2026 after years of a ban. Whether it will be allowed in 2027 has not been announced.", source: null },
   /* naat & mehfil — religious nights; dates follow the Islamic calendar */
@@ -556,17 +565,17 @@ LL.EVENTS = [
   { id: "shab-e-barat-2027", title: "Shab-e-Barat: mahafil-e-naat & qirat", cat: "Naat & mehfil", venue: "Badshahi Mosque & mosques across Lahore", zone: "walled", site: "badshahi-mosque",
     start: "2027-01-23", moon: true, price: "free", status: "listed", access: "Not confirmed",
     about: "On the 15th night of Sha'ban, the Punjab Auqaf Department usually arranges mahafil-e-qirat, hamd-o-naat and durood-o-salam in Lahore's mosques. Expected on the night of 23 January 2027, by moon sighting.", source: "https://www.thenews.com.pk/print/1047667-shab-e-barat-observed-with-religious-spirit" },
-  { id: "shabina-qadr-2027", title: "Laylatul Qadr: Mehfil-e-Shabina at Badshahi Mosque", cat: "Naat & mehfil", venue: "Badshahi Mosque", zone: "walled", site: "badshahi-mosque",
+  { id: "shabina-qadr-2027", title: "Laylatul Qadr: Mehfil-e-Shabina at Badshahi Mosque", cat: "Naat & mehfil", venue: "Badshahi Mosque", zone: "walled", site: "badshahi-mosque", ps: 2,
     month: "2027-03", moon: true, price: "free", status: "listed", access: "Not confirmed",
     about: "On the 27th night of Ramadan, a Mehfil-e-Shabina and a special collective prayer are held at Badshahi Mosque under the Punjab Auqaf Department. Ramadan 2027 is expected to begin around 8–9 February, so this night should fall in early March.", source: "https://www.app.com.pk/?p=967386" },
   { id: "mawlid-2027", title: "Eid Milad-un-Nabi ﷺ: Mawlid conference & mehfil-e-milad", cat: "Naat & mehfil", venue: "Minar-e-Pakistan (Greater Iqbal Park)", zone: "walled", site: "minar-e-pakistan",
     month: "2027-08", moon: true, price: "free", status: "listed", access: "Not confirmed",
     about: "On the night of 11–12 Rabi ul Awwal, Minhaj-ul-Quran has for decades held its International Mawlid-un-Nabi Conference at Minar-e-Pakistan, with naat and speeches, while mehfil-e-milad gatherings fill mosques and streets across the city. Expected in mid-August 2027; the 2027 conference has not been announced yet.", source: "https://www.minhaj.org/english/Lahore/tid/77/The-Annual-International-Mawlid-Conference.html" },
   /* past */
-  { id: "basant-2026", title: "Basant 2026", cat: "Festival", venue: "Across Lahore", zone: "walled",
+  { id: "basant-2026", title: "Basant 2026", cat: "Festival", venue: "Across Lahore", zone: "walled", photo: "ev-basant",
     start: "2026-02-06", end: "2026-02-08", price: "free", status: "verified", access: "Not confirmed",
     about: "The Punjab government allowed a three-day Basant in Lahore only, with safety rules for kites and strings.", source: "https://www.dawn.com/news/1960318" },
-  { id: "faiz-2026", title: "Faiz Festival 2026 (10th edition)", cat: "Literature & music", venue: "Alhamra Arts Council", zone: "mall", place: "alhamra",
+  { id: "faiz-2026", title: "Faiz Festival 2026 (10th edition)", cat: "Literature & music", venue: "Alhamra Arts Council", zone: "mall", place: "alhamra", photo: "p-faiz", ps: 1,
     start: "2026-02-13", end: "2026-02-15", price: "unknown", status: "verified", access: "Not confirmed",
     about: "The tenth Faiz Festival: around 40 sessions and 25 book launches over three days.", source: "https://images.dawn.com/news/1194888/the-faiz-festival-is-returning-to-lahore-for-its-10th-edition" },
 ];

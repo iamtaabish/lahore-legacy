@@ -104,8 +104,9 @@ LL.City = (function () {
   function foodCard(f) {
     const near = f.near.map(site).filter(Boolean);
     const ph = f.photo || (near[0] && near[0].id);
+    const note = f.phnote || (!f.photo && near[0] ? `Near ${near[0].name.en}` : "");
     return `<div class="fc">
-      <span class="fc__ph" data-xph="${esc(ph || "")}">${art(f.name, "cash")}${!f.photo && near[0] ? `<small class="fc__phnote">Near ${esc(near[0].name.en)}</small>` : ""}</span>
+      <span class="fc__ph" data-xph="${esc(ph || "")}"${f.ps ? ` data-start="${f.ps}"` : ""}>${art(f.name, "cash")}${note ? `<small class="fc__phnote">${esc(note)}</small>` : ""}</span>
       <b>${esc(f.name)}</b>
       <span class="fc__where">${ico("pin")} ${esc(f.where)}</span>
       <p>${esc(f.known)}</p>
@@ -145,7 +146,7 @@ LL.City = (function () {
     const link = e.place ? `#/place/${e.place}` : e.site ? `#/site/${e.site}` : null;
     const ph = e.photo || (e.place ? (place(e.place) || {}).photo : e.site) || "day";
     return `<article class="ec${opt.compact ? " ec--compact" : ""}">
-      <div class="ec__ph" data-xph="${esc(ph || "day")}" data-w="500">${art(e.title, "flag")}</div>
+      <div class="ec__ph" data-xph="${esc(ph || "day")}" data-w="500"${e.ps ? ` data-start="${e.ps}"` : ""}>${art(e.title, "flag")}</div>
       <div class="ec__date">${d ? `<b>${d.getDate()}</b><span>${fmt(d, { month: "short" })}</span>` : e.weekly != null || e.daily ? `<b>${ico("clock")}</b><span>${e.daily ? "Daily" : "Weekly"}</span>` : `<b>?</b><span>TBA</span>`}</div>
       <div class="ec__body">
         <span class="ec__cat">${esc(e.cat)}</span>
@@ -571,7 +572,7 @@ LL.City = (function () {
         <h3>${days.length > 1 ? `Day ${i + 1} · ${esc(fmt(new Date(start.getTime() + i * DAY), { weekday: "long", day: "numeric", month: "short" }))}` : "Your route"} <small>about ${Math.round(d.time / 30) / 2} hours</small></h3>
         <ol class="vstops">${d.stops.map((s, j) => `<li><span class="vn">${j + 1}</span><a href="${s.ref.kind ? "#/place/" : "#/site/"}${s.id}"><b>${esc(s.ref.name.en)}</b></a>
           <small>${esc(LL.ZONES[s.zone].en)} · ~${s.min} min · ${s.fee ? "Rs " + s.fee : s.entry === "free" ? "Free" : esc(ENTRY_LABEL[s.entry] || "Fee not confirmed")}</small></li>`).join("")}
-          ${d.food ? `<li class="vfood"><span class="vn">${ico("cash")}</span><b>Eat at ${esc(d.food.name)}</b><small>${esc(d.food.where)} · ${esc(d.food.known)} · <span class="soon">prices coming soon</span></small></li>` : ""}</ol>
+          ${d.food ? `<li class="vfood"><span class="vn">${ico("cash")}</span><span class="vfood__ph" data-xph="${esc(d.food.photo || d.food.near[0])}"${d.food.ps ? ` data-start="${d.food.ps}"` : ""} data-w="330"></span><b>Eat at ${esc(d.food.name)}</b><small>${esc(d.food.where)} · ${esc(d.food.known)} · <span class="soon">prices coming soon</span></small></li>` : ""}</ol>
         <a class="btn btn--ghost btn--sm" href="${routeLink(d.stops, o.mode)}" target="_blank" rel="noopener">${ico("route")} Open this route in Google Maps ↗</a>
       </section>`).join("")}
       ${evs.length ? `<section class="vday"><h3>On during your visit</h3><div class="elist">${evs.map((e) => eventCard(e, { compact: true })).join("")}</div></section>` : ""}
@@ -610,5 +611,5 @@ LL.City = (function () {
     if (r.page === "explore") { const c = CATS[r.param]; return [`${c ? c.en + " in Lahore" : "Explore Lahore"} | ${B}`, c ? c.line : LL.BRAND.tagline]; }
     return null;
   }
-  return { render, PAGES, title, homeSections, wireHome, search, setIco: (f) => { ico = f; }, photo };
+  return { render, PAGES, title, homeSections, wireHome, search, setIco: (f) => { ico = f; }, photo, foodCard };
 })();
