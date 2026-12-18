@@ -136,7 +136,8 @@ LL.Progress = (function () {
     }
   } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} document.dispatchEvent(new CustomEvent("ll:progress")); };
-  const today = () => new Date().toLocaleDateString("en-CA"); // local date, YYYY-MM-DD
+  const p2 = (n) => String(n).padStart(2, "0");
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; }; // local date, YYYY-MM-DD (no Intl: faster on first use)
 
   return {
     get state() { return s; },

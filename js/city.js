@@ -111,7 +111,7 @@ LL.City = (function () {
       <span class="fc__where">${ico("pin")} ${esc(f.where)}</span>
       <p>${esc(f.known)}</p>
       <span class="fc__near">Near ${near.map((s) => `<a href="#/site/${s.id}">${esc(s.name.en)}</a>`).join(", ")}</span>
-      <span class="fc__meta"><span class="soon">Prices coming soon</span><span>${esc(f.hours)}</span></span>
+      <span class="fc__meta"><span>${esc(f.hours)}</span></span>
       <a class="fc__map" href="${maps(f.name + ", " + f.where + ", Lahore")}" target="_blank" rel="noopener">${ico("pin")} Directions ↗</a>
     </div>`;
   }
@@ -183,31 +183,20 @@ LL.City = (function () {
     const H = ["badshahi-mosque", "lahore-fort", "wazir-khan-mosque", "shalimar-gardens", "jahangir-tomb", "minar-e-pakistan"].map(site).filter(Boolean);
     const by = (k) => LL.PLACES.filter((p) => p.kind === k);
     const wk = thisWeek();
+    const soon = wk.length ? wk : upcoming().slice(0, 3);
     return `
-      <nav class="catnav wrap" aria-label="Explore by category">
-        ${Object.entries(CATS).map(([k, c]) => `<a href="#/explore/${k}">${ico(c.icon)}<span>${esc(c.en.replace(" near Heritage", ""))}</span></a>`).join("")}
-      </nav>
-      ${row("h-hist", "historical", H.map((s) => card(s)).join(""), "#/explore/historical")}
-      ${row("h-events", "events", upcoming().slice(0, 6).map((e) => `<div class="ec-slot">${eventCard(e, { compact: true })}</div>`).join(""), "#/events")}
-      ${row("h-modern", "modern", by("modern").slice(0, 6).map((p) => card(p)).join(""), "#/explore/modern")}
-      ${row("h-parks", "parks", by("park").slice(0, 6).map((p) => card(p)).join(""), "#/explore/parks")}
-
-      <section class="wrap week">
-        <div class="week__head"><div><p class="eyebrow">Coming up this week</p><h2>Things you can actually go to</h2></div>
-          <p class="week__checked">Only verified events and standing traditions · last checked ${esc(LL.BRAND.checked)}</p></div>
-        ${wk.length ? `<div class="week__list">${wk.map((e) => eventCard(e, { compact: true })).join("")}</div>` : `<p class="hint">No verified events this week yet. <a href="#/events">See everything listed →</a></p>`}
+      <section class="wrap week" id="week">
+        <div class="week__head"><div><p class="eyebrow">${wk.length ? "Coming up this week" : "Coming up next"}</p><h2>What's on in Lahore</h2></div>
+          <a class="row__more" href="#/events">All events ${ico("route")}</a></div>
+        ${soon.length ? `<div class="week__list">${soon.map((e) => eventCard(e, { compact: true })).join("")}</div>` : `<p class="hint"><a href="#/events">See everything listed →</a></p>`}
+        <p class="week__checked">Only verified events and standing traditions · last checked ${esc(LL.BRAND.checked)}</p>
       </section>
 
-      ${row("h-people", "people", LL.PEOPLE.slice(0, 8).map(personCard).join(""), "#/explore/people")}
-      ${row("h-rest", "rest", by("rest").slice(0, 6).map((p) => card(p)).join(""), "#/explore/rest")}
-      <section class="row xrow" id="h-food">
-        <div class="row__head wrap"><div><h2>${CATS.food.en} <span lang="ur">${CATS.food.ur}</span></h2><p>${CATS.food.line} <span class="soon">Prices coming soon</span></p></div>
-        <a class="row__more" href="#/explore/food">See all ${ico("route")}</a></div>
-        <div class="row__scroll row__scroll--food">${LL.FOOD.slice(0, 6).map(foodCard).join("")}</div></section>
+      ${row("h-hist", "historical", H.map((s) => card(s)).join(""), "#/explore/historical")}
 
       <section class="wrap weekend" id="plan-weekend">
-        <div class="weekend__text"><p class="eyebrow">Plan your weekend</p><h2>Tell us three things. We'll draw the day.</h2>
-          <p>How long you have, what you like and what you want to spend.</p></div>
+        <div class="weekend__text"><p class="eyebrow">Plan your day</p><h2>Tell us three things. We'll draw the day.</h2>
+          <p>How long you have, what you like and what you want to spend. You get a route with stops, timings and food on the way.</p></div>
         <form class="weekend__form" id="weekend-form">
           <label>How long<select name="len"><option value="2h">2 hours</option><option value="4h">4 hours</option><option value="day" selected>A whole day</option><option value="weekend">A weekend</option></select></label>
           <label>I love<select name="int"><option value="history">History</option><option value="modern">Modern Lahore</option><option value="parks">Parks & outdoors</option><option value="food">Food</option><option value="spiritual">Shrines & spiritual places</option></select></label>
@@ -216,10 +205,14 @@ LL.City = (function () {
         </form>
       </section>
 
-      <section class="wrap soonband">
-        <div><span class="soonband__ico">${ico("plus")}</span><div><b>Submit an event or suggest an update</b>
-        <p>Free listings for organisers. Every submission is reviewed before it is published. <span class="soon">Coming soon</span></p></div></div>
-      </section>`;
+      <section class="row xrow" id="h-food">
+        <div class="row__head wrap"><div><h2>${CATS.food.en} <span lang="ur">${CATS.food.ur}</span></h2><p>${CATS.food.line}</p></div>
+        <a class="row__more" href="#/explore/food">See all ${ico("route")}</a></div>
+        <div class="row__scroll row__scroll--food">${LL.FOOD.slice(0, 6).map(foodCard).join("")}</div></section>
+      ${row("h-modern", "modern", by("modern").slice(0, 6).map((p) => card(p)).join(""), "#/explore/modern")}
+      ${row("h-parks", "parks", by("park").slice(0, 6).map((p) => card(p)).join(""), "#/explore/parks")}
+      ${row("h-people", "people", LL.PEOPLE.slice(0, 8).map(personCard).join(""), "#/explore/people")}
+      ${row("h-rest", "rest", by("rest").slice(0, 6).map((p) => card(p)).join(""), "#/explore/rest")}`;
   }
   function wireHome(root) {
     photo(root);
@@ -260,7 +253,7 @@ LL.City = (function () {
     } else if (cat === "people") {
       body = `<div class="wrap"><div class="pgrid">${LL.PEOPLE.map(personCard).join("")}</div></div>`;
     } else if (cat === "food") {
-      body = `<div class="wrap"><p class="notice">${ico("cash")} Menu prices are <b>coming soon</b> — we only publish prices we have checked. Hours are as listed by the restaurants; confirm before you go.</p>
+      body = `<div class="wrap"><p class="notice">${ico("cash")} We don't list menu prices, as they change often. Hours are as listed by the restaurants; confirm before you go.</p>
         <div class="fgrid">${LL.FOOD.map(foodCard).join("")}</div></div>`;
     } else {
       items = LL.PLACES.filter((p) => KIND_CAT[p.kind] === cat);
@@ -421,9 +414,8 @@ LL.City = (function () {
         <p class="notice" id="ef-note" hidden>${ico("me")} Access rules are shown only when the organiser confirms them. None are confirmed yet, so this filter shows events with access <b>Not confirmed</b>.</p>
         <div class="elist" id="elist">${list.map((e) => eventCard(e)).join("") || `<p class="hint">Nothing here yet.</p>`}</div>
         <p class="hint" id="enone" hidden>No events match these filters.</p>
-        <section class="block cinemas"><h2>${ico("eye")} Cinemas in Lahore</h2><p class="hint">Showtimes coming soon. Check each cinema's own app for what's on.</p>
+        <section class="block cinemas"><h2>${ico("eye")} Cinemas in Lahore</h2><p class="hint">Check each cinema's own app or website for showtimes.</p>
           <ul class="cinema-list">${LL.CINEMAS.map((c) => `<li><b>${esc(c.name)}</b><span>${esc(c.where)}</span></li>`).join("")}</ul></section>
-        <section class="soonband"><div><span class="soonband__ico">${ico("plus")}</span><div><b>Organising something?</b><p>A free event submission route — reviewed before publishing — is <span class="soon">coming soon</span>.</p></div></div></section>
         <p class="hint">Last checked ${esc(LL.BRAND.checked)}. Listings marked "not yet confirmed" come from public calendars — confirm with the organiser or venue before you go.</p>
       </div>`);
     const els = $("#elist");
@@ -563,7 +555,7 @@ LL.City = (function () {
       <div class="vsum"><h2>Your ${esc(LEN[o.len].label)} in Lahore</h2>
         <p>${days.reduce((a, d) => a + d.stops.length, 0)} stops · starting ${esc(fmt(start, { weekday: "long", day: "numeric", month: "long" }))} · ${o.mode === "walk" ? "on foot" : o.mode === "metro" ? "by metro" : o.mode === "rickshaw" ? "by rickshaw" : "by car"}</p>
         <div class="vcost"><div><small>Known entry fees</small><b>Rs ${feeTotal.toLocaleString("en-PK")}</b><span>per local adult${unknownFees ? " · some fees not confirmed" : ""}</span></div>
-          <div><small>Food & transport</small><b class="soon">Pricing coming soon</b><span>${o.bud === "low" ? "Plan built around free places" : o.bud === "high" ? "Includes paid experiences" : "Mix of free and paid places"}</span></div></div>
+          <div><small>Food & transport</small><b>Not included</b><span>${o.bud === "low" ? "Plan built around free places" : o.bud === "high" ? "Includes paid experiences" : "Mix of free and paid places"}</span></div></div>
         ${o.mode === "walk" && days.some((d) => new Set(d.stops.map((s) => s.zone)).size > 1) ? `<p class="hint">${ico("car")} Some stops are in different parts of the city — take a rickshaw between areas.</p>` : ""}
         ${o.group === "family" ? `<p class="hint">${ico("me")} With children: shrines get very crowded on Thursday nights, and the Walled City lanes are narrow — keep little ones close.</p>` : ""}
       </div>

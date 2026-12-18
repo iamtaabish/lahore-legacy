@@ -1,6 +1,13 @@
-# Lahore Legacy — lean edition
+# Lahore Explore (lahorelegacy.com)
 
-**Lahore in five minutes.** Urdu is the default language (easy-to-read Naskh font); English is one tap away. Six historic places, one minute each: the story, three facts, what to look for when you visit, then & now, photos, visitor info and a 3-question stamp check. There is also a 60-second quiz with a shareable score card, a half-day walking route, and the whole site works in English and Urdu.
+**Lahore, made easy.** A free guide for visitors and Lahoris alike. It answers four questions, which are the four big buttons on the home page:
+
+1. **What should I see?** Forts, mosques, tombs, modern places, parks, people and shrines, each with photos, the story and visiting tips.
+2. **Plan my day.** Pick how long you have, what you like and your budget, and get a route with stops, timings and food on the way.
+3. **What's on?** Verified events and standing traditions, with this week's first.
+4. **Where do I eat nearby?** Restaurants close to the heritage sites.
+
+The site should open fast, scroll smoothly and never move on its own: no splash screen, no forced full screen, no drifting rows (see "SMOOTH & CALM" at the end of `css/style.css`).
 
 Plain HTML, CSS and vanilla JS. No build step.
 
@@ -11,7 +18,7 @@ Photos load from Wikimedia Commons, so an internet connection is needed (see "Yo
 ## Pages
 | Route | What it is |
 |---|---|
-| `#/` | Home: hero photo, six site cards, walk + quiz, certificate when all 6 stamps are collected |
+| `#/` | Home: what the site is for, four big buttons (see the sights, plan my day, what's on, eat nearby), this week's events, then rows of places, food and people |
 | `#/site/<id>` | One place: story → facts → look-for checklist → then & now → photos → before you go → stamp check → next place |
 | `#/quiz` | 60-second quiz → share card (Web Share or PNG download) |
 | `#/walk` | Delhi Gate → Wazir Khan → Fort → Badshahi → Food Street → Minar-e-Pakistan |

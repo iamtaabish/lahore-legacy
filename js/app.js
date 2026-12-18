@@ -111,44 +111,31 @@
         <div class="hero__photo" id="hero-photo"></div>
         <div class="hero__media-cap" id="hero-cap"><span id="hero-cap-text"></span><button class="hero__vbtn" id="hero-vbtn" hidden aria-label="Pause video">❚❚</button></div>
         <div class="hero__inner">
-          <p class="eyebrow">${esc(LL.BRAND.name)}<span lang="ur"> · ${esc(LL.BRAND.ur)}</span></p>
-          <h1>All of Lahore, <em>one discovery at a time.</em></h1>
-          <p class="hero__lead">Lahore's history, modern life, parks, people and events are scattered across a hundred pages. We bring them together — and keep a few secrets for when you get there.</p>
+          <p class="eyebrow">Free guide to Lahore<span lang="ur"> · ${esc(LL.BRAND.ur)}</span></p>
+          <h1>Lahore, <em>made easy.</em></h1>
+          <p class="hero__lead">What to see, what's on this week, where to eat nearby and a ready day plan, for visitors and Lahoris alike.</p>
           <div class="search" role="search">
             <span class="search__icon">${ico("search")}</span>
-            <input id="q" type="search" autocomplete="off" placeholder="Search places, people, events — try &quot;Faiz&quot; or &quot;park&quot;" aria-label="Search Lahore">
+            <input id="q" type="search" autocomplete="off" placeholder="Search a place, person or event" aria-label="Search Lahore">
             <div class="search__results" id="results" hidden></div>
           </div>
-          <div class="hero-dock">
-            <a class="dock-btn dock-btn--main" href="#/explore">${ico("search")} Explore Lahore</a>
-            <a class="dock-btn" href="#/visit">${ico("plan")} Plan a Visit</a>
-          </div>
-          <a class="hero__cue" href="#explore" aria-label="${t("cue")}"><span>${t("cue")}</span><i></i></a>
-        </div>
-        <div class="hero__side" aria-label="Quick links">
-          <a class="hq" href="#/trail">
-            <span class="hq__icon">${ico("tour")}</span>
-            <div><b>360° Virtual Tour</b><span>Walk through the Walled City</span></div>
-          </a>
-          <a class="hq" href="#/plan">
-            <span class="hq__icon">${ico("plan")}</span>
-            <div><b>Tour Plans</b><span>Ready-made day itineraries</span></div>
-          </a>
-          <a class="hq" href="#/quiz">
-            <span class="hq__icon">${ico("quiz")}</span>
-            <div><b>Quick Quiz</b><span>60 seconds · test your knowledge</span></div>
-          </a>
         </div>
       </section>
 
-      <div class="marquee" id="marquee"></div>
-
-      <section class="glance wrap" id="explore">
-        <div><b data-count="${TOTAL()}">${TOTAL()}</b><span>historical places</span></div>
-        <div><b data-count="${LL.PLACES.length}">${LL.PLACES.length}</b><span>modern places, parks & shrines</span></div>
-        <div><b data-count="${LL.PEOPLE.length}">${LL.PEOPLE.length}</b><span>personalities</span></div>
-        <div><b data-count="${LL.EVENTS.length}">${LL.EVENTS.length}</b><span>events tracked</span></div>
-      </section>
+      <nav class="tasks wrap" id="explore" aria-label="What do you want to do?">
+        <a class="task" href="#/explore/historical"><span class="task__ico">${ico("places")}</span><b>See the sights</b><small>Forts, mosques & tombs</small></a>
+        <a class="task" href="#/visit"><span class="task__ico">${ico("plan")}</span><b>Plan my day</b><small>A route in one tap</small></a>
+        <a class="task" href="#/events"><span class="task__ico">${ico("flag")}</span><b>What's on</b><small>Events & traditions</small></a>
+        <a class="task" href="#/explore/food"><span class="task__ico">${ico("cash")}</span><b>Eat nearby</b><small>Food near the sights</small></a>
+      </nav>
+      <nav class="catnav wrap" aria-label="Browse by type">
+        <a href="#/explore/modern">${ico("star")}<span>Modern places</span></a>
+        <a href="#/explore/parks">${ico("leaf")}<span>Parks</span></a>
+        <a href="#/explore/people">${ico("me")}<span>Personalities</span></a>
+        <a href="#/explore/rest">${ico("tomb")}<span>Graveyards & shrines</span></a>
+        <a href="#/trail">${ico("tour")}<span>360° Walled City</span></a>
+        <a href="#/map">${ico("map")}<span>Map</span></a>
+      </nav>
 
       ${LL.City.homeSections()}
 
@@ -220,15 +207,10 @@
         if (m.classList.contains("is-ready")) { cinemaGo(si + k); return; }
         if (!m.classList.contains("is-placeholder")) return;
       }
-    }, 1800);
-    LL.Motion.parallax(heroBox);
+    }, 6000);
 
     LL.City.wireHome(main());
     LL.Ease && LL.Ease.rowArrows(main());
-    LL.Delight.marquee($("#marquee"), LL.SITES.map((x) => esc(x.name.en)));
-    const stopRows = LL.Delight.rows(main());
-    LL.Delight.tiltCards(main());
-    $(".hero__cue").addEventListener("click", (e) => { e.preventDefault(); $("#explore").scrollIntoView({ behavior: "smooth", block: "start" }); });
     const back = LL.Motion.lastMorph();
     if (back) { const c = main().querySelector(`.tile[href="#/site/${back}"] .media`); if (c) c.style.viewTransitionName = "hero-photo"; }
     LL.Motion.reveal(main(), ".band, .glance > div, .discover-section, .all-sites__area, .sites-grid .hc");
@@ -264,7 +246,7 @@
       const cv = await LL.Share.certificate(name);
       LL.Share.deliver(cv, "lahore-explore-certificate.png", t("certTitle"));
     });
-    return () => { clearInterval(cinemaT); stopRows(); };
+    return () => { clearInterval(cinemaT); };
   }
 
   /* tall photo tile used in the swipe rows */
@@ -729,7 +711,6 @@
     let siteVid = null;
     if (vset) siteVid = LL.Motion.videoLoop(sp, [LL.Motion.pickClips(vset)], (c) => {
     });
-    LL.Motion.parallax(sp);
     const sfxAudio = null;
     document.body.insertAdjacentHTML("beforeend", '<div id="readbar" class="readbar"></div>');
     LL.Motion.reveal(main(), ".quick > div, .been, .site__gallery, .sealed, .visit dl > div, .next");
@@ -1561,45 +1542,6 @@
     LL.Delight && LL.Delight.page(main());
   }
 
-  function runIntro(onDone) {
-    if (sessionStorage.getItem("ll-intro")) { onDone(); return; }
-    sessionStorage.setItem("ll-intro", "1");
-    const overlay = document.createElement("div");
-    overlay.id = "ll-intro";
-    overlay.setAttribute("role", "presentation");
-
-    /* ── CSS 3D Photo Globe ── */
-    /* 15 heritage photo patches: [latitude, longitude, pano-node] */
-    const FACES = [
-      [ 65,   0,  1],
-      [ 30,   0,  2], [ 30,  72,  3], [ 30, 144,  4], [ 30, 216,  5], [ 30, 288,  6],
-      [  0,  36,  7], [  0, 108,  8], [  0, 180,  9], [  0, 252, 10], [  0, 324, 11],
-      [-30,  18, 12], [-30,  90, 13], [-30, 162, 14],
-      [-65, 216, 15],
-    ];
-    const facesHTML = FACES.map(([lat, lon, n]) =>
-      `<div class="ll-intro__face" style="transform:rotateY(${lon}deg) rotateX(${-lat}deg) translateZ(130px)">` +
-      `<img src="assets/pano360/node${n}/thumb.webp" alt="" loading="eager" decoding="async"></div>`
-    ).join("");
-
-    overlay.innerHTML =
-      '<div class="ll-intro__globe-wrap"><div class="ll-intro__sphere" aria-hidden="true">' + facesHTML + '</div></div>' +
-      '<div class="ll-intro__copy"><div class="ll-intro__brand">Lahore Explore</div></div>' +
-      '<div class="ll-intro__tap">tap to enter ›</div>';
-    document.body.appendChild(overlay);
-
-    let exited = false;
-    function exit() {
-      if (exited) return; exited = true;
-      overlay.classList.add("ll-intro--out");
-      setTimeout(() => { overlay.remove(); onDone(); }, 450);
-    }
-    function setOp(sel, op) { const e = overlay.querySelector(sel); if (e) e.style.opacity = op; }
-    setTimeout(() => setOp(".ll-intro__brand", 1), 500);
-    setTimeout(() => setOp(".ll-intro__tap", 1), 1400);
-    setTimeout(exit, 6000);
-    overlay.addEventListener("click", exit);
-  }
 
   function boot() {
     // content-block language toggle (EN ↔ اردو per block)
@@ -1626,7 +1568,6 @@
     window.addEventListener("hashchange", render);
     window.addEventListener("scroll", () => document.body.classList.toggle("is-scrolled", scrollY > 30), { passive: true });
     render();
-    runIntro(() => {});
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

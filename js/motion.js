@@ -1,7 +1,7 @@
 /* =========================================================================
    LAHORE LEGACY — MOTION
-   Background videos, the hero photo slideshow, scroll reveals, parallax,
-   counting numbers, the reading bar, card tilt and page morphs.
+   Background videos, the hero photo slideshow, scroll reveals,
+   counting numbers, the reading bar and page morphs.
    Everything is plain CSS + a little JS (no libraries), uses only
    transform / opacity, and switches itself off for "reduce motion".
    ========================================================================= */
@@ -10,7 +10,6 @@ window.LL = window.LL || {};
 
 LL.Motion = (function () {
   const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fine = () => matchMedia("(hover: hover) and (pointer: fine)").matches;
   const tall = () => innerHeight > innerWidth;
 
   /* ---------- is it night in Lahore? (rough sunrise / sunset by month) ---------- */
@@ -177,42 +176,19 @@ LL.Motion = (function () {
     requestAnimationFrame(step);
   }
 
-  /* ---------- parallax + reading bar ---------- */
-  let pEls = [], raf = 0;
+  /* ---------- reading bar (only on pages that have one) ---------- */
+  let raf = 0;
   function onScroll() {
     if (raf) return;
     raf = requestAnimationFrame(() => {
       raf = 0;
-      const y = scrollY;
-      pEls.forEach((el) => { if (el.isConnected) el.style.transform = `translate3d(0, ${Math.min(y, innerHeight) * 0.3}px, 0) scale(${1 + Math.min(y, innerHeight) * 0.0002})`; });
       const bar = document.getElementById("readbar");
-      if (bar) {
-        const h = document.documentElement.scrollHeight - innerHeight;
-        bar.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`;
-      }
+      if (!bar) return;
+      const h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
     });
-  }
-  function parallax(...els) {
-    pEls = reduce() ? [] : els.filter(Boolean);
-    onScroll();
   }
   addEventListener("scroll", onScroll, { passive: true });
-
-  /* ---------- 3D tilt on photo cards (mouse only) ---------- */
-  function tilt(root, selector) {
-    if (reduce() || !fine()) return;
-    root.querySelectorAll(selector).forEach((el) => {
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        el.style.setProperty("--ry", `${x * 8}deg`);
-        el.style.setProperty("--rx", `${-y * 8}deg`);
-        el.style.setProperty("--gx", `${(x + 0.5) * 100}%`);
-        el.style.setProperty("--gy", `${(y + 0.5) * 100}%`);
-      });
-      el.addEventListener("pointerleave", () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
-    });
-  }
 
   /* ---------- page morph with the View Transitions API ---------- */
   let morphFrom = null; // place id whose photo should morph into the next page
@@ -234,5 +210,5 @@ LL.Motion = (function () {
   }
   const lastMorph = () => morphFrom;
 
-  return { isNight, videoAllowed, setVideoPref, videoLoop, pickClips, slideshow, reveal, countUp, parallax, tilt, transition, morphTo, lastMorph, reduce };
+  return { isNight, videoAllowed, setVideoPref, videoLoop, pickClips, slideshow, reveal, countUp, transition, morphTo, lastMorph, reduce };
 })();

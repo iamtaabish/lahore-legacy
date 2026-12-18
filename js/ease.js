@@ -1,8 +1,5 @@
 /* =========================================================================
    LAHORE LEGACY — EASE OF USE
-   - Full screen on the first tap (Android / phones that allow it; iPhone
-     Safari does not, so there the site can be added to the Home Screen,
-     where it opens without the browser bars).
    - Back button returns to where you were on the page, not the top.
    - Arrows to scroll the photo rows on computers (no sideways wheel).
    - A "back to top" button on long pages.
@@ -12,22 +9,6 @@ window.LL = window.LL || {};
 
 LL.Ease = (function () {
   const touch = matchMedia("(pointer: coarse)").matches;
-  const installed = matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches || navigator.standalone;
-
-  /* ---------- full screen on first tap ---------- */
-  const el = document.documentElement;
-  const canFull = !!(el.requestFullscreen || el.webkitRequestFullscreen);
-  let asked = false;
-  try { asked = sessionStorage.getItem("ll.full") === "1"; } catch (e) {}
-  function goFull() {
-    if (asked || installed || !touch || !canFull || document.fullscreenElement) return;
-    asked = true;
-    try { sessionStorage.setItem("ll.full", "1"); } catch (e) {}
-    const req = el.requestFullscreen ? el.requestFullscreen({ navigationUI: "hide" }) : el.webkitRequestFullscreen();
-    if (req && req.catch) req.catch(() => {});
-  }
-  document.addEventListener("click", goFull, { capture: true, once: false });
-  document.addEventListener("touchend", goFull, { capture: true, passive: true });
 
   /* ---------- install support ---------- */
   if ("serviceWorker" in navigator && location.protocol === "https:") {
