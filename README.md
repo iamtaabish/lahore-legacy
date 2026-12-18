@@ -29,6 +29,7 @@ js/share.js              quiz score card + certificate (canvas)
 js/app.js                router and pages
 js/illustrations.js      placeholder artwork if no photo loads (clearly labelled)
 archive/v2-full/         the previous full version (6 games, passport, etc.) — still runs on its own
+archive/chatbot/         the AI chatbot (widget, /chat page, /api functions), removed Dec 2026 — not deployed; see its README to restore
 ```
 
 ## Your own photos (the biggest upgrade you can make)

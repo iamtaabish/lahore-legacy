@@ -207,7 +207,7 @@ LL.City = (function () {
 
       <section class="wrap weekend" id="plan-weekend">
         <div class="weekend__text"><p class="eyebrow">Plan your weekend</p><h2>Tell us three things. We'll draw the day.</h2>
-          <p>How long you have, what you like and what you want to spend. Prefer to ask? <a href="/chat">Chat with our AI guide</a>.</p></div>
+          <p>How long you have, what you like and what you want to spend.</p></div>
         <form class="weekend__form" id="weekend-form">
           <label>How long<select name="len"><option value="2h">2 hours</option><option value="4h">4 hours</option><option value="day" selected>A whole day</option><option value="weekend">A weekend</option></select></label>
           <label>I love<select name="int"><option value="history">History</option><option value="modern">Modern Lahore</option><option value="parks">Parks & outdoors</option><option value="food">Food</option><option value="spiritual">Shrines & spiritual places</option></select></label>
@@ -219,7 +219,6 @@ LL.City = (function () {
       <section class="wrap soonband">
         <div><span class="soonband__ico">${ico("plus")}</span><div><b>Submit an event or suggest an update</b>
         <p>Free listings for organisers. Every submission is reviewed before it is published. <span class="soon">Coming soon</span></p></div></div>
-        <a class="btn btn--ghost btn--sm" href="/chat">Tell our guide instead →</a>
       </section>`;
   }
   function wireHome(root) {
@@ -398,7 +397,7 @@ LL.City = (function () {
       <div class="wrap-narrow learn__body">${p.photo ? `<div class="xall__ph" data-xph="${esc(p.photo)}" data-w="960">${art(p.name.en)}</div>` : ""}<section class="learn__section"><h2 class="learn__h2">Life & legacy</h2><p>${esc(p.more)}</p></section>
       ${gallery(p.photo, 1, 99)}
       ${meet(p).length ? `<section class="learn__section"><h2 class="learn__h2">Places connected to them</h2><ul class="xlist">${meet(p).map((x) => `<li><a href="${href(x)}">${esc(x.name.en)}</a></li>`).join("")}</ul></section>` : ""}
-      <p class="hint">Written from published biographies. Spotted a mistake? <a href="/chat">Tell our guide</a>.</p></div>`);
+      <p class="hint">Written from published biographies.</p></div>`);
     photo($("#main"));
     fillGalleries($("#main"));
   }
@@ -526,7 +525,7 @@ LL.City = (function () {
             <label>Getting around<select name="mode">${opt("mode", [["walk", "On foot"], ["rickshaw", "Rickshaw / ride-hailing"], ["car", "Car"], ["metro", "Metro bus & Orange Line"]], o.mode)}</select></label>
             <label>Who's going<select name="group">${opt("group", [["solo", "Just me"], ["couple", "Two of us"], ["family", "Family with kids"], ["friends", "Group of friends"]], o.group)}</select></label></fieldset>
           <button class="btn btn--gold">Build my plan →</button>
-          <p class="hint">Rather talk it through? <a href="/chat">Ask our AI guide</a>. Ready-made routes are <a href="#/plan">here</a>.</p>
+          <p class="hint">Ready-made routes are <a href="#/plan">here</a>.</p>
         </form>
         <div id="vout" class="vout" aria-live="polite"></div>
       </div>`);

@@ -57,7 +57,6 @@
     camera: '<rect x="2" y="6" width="20" height="14" rx="2"/><circle cx="12" cy="13" r="3"/><path d="M15 3l-1.5 3h-3L9 3"/>',
     book: '<path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 4h16v13H6.5A2.5 2.5 0 004 19.5V4z"/>',
     sound: '<path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 010 7M19 5a9 9 0 010 14"/>',
-    chat: '<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',
   };
   const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
   /* content block: starts in English (follows global mode) */
@@ -88,7 +87,6 @@
     [["places", "Explore"], ["plan", "Plan"], ["events", "Events"], ["me", null]].forEach(([k, label]) => {
       const a = $(`#nav-${k}`); if (a) a.innerHTML = `${ico(k === "events" ? "flag" : k)}<span>${label || t(k)}</span>`;
     });
-    const chatNav = $("#nav-chat"); if (chatNav) chatNav.innerHTML = `${ico("chat")}<span>Chat</span>`;
     $("#footer-lang").textContent = "";
     const n = LL.Progress.stampCount(), rk = LL.Game.rank();
     const pct = Math.round(rk.pct * 100);
