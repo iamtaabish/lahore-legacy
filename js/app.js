@@ -84,13 +84,12 @@
 
   /* ---------------- header ---------------- */
   function header() {
-    [["places", "Explore"], ["plan", "Plan"], ["events", "Events"], ["me", null]].forEach(([k, label]) => {
-      const a = $(`#nav-${k}`); if (a) a.innerHTML = `${ico(k === "events" ? "flag" : k)}<span>${label || t(k)}</span>`;
+    [["places", "Explore"], ["plan", "Plan"], ["events", "Events"], ["map", "Map"]].forEach(([k, label]) => {
+      const a = $(`#nav-${k}`); if (a) a.innerHTML = `${ico(k === "events" ? "flag" : k)}<span>${label}</span>`;
     });
-    $("#footer-lang").textContent = "";
     const ft = $("#footer-text"); if (ft) ft.textContent = t("footer");
     const r = route();
-    const navOf = { site: "home", learn: "home", explore: "home", place: "home", placeall: "home", person: "home", personall: "home", visit: "plan" };
+    const navOf = { site: "home", learn: "home", explore: "home", place: "home", placeall: "home", person: "home", personall: "home", visit: "plan", me: "map" };
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("is-active", a.dataset.r === (navOf[r.page] || r.page)));
   }
 
@@ -1151,38 +1150,6 @@
     return () => { m.destroy(); document.body.classList.remove("on-map"); };
   }
 
-  /* ---------------- me: places seen and visited (this browser only) ---------------- */
-  function mePage() {
-    const G = LL.Game, P = LL.Progress;
-    main().innerHTML = `
-      <section class="me wrap">
-        <header class="me__head">
-          <div><p class="eyebrow">${t("meEyebrow")}</p><h1>${t("mapTitle")}</h1><p class="lead">${t("mapLead")}</p></div>
-        </header>
-        <div class="stats">
-          <div><b class="count">${P.seenCount()}</b><small>/${TOTAL()}</small><span>${t("statSeen")}</span></div>
-          <div><b>${P.visitedCount()}</b><span>${t("statVisited")}</span></div>
-          <div><b>${P.stampCount()}</b><span>${t("statStamps")}</span></div>
-        </div>
-        <div class="me__links">
-          <a class="btn btn--gold" href="#/map">${ico("map")} ${t("openMap")}</a>
-          <a class="btn btn--ghost" href="#/quiz">${ico("quiz")} ${t("quizTitle")}</a>
-        </div>
-
-        <h2 class="me__h">${t("areasTitle")}</h2>
-        <div class="areas-prog">${LL.AREAS.map((a) => {
-          const g = G.area(a.id), list = LL.SITES.filter((x) => x.area === a.id);
-          return `<div class="ap">
-            <div class="ap__top"><b>${esc(a.name.en)}</b><span>${g.have}/${g.need}</span></div>
-            <span class="bar"><i style="width:${(g.have / g.need) * 100}%"></i></span>
-            <div class="ap__thumbs">${list.map((x) => `<a href="#/site/${x.id}" class="ap__t is-${G.level(x.id)}" data-ph="${x.id}" title="${esc(x.name.en)}" aria-label="${esc(x.name.en)}"></a>`).join("")}</div>
-          </div>`;
-        }).join("")}</div>
-      </section>`;
-    main().querySelectorAll("[data-ph]").forEach((el) => el.appendChild(media(el.dataset.ph, { width: 330 })));
-    LL.Motion.reveal(main(), ".stats > div, .ap, .me__h");
-  }
-
   /* ---------------- plan: pick your time, then follow the stops ---------------- */
   function planStops(p) {
     if (p.walk) return LL.WALK.map((w) => ({
@@ -1575,13 +1542,12 @@
     main().classList.remove("is-in"); void main().offsetWidth; main().classList.add("is-in");
     if (LL.City.PAGES.includes(r.page)) LL.City.render(r, { ico });
     else if (r.page === "site") cleanup = sitePage(r.param);
-    else if (r.page === "me") mePage();
     else if (r.page === "tour") {
       if (r.param && r.param !== "done") { go(`#/site/${r.param}`); return; }
       cleanup = r.param === "done" ? tourIntro(true) : tourIntro();
     }
     else if (r.page === "plan") cleanup = planPage(r.param);
-    else if (r.page === "map") cleanup = mapPage(r.param);
+    else if (r.page === "map" || r.page === "me") cleanup = mapPage(r.page === "map" ? r.param : undefined);
     else if (r.page === "quiz") cleanup = quizPage();
     else if (r.page === "learn") learnPage(r.param);
     else if (r.page === "myths") mythsPage();

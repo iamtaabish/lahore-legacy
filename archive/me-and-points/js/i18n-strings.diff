@@ -1,0 +1,43 @@
+// ARCHIVED — UI strings (js/i18n.js) used only by points, badges and the Me page.
+// Lines starting with - were removed from the site; + lines are what replaced them.
+
+diff --git a/js/i18n.js b/js/i18n.js
+index 878909c..f722951 100644
+--- a/js/i18n.js
++++ b/js/i18n.js
+@@ -113 +113 @@ LL.I18N = (function () {
+-    videoBy: (n) => `Video: ${n} / Pexels`, seeBadges: "See your badges", nextUp: "Next",
++    videoBy: (n) => `Video: ${n} / Pexels`, nextUp: "Next",
+@@ -117,3 +117,2 @@ LL.I18N = (function () {
+-    beenLead: (a, b) => `Check in to mark it on your map: +${a} points, and +${b} more if your phone confirms you are there.`,
+-    beenLead2: (a, b) => `+${a} pts, +${b} more with GPS`,
+-    beenGps: "Check in here", beenSelf: "I've been here",
++    beenLead: "Tap to mark it as visited on your map.",
++    beenSelf: "I've been here",
+@@ -128,4 +127,3 @@ LL.I18N = (function () {
+-    ptsTo: (n, r) => `${n} points to ${r}`, maxRank: "Top rank reached",
+-    statSeen: "Seen", statStamps: "Stamps", statVisited: "Visited", statBadges: "Badges",
+-    areasTitle: "Area by area", badgesTitle: "Badges", badgeEarned: (d) => `Earned ${d}`,
+-    nextTitle: "Still to discover", pointsTitle: "How points work",
++    statSeen: "Seen", statStamps: "Quizzes passed", statVisited: "Visited",
++    areasTitle: "Area by area",
++    nextTitle: "Still to discover",
+@@ -136 +134 @@ LL.I18N = (function () {
+-    badgeUnlocked: "Badge unlocked", rankUp: "New rank", allAreas: "All",
++    allAreas: "All",
+@@ -147 +144,0 @@ LL.I18N = (function () {
+-    pointsRows: [["Open a place", 10], ["Earn its stamp", 25], ["Visit it in person", 40], ["Verified by location", 15], ["Each quiz point (best score)", 3]],
+
+diff --git a/js/i18n.js b/js/i18n.js
+index f722951..dbd4eae 100644
+--- a/js/i18n.js
++++ b/js/i18n.js
+@@ -94 +94 @@ LL.I18N = (function () {
+-    away: "away", me: "Me", meEyebrow: "Your progress", openMap: "Open the map",
++    away: "away",
+@@ -125,4 +125 @@ LL.I18N = (function () {
+-    mapEyebrow: "Explorer map", mapTitle: "My Lahore",
+-    mapLead: "Everything you have seen, stamped and visited, and what is still waiting for you.",
+-    statSeen: "Seen", statStamps: "Quizzes passed", statVisited: "Visited",
+-    areasTitle: "Area by area",
++    mapEyebrow: "Explorer map",

@@ -30,6 +30,7 @@ js/app.js                router and pages
 js/illustrations.js      placeholder artwork if no photo loads (clearly labelled)
 archive/v2-full/         the previous full version (6 games, passport, etc.) — still runs on its own
 archive/chatbot/         the AI chatbot (widget, /chat page, /api functions), removed Dec 2026 — not deployed; see its README to restore
+archive/me-and-points/   the Me page, points, ranks and badges, removed Dec 2026 — not deployed; see its README to restore
 ```
 
 ## Your own photos (the biggest upgrade you can make)
@@ -115,7 +116,7 @@ What changed:
 - **Home:** search (English or Urdu), three big actions — **Near me**, **Plan a day**, **Virtual tour** — then swipe rows: "Good right now" (changes with the time of day in Lahore), "the big six", and one row per area.
 - **Map** (`#/map`, `#/map/near`, `#/map/<place>`, `#/map/area-<area>`): real street map (OpenStreetMap data, CARTO tiles, no library), your location as a blue dot, pins with names, a bottom sheet listing places nearest first, Directions on every row. Falls back to a simple outline map when offline.
 - **Plan** (`#/plan/<id>`): "How much time do you have?" → 3 big choices (second day under "more"). Each stop has a tick button and **Navigate**. **Start** opens a full-screen, one-stop-at-a-time mode ("I'm here · next stop"). **Whole route in Google Maps** sends every stop at once (walking or driving, chosen from the distances). **Share** sends the plan to WhatsApp or the phone's share sheet.
-- **Me** (`#/me`): rank, points, area progress and badges moved here from the map.
+- **Map** (`#/map`) is the fourth nav tab. The Me page, points, ranks and badges were removed in Dec 2026 (see `archive/me-and-points/`); old `#/me` links open the map.
 - **Place page:** distance from you (once location is on) and a **Share** button.
 - Minimum sizes: buttons 42–48 px, Urdu body text 17 px.
 
