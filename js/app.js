@@ -88,12 +88,6 @@
       const a = $(`#nav-${k}`); if (a) a.innerHTML = `${ico(k === "events" ? "flag" : k)}<span>${label || t(k)}</span>`;
     });
     $("#footer-lang").textContent = "";
-    const n = LL.Progress.stampCount(), rk = LL.Game.rank();
-    const pct = Math.round(rk.pct * 100);
-    const toNextTxt = rk.next ? ` · ${rk.toNext} pts to ${rk.next.en}` : "";
-    $("#progress-pill").innerHTML = `<span class="pill__seal">${ico("crown")}</span><span class="pill__score"><b>${rk.points}</b><small class="pill__pts-label">pts</small></span><span class="pill__rank">${esc(rk.en)}</span><span class="pill__bar" style="--pct:${pct}%"></span>`;
-    $("#progress-pill").title = `${rk.en} · ${rk.points} pts${toNextTxt} · ` + t("progressLine", LL.Progress.seenCount(), n, TOTAL());
-    $("#progress-pill").classList.toggle("pill--near-rank", pct > 80 && !!rk.next);
     const ft = $("#footer-text"); if (ft) ft.textContent = t("footer");
     const r = route();
     const navOf = { site: "home", learn: "home", explore: "home", place: "home", placeall: "home", person: "home", personall: "home", visit: "plan" };
@@ -112,7 +106,7 @@
 
   function home() {
     const P = LL.Progress;
-    const seen = P.seenCount(), stamps = P.stampCount(), rk = LL.Game.rank();
+    const seen = P.seenCount(), stamps = P.stampCount();
     main().innerHTML = `
       <section class="hero hero--home">
         <div class="hero__photo" id="hero-photo"></div>
@@ -522,7 +516,6 @@
           answered++;
           scoreEl.textContent = score;
           remainEl.textContent = `${answered} answered`;
-          if (right) LL.FX && LL.FX.points(btn, 5);
           if (answered === (LL.MYTHS || []).length && score >= 10) setTimeout(() => LL.FX && LL.FX.confetti && LL.FX.confetti(), 300);
         });
       });
@@ -762,8 +755,6 @@
     $("#share-place").addEventListener("click", () => shareText(s.name.en, `${s.name.en} — ${s.line.en}\n${t("directions")}: ${maps(s.name.en + ", Lahore")}`, location.href));
     beenBox(id);
     nearbyBox(id);
-    badgeNudge(id);
-    if (wasNew) setTimeout(() => { const h = document.querySelector(".site__title h1"); if (h) LL.FX.points(h, LL.Game.PTS.seen); }, 700);
     return () => { siteVid && siteVid.stop(); if (sfxAudio) { sfxAudio.pause(); sfxAudio.src = ""; } const rb = $("#readbar"); if (rb) rb.remove(); };
   }
 
@@ -795,67 +786,24 @@
     box.hidden = false;
   }
 
-  /* nudge showing how many more stamps needed for the area badge */
-  function badgeNudge(id) {
-    const s = site(id);
-    if (!s) return;
-    const b = LL.Game.BADGES.find((x) => x.id === `area-${s.area}`);
-    if (!b) return;
-    const [have, need] = b.prog();
-    const left = need - have;
-    if (left <= 0 || have === 0) return; // done or not started at all yet
+  function beenBox(id) {
     const box = $("#been");
     if (!box) return;
-    const nudge = document.createElement("p");
-    nudge.className = "badge-nudge";
-    nudge.innerHTML = `${ico("stamp")} <b>${left}</b> more stamp${left === 1 ? "" : "s"} to earn <b>${esc(b.en)}</b>`;
-    box.appendChild(nudge);
-  }
-
-  async function beenBox(id) {
-    const box = $("#been");
-    if (!box) return;
-    /* Check if geolocation permission is already denied so we can show the right UI */
-    let locDenied = false;
-    if (navigator.permissions) {
-      try {
-        const perm = await navigator.permissions.query({ name: "geolocation" });
-        locDenied = perm.state === "denied";
-        perm.onchange = () => beenBox(id);
-      } catch {}
-    }
-    const st = LL.Game.status(id), G = LL.Game.PTS;
+    const st = LL.Game.status(id);
     if (st.visited) {
       box.className = "been is-done";
       box.innerHTML = `<span class="been__icon">${ico("check")}</span>
-        <div><b>${t(st.gps ? "beenVerified" : "beenDone")}</b><p>${t("beenDate", LL.Progress.state.visited[id].d)}${st.gps ? "" : ` · <button class="linkish" data-a="gps">${t("beenVerify")}</button>`}${st.gps ? "" : ` · <button class="linkish" data-a="undo">${t("undo")}</button>`}</p></div>`;
+        <div><b>${t(st.gps ? "beenVerified" : "beenDone")}</b><p>${t("beenDate", LL.Progress.state.visited[id].d)} · <button class="linkish" data-a="undo">${t("undo")}</button></p></div>`;
     } else {
-      const gpsBtn = locDenied
-        ? `<button class="btn btn--ghost btn--sm been__loc-off" disabled title="${t("locDeniedTip")}">${ico("pin")} ${t("locDeniedBtn")}</button>`
-        : `<button class="btn btn--gold btn--sm" data-a="gps">${ico("pin")} ${t("beenGps")}</button>`;
       box.className = "been";
       box.innerHTML = `<span class="been__icon">${ico("pin")}</span>
-        <div><b>${t("beenQ")}</b><p>${t("beenLead2", G.visited, G.gps)}</p></div>
-        <div class="been__btns">${gpsBtn}<button class="btn btn--ghost btn--sm" data-a="self">${t("beenSelf")}</button></div>`;
+        <div><b>${t("beenQ")}</b><p>${t("beenLead")}</p></div>
+        <div class="been__btns"><button class="btn btn--gold btn--sm" data-a="self">${ico("check")} ${t("beenSelf")}</button></div>`;
     }
-    box.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", async () => {
+    box.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", () => {
       const a = b.dataset.a;
-      if (a === "self") { LL.FX.points(b, G.visited); LL.Progress.visit(id); toast(t("beenDone")); }
+      if (a === "self") { LL.Progress.visit(id); toast(t("beenDone")); }
       if (a === "undo") LL.Progress.unvisit(id);
-      if (a === "gps") {
-        b.disabled = true; b.textContent = t("locating");
-        try {
-          const here = await LL.Game.locate();
-          const d = LL.Game.distance(here, LL.GEO[id]);
-          if (d <= LL.Game.CHECKIN_RADIUS) { LL.FX.points(b, G.visited + G.gps); LL.FX.confetti(); LL.Progress.visit(id, true); toast(t("beenVerified")); }
-          else toast(t("tooFar", d < 10000 ? `${(d / 1000).toFixed(1)} km` : `${Math.round(d / 1000)} km`));
-        } catch (e) {
-          if (e && e.code === 1) toast(t("locPermDenied"));
-          else toast(t("noLocation"));
-          b.disabled = false;
-          b.innerHTML = `${ico("pin")} ${t("beenGps")}`;
-        }
-      }
       beenBox(id);
     }));
   }
@@ -890,7 +838,6 @@
     };
     const finish = () => {
       if (right >= 2) {
-        LL.FX.stamp(s, LL.Game.PTS.stamp);
         LL.Progress.stamp(id);
         box.innerHTML = `<div class="stamp-done is-new"><span class="seal">✓</span><div><h2>${t("stampEarned")}</h2><p>${esc(s.name.en)} · ${right}/3 · ${t("stampsOf", LL.Progress.stampCount(), TOTAL())}</p></div></div>`;
       } else {
@@ -1204,29 +1151,18 @@
     return () => { m.destroy(); document.body.classList.remove("on-map"); };
   }
 
-  /* ---------------- me: progress, rank, badges ---------------- */
+  /* ---------------- me: places seen and visited (this browser only) ---------------- */
   function mePage() {
-    const G = LL.Game, P = LL.Progress, rk = G.rank();
-    const earnedN = G.BADGES.filter((b) => P.state.badges[b.id]).length;
+    const G = LL.Game, P = LL.Progress;
     main().innerHTML = `
       <section class="me wrap">
         <header class="me__head">
           <div><p class="eyebrow">${t("meEyebrow")}</p><h1>${t("mapTitle")}</h1><p class="lead">${t("mapLead")}</p></div>
-          <div class="rank">
-            <span class="rank__icon">${ico("crown")}</span>
-            <div class="rank__body">
-              <small>${rk.points} pts</small>
-              <b>${esc(rk.en)}</b>
-              <span class="bar"><i style="width:${Math.round(rk.pct * 100)}%"></i></span>
-              <small>${rk.next ? t("ptsTo", rk.toNext, esc(rk.next.en)) : t("maxRank")}</small>
-            </div>
-          </div>
         </header>
         <div class="stats">
           <div><b class="count">${P.seenCount()}</b><small>/${TOTAL()}</small><span>${t("statSeen")}</span></div>
-          <div><b>${P.stampCount()}</b><span>${t("statStamps")}</span></div>
           <div><b>${P.visitedCount()}</b><span>${t("statVisited")}</span></div>
-          <div><b>${earnedN}</b><small>/${G.BADGES.length}</small><span>${t("statBadges")}</span></div>
+          <div><b>${P.stampCount()}</b><span>${t("statStamps")}</span></div>
         </div>
         <div class="me__links">
           <a class="btn btn--gold" href="#/map">${ico("map")} ${t("openMap")}</a>
@@ -1242,25 +1178,9 @@
             <div class="ap__thumbs">${list.map((x) => `<a href="#/site/${x.id}" class="ap__t is-${G.level(x.id)}" data-ph="${x.id}" title="${esc(x.name.en)}" aria-label="${esc(x.name.en)}"></a>`).join("")}</div>
           </div>`;
         }).join("")}</div>
-
-        <h2 class="me__h">${t("badgesTitle")} <small>${earnedN}/${G.BADGES.length}</small></h2>
-        <div class="badges">${G.BADGES.map((b) => {
-          const [h, n] = b.prog(), got = P.state.badges[b.id] || (h >= n);
-          return `<div class="badge ${got ? "is-on" : ""}">
-            <span class="badge__icon">${ico(b.icon)}</span>
-            <b>${esc(b.en)}</b>
-            <p>${esc(b.how)}</p>
-            ${got ? `<small class="badge__got">${ico("check")} ${P.state.badges[b.id] ? t("badgeEarned", P.state.badges[b.id]) : ""}</small>` : `<span class="bar"><i style="width:${(h / n) * 100}%"></i></span><small>${h}/${n}</small>`}
-          </div>`;
-        }).join("")}</div>
-
-        <details class="pts"><summary>${t("pointsTitle")}</summary>
-          <table>${t("pointsRows").map(([k, v]) => `<tr><td>${k}</td><td>+${v}</td></tr>`).join("")}</table>
-          <p class="hint">${G.RANKS.map((r) => `${esc(r.en)} ${r.min}+`).join(" · ")}</p>
-        </details>
       </section>`;
     main().querySelectorAll("[data-ph]").forEach((el) => el.appendChild(media(el.dataset.ph, { width: 330 })));
-    LL.Motion.reveal(main(), ".stats > div, .ap, .badge, .me__h");
+    LL.Motion.reveal(main(), ".stats > div, .ap, .me__h");
   }
 
   /* ---------------- plan: pick your time, then follow the stops ---------------- */
@@ -1453,7 +1373,7 @@
 
     function tick(p, stops, i, b) {
       const on = LL.Progress.togglePlanStop(p.id, i);
-      if (on && stops[i].id) { if (!LL.Progress.state.visited[stops[i].id] && b) LL.FX.points(b, LL.Game.PTS.visited); LL.Progress.visit(stops[i].id); }
+      if (on && stops[i].id) { LL.Progress.visit(stops[i].id); }
       const done = LL.Progress.state.planDone[p.id] || [];
       if (on && done.length >= stops.length) { LL.FX.confetti(); toast(t("routeDone")); }
       draw();
@@ -1499,7 +1419,7 @@
         overlay.querySelector("#here").addEventListener("click", (e) => {
           if (!done().includes(i)) {
             LL.Progress.togglePlanStop(p.id, i);
-            if (st.id) { if (!LL.Progress.state.visited[st.id]) LL.FX.points(e.currentTarget, LL.Game.PTS.visited); LL.Progress.visit(st.id); }
+            if (st.id) { LL.Progress.visit(st.id); }
           }
           if (last) { LL.FX.confetti(); toast(t("routeDone")); return setTimeout(close, 900); }
           i++; paint();
@@ -1736,18 +1656,7 @@
       LL.Analytics && LL.Analytics.event("language", { mode: LL.I18N.mode });
     });
     document.addEventListener("ll:lang", render);
-    document.addEventListener("ll:progress", () => {
-      const before = window.__rank;
-      header();
-      const pill = $("#progress-pill");
-      if (pill) { pill.classList.remove("pill--pop"); void pill.offsetWidth; pill.classList.add("pill--pop"); }
-      const now = LL.Game.rank().en;
-      if (before && before !== now) LL.FX.rank(LL.Game.rank(), ico("crown"));
-      LL.Game.check().forEach((b) => (b.id === "first" || b.id === "all" ? toast(`${t("badgeUnlocked")}: ${b.en}`) : LL.FX.badge(b, ico(b.icon))));
-      window.__rank = now;
-    });
-    window.__rank = LL.Game.rank().en;
-    LL.Game.check();
+    document.addEventListener("ll:progress", header);
     window.addEventListener("hashchange", render);
     window.addEventListener("scroll", () => document.body.classList.toggle("is-scrolled", scrollY > 30), { passive: true });
     render();

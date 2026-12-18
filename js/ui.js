@@ -158,6 +158,5 @@ LL.Progress = (function () {
     unvisit(id) { if (s.visited[id] && !s.visited[id].gps) { delete s.visited[id]; save(); } },
     togglePlanStop(plan, i) { const a = (s.planDone[plan] = s.planDone[plan] || []); const k = a.indexOf(i); k < 0 ? a.push(i) : a.splice(k, 1); save(); return k < 0; },
     resetPlan(plan) { s.planDone[plan] = []; save(); },
-    earn(badge) { if (!s.badges[badge]) { s.badges[badge] = today(); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} return true; } return false; },
   };
 })();
