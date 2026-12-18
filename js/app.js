@@ -59,27 +59,20 @@
     sound: '<path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 010 7M19 5a9 9 0 010 14"/>',
   };
   const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
-  /* content block: starts in English (follows global mode) */
+  /* content block: always English. Long paragraphs get a small "اردو" switch
+     that shows the same text in Urdu, in place. Short text stays English only. */
+  const plainLen = (h) => String(h || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().length;
   function cblk(enHtml, urHtml, cls) {
-    if (!urHtml) return cls ? `<div class="${cls}" lang="en">${enHtml}</div>` : enHtml;
-    const startEn = LL.I18N.mode === "en";
-    return `<div class="cblk${cls ? " " + cls : ""}" data-l="${startEn ? "en" : "ur"}">` +
-      `<div class="cblk__ur" lang="ur" dir="rtl"${startEn ? " hidden" : ""}>${urHtml}</div>` +
-      `<div class="cblk__en" lang="en"${startEn ? "" : " hidden"}>${enHtml}</div>` +
-      `<button class="cblk__tog" aria-label="Toggle language">${startEn ? "اردو" : "EN"}</button>` +
+    if (!urHtml || plainLen(enHtml) < 180) return cls ? `<div class="${cls}" lang="en">${enHtml}</div>` : enHtml;
+    return `<div class="cblk${cls ? " " + cls : ""}" data-l="en">` +
+      `<button type="button" class="cblk__tog" aria-label="Read this in Urdu">اردو</button>` +
+      `<div class="cblk__en" lang="en">${enHtml}</div>` +
+      `<div class="cblk__ur" lang="ur" dir="rtl" hidden>${urHtml}</div>` +
       `</div>`;
   }
-  /* paragraph block: always starts in Urdu with an inline EN toggle */
-  function cblkUr(enHtml, urHtml, cls) {
-    if (!urHtml) return cls ? `<div class="${cls}" lang="en">${enHtml}</div>` : enHtml;
-    return `<div class="cblk${cls ? " " + cls : ""}" data-l="ur">` +
-      `<div class="cblk__ur" lang="ur" dir="rtl">${urHtml}</div>` +
-      `<div class="cblk__en" lang="en" hidden>${enHtml}</div>` +
-      `<button class="cblk__tog" aria-label="Toggle language">EN</button>` +
-      `</div>`;
-  }
-  /* always pick Urdu (for quiz) */
-  const pickUr = (obj) => (obj ? (obj.ur != null ? obj.ur : obj.en) : "");
+  const cblkUr = cblk;
+  /* quiz text: English */
+  const pickUr = (obj) => (obj ? (obj.en != null ? obj.en : obj.ur) : "");
   let cleanup = null;
 
   /* ---------------- header ---------------- */
@@ -111,7 +104,7 @@
         <div class="hero__photo" id="hero-photo"></div>
         <div class="hero__media-cap" id="hero-cap"><span id="hero-cap-text"></span><button class="hero__vbtn" id="hero-vbtn" hidden aria-label="Pause video">❚❚</button></div>
         <div class="hero__inner">
-          <p class="eyebrow">Free guide to Lahore<span lang="ur"> · ${esc(LL.BRAND.ur)}</span></p>
+          <p class="eyebrow">Free guide to Lahore</p>
           <h1>Lahore, <em>made easy.</em></h1>
           <p class="hero__lead">What to see, what's on this week, where to eat nearby and a ready day plan, for visitors and Lahoris alike.</p>
           <div class="search" role="search">
@@ -273,7 +266,6 @@
     a.style.animationDelay = `${i * 60}ms`;
     a.appendChild(media(s.id, { width: 500 }));
     a.insertAdjacentHTML("beforeend", `<span class="card__shine" aria-hidden="true"></span>
-      ${LL.Game.level(s.id) !== "new" ? `<span class="card__stamp">${statusChip(s.id)}</span>` : ""}
       <div class="card__body">
         <p class="card__meta"><span>${esc(s.era.en)}</span><span>${t("min")}</span></p>
         <h3>${esc(s.name.en)}</h3>
@@ -282,12 +274,8 @@
     return a;
   }
 
-  function statusChip(id) {
-    const lv = LL.Game.level(id);
-    if (lv === "new") return `<span class="status status--new">${t("stNew")}</span>`;
-    const g = LL.Game.status(id);
-    return `<span class="status status--${lv}">${lv === "visited" ? `${ico("check")} ${t(g.gps ? "stVerified" : "stVisited")}` : lv === "stamp" ? `★ ${t("stamped")}` : `${ico("eye")} ${t("stSeen")}`}</span>`;
-  }
+  /* visited / seen / stamped tags were removed (Dec 2026) */
+  function statusChip() { return ""; }
 
   /* compact row card used in the "every place" list */
   function mini(s) {
@@ -367,7 +355,7 @@
             <h2 class="learn__h2">Key facts</h2>
             ${cblk(
               `<ol class="learn__facts" lang="en">${facts_en.map((f, i) => `<li class="learn__fact rv"><span class="learn__fact-num">${i + 1}</span><p>${fx(f)}</p></li>`).join("")}</ol>`,
-              facts_ur.length ? `<ol class="learn__facts" lang="ur" dir="rtl">${facts_ur.map((f, i) => `<li class="learn__fact rv"><span class="learn__fact-num">${i + 1}</span><p>${fx(f)}</p></li>`).join("")}</ol>` : null
+              null
             )}
           </section>` : ""}
 
@@ -376,7 +364,7 @@
             <h2 class="learn__h2">Hidden facts &amp; lesser-known history</h2>
             ${cblk(
               `<ul class="learn__secrets" lang="en">${s.secrets.en.map((sec, i) => `<li class="learn__secret rv"><span class="learn__fact-num learn__secret-icon">${i + 1}</span><p>${fx(sec)}</p></li>`).join("")}</ul>`,
-              s.secrets.ur && s.secrets.ur.length ? `<ul class="learn__secrets" lang="ur" dir="rtl">${s.secrets.ur.map((sec, i) => `<li class="learn__secret rv"><span class="learn__fact-num learn__secret-icon">${i + 1}</span><p>${fx(sec)}</p></li>`).join("")}</ul>` : null
+              null
             )}
           </section>` : ""}
 
@@ -385,7 +373,7 @@
             <p class="hint">Things worth noticing when you visit.</p>
             ${cblk(
               `<ul class="learn__look" lang="en">${look_en.map(l => `<li class="rv"><span>${fx(l)}</span></li>`).join("")}</ul>`,
-              look_ur.length ? `<ul class="learn__look" lang="ur" dir="rtl">${look_ur.map(l => `<li class="rv"><span>${fx(l)}</span></li>`).join("")}</ul>` : null
+              null
             )}
           </section>` : ""}
 
@@ -676,7 +664,6 @@
 
           <dl class="quick">${(LL.QUICK[id] || []).map(([k, v]) => `<div><dt>${t("quick")[k]}</dt><dd>${fx(v && typeof v === "object" ? v.en : v || "")}</dd></div>`).join("")}</dl>
 
-          <section class="been" id="been"></section>
 
           ${trailCard(id)}
 
@@ -733,7 +720,6 @@
     if (photos[3]) { const m = media(id, { width: 330, start: 3, label: false }); m.classList.add("strip__blur"); strip.lastElementChild.prepend(m); }
 
     $("#share-place").addEventListener("click", () => shareText(s.name.en, `${s.name.en} — ${s.line.en}\n${t("directions")}: ${maps(s.name.en + ", Lahore")}`, location.href));
-    beenBox(id);
     nearbyBox(id);
     return () => { siteVid && siteVid.stop(); if (sfxAudio) { sfxAudio.pause(); sfxAudio.src = ""; } const rb = $("#readbar"); if (rb) rb.remove(); };
   }
@@ -766,36 +752,10 @@
     box.hidden = false;
   }
 
-  function beenBox(id) {
-    const box = $("#been");
-    if (!box) return;
-    const st = LL.Game.status(id);
-    if (st.visited) {
-      box.className = "been is-done";
-      box.innerHTML = `<span class="been__icon">${ico("check")}</span>
-        <div><b>${t(st.gps ? "beenVerified" : "beenDone")}</b><p>${t("beenDate", LL.Progress.state.visited[id].d)} · <button class="linkish" data-a="undo">${t("undo")}</button></p></div>`;
-    } else {
-      box.className = "been";
-      box.innerHTML = `<span class="been__icon">${ico("pin")}</span>
-        <div><b>${t("beenQ")}</b><p>${t("beenLead")}</p></div>
-        <div class="been__btns"><button class="btn btn--gold btn--sm" data-a="self">${ico("check")} ${t("beenSelf")}</button></div>`;
-    }
-    box.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", () => {
-      const a = b.dataset.a;
-      if (a === "self") { LL.Progress.visit(id); toast(t("beenDone")); }
-      if (a === "undo") LL.Progress.unvisit(id);
-      beenBox(id);
-    }));
-  }
-
-  /* 3-question stamp check (2 of 3 correct earns the stamp). */
+  /* 3-question check on each place (2 of 3 correct to pass). */
   function miniQuiz(id) {
     const box = $("#check");
     const s = site(id);
-    if (LL.Progress.state.stamps[id]) {
-      box.innerHTML = `<div class="stamp-done"><span class="seal">✓</span><div><h2>${t("stampEarned")}</h2><p>${t("stampAlready")}</p></div></div>`;
-      return;
-    }
     const qs = shuffle(LL.QUIZ.filter((q) => q.s === id)).slice(0, 3);
     let i = 0, right = 0;
     const draw = () => {
@@ -803,7 +763,7 @@
       const q = qs[i];
       const opts = shuffle(pickUr(q.a).map((a, k) => ({ a, k })));
       box.innerHTML = `<h2>${t("check")}</h2><p class="hint">${t("checkLead")} · ${t("qOf", i + 1, qs.length)}</p>
-        <div lang="ur" dir="rtl"><p class="q">${fx(pickUr(q.q))}</p>
+        <div lang="en"><p class="q">${fx(pickUr(q.q))}</p>
         <div class="answers">${opts.map((o) => `<button class="answer" data-k="${o.k}">${fx(o.a)}</button>`).join("")}</div></div>
         <p class="feedback" aria-live="polite"></p>`;
       box.querySelectorAll(".answer").forEach((b) => b.addEventListener("click", () => {
@@ -811,7 +771,7 @@
         if (ok) right++;
         box.querySelectorAll(".answer").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.c) x.classList.add("is-right"); });
         if (!ok) b.classList.add("is-wrong");
-        box.querySelector(".feedback").innerHTML = ok ? t("correct") : `${t("wrong")}: <span lang="ur" dir="rtl">${fx(pickUr(q.a)[q.c])}</span>`;
+        box.querySelector(".feedback").innerHTML = ok ? t("correct") : `${t("wrong")}: <span>${fx(pickUr(q.a)[q.c])}</span>`;
         i++;
         setTimeout(draw, ok ? 700 : 1600);
       }));
@@ -819,7 +779,7 @@
     const finish = () => {
       if (right >= 2) {
         LL.Progress.stamp(id);
-        box.innerHTML = `<div class="stamp-done is-new"><span class="seal">✓</span><div><h2>${t("stampEarned")}</h2><p>${esc(s.name.en)} · ${right}/3 · ${t("stampsOf", LL.Progress.stampCount(), TOTAL())}</p></div></div>`;
+        box.innerHTML = `<div class="stamp-done is-new"><span class="seal">✓</span><div><h2>${t("stampEarned")}</h2><p>${esc(s.name.en)} · ${right}/3 correct</p></div></div>`;
       } else {
         box.innerHTML = `<h2>${t("check")}</h2><p class="q">${right}/3</p><button class="btn btn--gold" id="retry">${t("tryAgain")}</button>`;
         $("#retry").addEventListener("click", () => miniQuiz(id));
@@ -961,11 +921,11 @@
         <h2>${esc(f.title && f.title.en || "")}</h2>
         ${cblk(
           `<ul class="official__facts" lang="en">${f.facts.map(x => `<li>${fx(x && x.en || "")}</li>`).join("")}</ul>`,
-          f.facts.some(x => x && x.ur) ? `<ul class="official__facts" lang="ur" dir="rtl">${f.facts.map(x => `<li>${fx(x && x.ur || x.en || "")}</li>`).join("")}</ul>` : null
+          null
         )}
         ${f.access ? `<div class="access"><h3>${ico("me")} ${esc(f.access.title && f.access.title.en || "")}</h3>${cblk(
           `<ul lang="en">${f.access.items.map(x => `<li>${fx(x && x.en || "")}</li>`).join("")}</ul>`,
-          f.access.items.some(x => x && x.ur) ? `<ul lang="ur" dir="rtl">${f.access.items.map(x => `<li>${fx(x && x.ur || x.en || "")}</li>`).join("")}</ul>` : null
+          null
         )}</div>` : ""}
       </section>`;
     }
@@ -1049,9 +1009,8 @@
     const m = LL.LahoreMap($("#bigmap"), {
       me: true,
       padBottom: 150,
-      pins: LL.SITES.map((x) => ({ id: x.id, at: LL.GEO[x.id], name: x.name.en, short: x.name.en.replace(/^Tomb of /, "").replace(/ \(.*\)$/, ""), level: G.level(x.id) })),
+      pins: LL.SITES.map((x) => ({ id: x.id, at: LL.GEO[x.id], name: x.name.en, short: x.name.en.replace(/^Tomb of /, "").replace(/ \(.*\)$/, "") })),
       focus: focusId ? [focusId] : areaId ? LL.SITES.filter((x) => x.area === areaId).map((x) => x.id) : null,
-      nextUp: (LL.SITES.find((x) => G.level(x.id) === "new") || {}).id,
       nextLabel: t("nextUp"),
       onOpen: () => setSheet("peek"),
       onMe: () => { if (order === "near") drawList(); },
@@ -1386,7 +1345,7 @@
       const mm = LL.LahoreMap(o.querySelector(".mapoverlay__map"), {
         me: true, noCluster: true,
         route: stops.map((x) => x.at),
-        pins: stops.map((x, i) => (x.at ? { id: x.id || "stop" + i, photo: x.photo, at: x.at, name: x.name.en, num: i + 1, level: done.includes(i) ? "visited" : x.id ? LL.Game.level(x.id) : "seen" } : null)).filter(Boolean),
+        pins: stops.map((x, i) => (x.at ? { id: x.id || "stop" + i, photo: x.photo, at: x.at, name: x.name.en, num: i + 1, level: done.includes(i) ? "visited" : "new" } : null)).filter(Boolean),
         cardHtml: (pin) => `<b class="lmap__name">${esc(pin.name)}</b><div class="lmap__acts"><a class="btn btn--gold btn--sm" href="${maps(pin.name + ", Lahore")}" target="_blank" rel="noopener">${ico("pin")} ${t("navigate")}</a>${site(pin.id) ? `<a class="btn btn--ghost btn--sm" href="#/site/${pin.id}">${t("open")}</a>` : ""}</div>`,
       });
       const close = () => { mm.destroy(); o.remove(); document.body.classList.remove("no-scroll"); };
@@ -1439,7 +1398,7 @@
         const q = qs[i % qs.length];
         const opts = shuffle(pickUr(q.a).map((a, k) => ({ a, k })));
         $("#qbox").innerHTML = `<p class="eyebrow">${esc(site(q.s).name.en)}</p>
-          <div lang="ur" dir="rtl"><p class="q q--big">${fx(pickUr(q.q))}</p>
+          <div lang="en"><p class="q q--big">${fx(pickUr(q.q))}</p>
           <div class="answers">${opts.map((o) => `<button class="answer" data-k="${o.k}">${fx(o.a)}</button>`).join("")}</div></div>
           <p class="feedback" aria-live="polite"></p>`;
         $("#qbox").querySelectorAll(".answer").forEach((b) => b.addEventListener("click", () => {
@@ -1450,7 +1409,7 @@
           $("#sc").textContent = right;
           $("#qbox").querySelectorAll(".answer").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.c) x.classList.add("is-right"); });
           if (!ok) b.classList.add("is-wrong");
-          $("#qbox .feedback").innerHTML = ok ? (streak >= 3 ? `${t("correct")} · ${streak}×` : t("correct")) : `${t("wrong")}: <span lang="ur" dir="rtl">${fx(pickUr(q.a)[q.c])}</span>`;
+          $("#qbox .feedback").innerHTML = ok ? (streak >= 3 ? `${t("correct")} · ${streak}×` : t("correct")) : `${t("wrong")}: <span>${fx(pickUr(q.a)[q.c])}</span>`;
           i++;
           setTimeout(() => left > 0 && draw(), ok ? 450 : 1100);
         }));
@@ -1544,7 +1503,7 @@
 
 
   function boot() {
-    // content-block language toggle (EN ↔ اردو per block)
+    // long paragraphs: small switch between English and Urdu, in place
     document.addEventListener("click", (e) => {
       const tog = e.target.closest(".cblk__tog");
       if (!tog) return;
@@ -1554,7 +1513,8 @@
       cb.dataset.l = toEn ? "en" : "ur";
       cb.querySelector(".cblk__ur").hidden = toEn;
       cb.querySelector(".cblk__en").hidden = !toEn;
-      tog.textContent = toEn ? "اردو" : "EN";
+      tog.textContent = toEn ? "اردو" : "English";
+      tog.setAttribute("aria-label", toEn ? "Read this in Urdu" : "Back to English");
     });
     // language choice (on the Me page)
     document.addEventListener("click", (e) => {

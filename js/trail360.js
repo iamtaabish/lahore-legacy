@@ -67,7 +67,7 @@ LL.Trail360 = (function () {
       const s = stops[cur], prev = stops[cur - 1], next = stops[cur + 1];
       panel.innerHTML = `
         <p class="eyebrow">${t("trailEyebrow", cur + 1, stops.length)}</p>
-        <h1>${esc(s.name.en)}${mix ? `<span lang="ur" class="trail__ur">${esc(s.name.ur)}</span>` : ""}</h1>
+        <h1>${esc(s.name.en)}</h1>
         <p class="trail__note" ${attrs()}>${esc(pick(s.note))}</p>
         ${s.site ? `<p><a class="linkish" href="#/site/${s.site}">${t("trailReadMore")} →</a></p>` : ""}
         <div class="trail__nav">
@@ -79,7 +79,7 @@ LL.Trail360 = (function () {
         <ol class="trail__stops">
           ${stops.map((x, i) => `<li><button data-go="${x.id}" ${i === cur ? 'aria-current="true"' : ""}>
             <img src="${thumb(x.id)}" alt="" loading="lazy" width="64" height="64"><span class="n">${i + 1}</span>
-            <span class="trail__sname">${esc(x.name.en)}${mix ? `<small lang="ur">${esc(x.name.ur)}</small>` : ""}</span></button></li>`).join("")}
+            <span class="trail__sname">${esc(x.name.en)}</span></button></li>`).join("")}
         </ol>`;
       bar.innerHTML = `
         <button class="trail__step" data-go="${prev ? prev.id : ""}" ${prev ? "" : "disabled"} aria-label="${t("prevStop")}">‹</button>

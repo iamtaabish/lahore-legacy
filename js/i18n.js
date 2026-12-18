@@ -1,10 +1,8 @@
 /* =========================================================================
-   LAHORE LEGACY — LANGUAGE MODES
-   "mix" (default): English interface; history and important visitor info
-                    in easy-to-read Urdu.
-   "en":            everything in English.
-   Interface text is always English. Content objects { en, ur } are read
-   with pick(), and Urdu blocks get lang/dir from attrs().
+   LAHORE LEGACY — INTERFACE TEXT
+   The whole site is in English. Content objects { en, ur } are read with
+   pick(), which returns English. Long paragraphs offer the Urdu text behind
+   a small switch (cblk in app.js).
    ========================================================================= */
 
 window.LL = window.LL || {};
@@ -12,8 +10,6 @@ window.LL = window.LL || {};
 LL.I18N = (function () {
   const STR = {
     places: "Places", tour: "Tour", plan: "Plan", quiz: "Quiz", myths: "Myths",
-    toEnglish: "English only", toMix: "اردو + English",
-    toEnglishTitle: "Show everything in English", toMixTitle: "Read history and visitor info in Urdu",
     heroEyebrow: "Lahore Lahore Aye!",
     heroTitle: "Apna Lahore, <em>made easy.</em>",
     inLahoreEyebrow: "Visiting Lahore?",
@@ -52,7 +48,7 @@ LL.I18N = (function () {
     visitNote: "Checked November 2026. Timings and prices change — please confirm before visiting.",
     check: "Earn the stamp",
     checkLead: "Three quick questions.",
-    stampEarned: "Stamp earned",
+    stampEarned: "Well done!",
     stampAlready: "You already have this stamp.",
     tryAgain: "Try again",
     next: "Next place", prev: "Previous",
@@ -93,7 +89,7 @@ LL.I18N = (function () {
     map: "Map",
     away: "away",
     heroLead: (n) => `${n} old places, from the Fort and the walled city to the tombs across the Ravi. See what's close by, plan a few hours, or wander from your phone.`,
-    searchPh: (n) => (mode === "mix" ? `Search ${n} places, try "tomb" or "مسجد"` : `Search ${n} places, try "tomb" or "mosque"`), noResults: "Nothing found. Try another word.",
+    searchPh: (n) => `Search ${n} places, try "tomb" or "mosque"`, noResults: "Nothing found. Try another word.",
     actNear: "Near me", actNearSub: "What's close to you",
     actPlan: "Plan a day", actPlanSub: "2 hours to a full day",
     actTour: "Virtual tour", actTourSub: "From anywhere",
@@ -130,7 +126,6 @@ LL.I18N = (function () {
     routeMap: "The route", stop: (n) => `Stop ${n}`, finish: "Finish", start: "Start",
     allAreas: "All",
     cue: "Explore", glPlaces: "heritage places", glStops: "stops in the 360° walk", glPlans: "ready tour plans", glAreas: "parts of the city",
-    langTitle: "Language", langHint: "Urdu + English shows the stories and visitor info in Urdu. English only shows everything in English.", langMix: "اردو + English", langEn: "English only", langChange: "change",
     fromSource: "Source:", officialTitle: "Official sources",
     trailTitle: "Walk the Royal Trail in 360°", trailShort: "Royal Trail 360°",
     trailLead: "Fifteen 360° stops from Delhi Gate to Wazir Khan's square. Drag to look around, tap the arrows to walk.",
@@ -141,26 +136,23 @@ LL.I18N = (function () {
     trailCredit: "360° photography by the", trailNew: "New",
   };
 
-  let mode = "en";
-  try { const m = localStorage.getItem("lahoreLegacy.mode"); if (m === "mix" || m === "en") mode = m; } catch (e) {}
+  /* The site is English only. Long paragraphs have their own small Urdu
+     switch (see cblk in app.js); there is no site-wide Urdu mode any more. */
+  const mode = "en";
+  try { localStorage.removeItem("lahoreLegacy.mode"); } catch (e) {}
 
   function apply() {
     document.documentElement.lang = "en";
     document.documentElement.dir = "ltr";
-    document.documentElement.classList.toggle("mode-mix", mode === "mix");
+    document.documentElement.classList.remove("mode-mix");
   }
-  function set(m) {
-    mode = m === "en" ? "en" : "mix";
-    try { localStorage.setItem("lahoreLegacy.mode", mode); } catch (e) {}
-    apply();
-    document.dispatchEvent(new CustomEvent("ll:lang"));
-  }
+  function set() { /* English only */ }
   const t = (k, ...args) => { const v = STR[k]; return typeof v === "function" ? v(...args) : v; };
-  /* Content: Urdu in mix mode (when available), English otherwise. */
-  const pick = (obj) => (obj ? (mode === "mix" && obj.ur != null ? obj.ur : obj.en) : "");
+  /* Content: English (Urdu only if a text has no English). */
+  const pick = (obj) => (obj ? (obj.en != null ? obj.en : obj.ur) : "");
   /* Attributes for a content block, so Urdu reads right-to-left in Naskh. */
-  const attrs = () => (mode === "mix" ? 'lang="ur" dir="rtl"' : 'lang="en"');
+  const attrs = () => 'lang="en"';
 
   apply();
-  return { t, pick, attrs, set, get mode() { return mode; }, get lang() { return mode === "mix" ? "ur" : "en"; } };
+  return { t, pick, attrs, set, get mode() { return mode; }, get lang() { return "en"; } };
 })();

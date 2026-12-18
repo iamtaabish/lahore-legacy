@@ -92,14 +92,14 @@ LL.City = (function () {
       <span class="xc__shade" aria-hidden="true"></span>
       <span class="xc__top"><span class="xc__chip">${esc(chip || "")}</span>${free ? `<span class="xc__chip xc__chip--free">Free</span>` : ""}</span>
       <span class="xc__body">
-        <b class="xc__name">${esc(name)}</b>${ur ? `<span class="xc__ur" lang="ur" dir="rtl">${esc(ur)}</span>` : ""}
+        <b class="xc__name">${esc(name)}</b>
         <span class="xc__line">${esc(line || "")}</span>
       </span></a>`;
   }
   function personCard(p) {
     return `<a class="pc" href="#/person/${p.id}">
       <span class="pc__ph" data-xph="${esc(p.photo || "")}">${art(p.name.en)}</span>
-      <span class="pc__body"><small>${esc(p.role)} · ${esc(p.years)}</small><b>${esc(p.name.en)}</b><span lang="ur" dir="rtl">${esc(p.name.ur)}</span></span></a>`;
+      <span class="pc__body"><small>${esc(p.role)} · ${esc(p.years)}</small><b>${esc(p.name.en)}</b></span></a>`;
   }
   function foodCard(f) {
     const near = f.near.map(site).filter(Boolean);
@@ -175,7 +175,7 @@ LL.City = (function () {
   function row(id, cat, cards, more) {
     const c = CATS[cat];
     return `<section class="row xrow" id="${id}">
-      <div class="row__head wrap"><div><h2>${esc(c.en)} <span lang="ur">${esc(c.ur)}</span></h2><p>${esc(c.line)}</p></div>
+      <div class="row__head wrap"><div><h2>${esc(c.en)}</h2><p>${esc(c.line)}</p></div>
       <a class="row__more" href="${more}">See all ${ico("route")}</a></div>
       <div class="row__scroll">${cards}</div></section>`;
   }
@@ -206,7 +206,7 @@ LL.City = (function () {
       </section>
 
       <section class="row xrow" id="h-food">
-        <div class="row__head wrap"><div><h2>${CATS.food.en} <span lang="ur">${CATS.food.ur}</span></h2><p>${CATS.food.line}</p></div>
+        <div class="row__head wrap"><div><h2>${CATS.food.en}</h2><p>${CATS.food.line}</p></div>
         <a class="row__more" href="#/explore/food">See all ${ico("route")}</a></div>
         <div class="row__scroll row__scroll--food">${LL.FOOD.slice(0, 6).map(foodCard).join("")}</div></section>
       ${row("h-modern", "modern", by("modern").slice(0, 6).map((p) => card(p)).join(""), "#/explore/modern")}
@@ -229,7 +229,7 @@ LL.City = (function () {
   function page(head, body) {
     return `<div class="xpage">
       <header class="xhead wrap"><a class="back" href="${head.back || "#/explore"}">← ${esc(head.backLabel || "Explore")}</a>
-        <p class="eyebrow">${esc(head.eyebrow || "")}</p><h1>${esc(head.title)}${head.ur ? ` <span lang="ur" dir="rtl">${esc(head.ur)}</span>` : ""}</h1>
+        <p class="eyebrow">${esc(head.eyebrow || "")}</p><h1>${esc(head.title)}</h1>
         ${head.lead ? `<p class="lead">${esc(head.lead)}</p>` : ""}</header>${body}</div>`;
   }
   function explore(cat) {
@@ -239,7 +239,7 @@ LL.City = (function () {
       main.innerHTML = page({ back: "#/", backLabel: "Home", eyebrow: "Explore Lahore", title: "Every side of the city", lead: LL.BRAND.tagline }, `
         <div class="hub wrap">${Object.entries(CATS).map(([k, c]) => {
           const n = k === "historical" ? LL.SITES.length : k === "events" ? upcoming().length : k === "food" ? LL.FOOD.length : k === "people" ? LL.PEOPLE.length : LL.PLACES.filter((p) => KIND_CAT[p.kind] === k).length;
-          return `<a class="hub__tile" href="${k === "events" ? "#/events" : "#/explore/" + k}"><span class="hub__ico">${ico(c.icon)}</span><b>${esc(c.en)}</b><span lang="ur" dir="rtl">${esc(c.ur)}</span><small>${n} ${k === "events" ? "upcoming" : k === "people" ? "people" : "places"}</small><p>${esc(c.line)}</p></a>`;
+          return `<a class="hub__tile" href="${k === "events" ? "#/events" : "#/explore/" + k}"><span class="hub__ico">${ico(c.icon)}</span><b>${esc(c.en)}</b><small>${n} ${k === "events" ? "upcoming" : k === "people" ? "people" : "places"}</small><p>${esc(c.line)}</p></a>`;
         }).join("")}</div>`);
       return;
     }
@@ -316,7 +316,7 @@ LL.City = (function () {
     $("#main").innerHTML = `<article class="xplace">
       <header class="xplace__hero"><div class="xplace__ph" data-xph="${esc(p.photo || "")}" data-w="1280" data-eager>${art(p.name.en, cat.icon)}</div>
         <div class="xplace__title wrap-narrow"><a class="back" href="#/explore/${KIND_CAT[p.kind]}">← ${esc(cat.en)}</a>
-          <p class="eyebrow">${esc(p.cat)} · ${esc(LL.ZONES[p.zone].en)}</p><h1>${esc(p.name.en)}</h1><p class="xplace__ur" lang="ur" dir="rtl">${esc(p.name.ur)}</p></div></header>
+          <p class="eyebrow">${esc(p.cat)} · ${esc(LL.ZONES[p.zone].en)}</p><h1>${esc(p.name.en)}</h1></div></header>
       <div class="wrap-narrow xplace__body">
         <p class="teaser">${esc(p.about)}</p>
         ${gallery(p.photo, 1, 3, `#/placeall/${p.id}`)}
@@ -373,7 +373,7 @@ LL.City = (function () {
     $("#main").innerHTML = `<article class="xperson wrap-narrow">
       <a class="back" href="#/explore/people">← Lahore Personalities</a>
       <div class="xperson__card"><div class="xperson__ph" data-xph="${esc(p.photo || "")}" data-w="960">${art(p.name.en)}</div>
-        <div><p class="eyebrow">${esc(p.role)} · ${esc(p.years)}</p><h1>${esc(p.name.en)}</h1><p class="xplace__ur" lang="ur" dir="rtl">${esc(p.name.ur)}</p></div></div>
+        <div><p class="eyebrow">${esc(p.role)} · ${esc(p.years)}</p><h1>${esc(p.name.en)}</h1></div></div>
       <p class="teaser">${esc(p.about)}</p>
       ${gallery(p.photo, 1, 3, `#/personall/${p.id}`)}
       <div class="mystery"><span class="mystery__ico">${ico("eye")}</span><div><small>Did you know?</small><p>${esc(p.hint)}</p></div></div>

@@ -1659,8 +1659,10 @@ body.on-map .to-top, body.on-trail .to-top, body.no-scroll .to-top { display: no
 @media (max-width: 640px) { .brand img { height: 36px; } .foot__logo { height: 88px; } }
 @media (max-width: 380px) { .brand img { height: 32px; } }
 
-/* English only: no Urdu anywhere (names, labels, subtitles) */
-html:not(.mode-mix) [lang="ur"] { display: none !important; }
+/* English only: no Urdu anywhere (names, labels, subtitles), except the
+   Urdu version of a long paragraph after its "اردو" switch is tapped */
+html:not(.mode-mix) [lang="ur"]:not(.cblk__ur) { display: none !important; }
+.cblk__ur[hidden] { display: none !important; }
 
 /* language choice on the Me page */
 .langpick { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; flex-wrap: wrap; padding: 1rem 1.2rem; margin-bottom: 1rem; border: 1px solid var(--line-2); border-radius: 4px; background: var(--navy); box-shadow: var(--shadow); }
@@ -2104,35 +2106,17 @@ h1.is-split .w { display: inline-block; animation: wordIn 0.7s var(--ease) backw
 .learn__secret p { margin: 0; font-size: 0.95rem; line-height: 1.65; color: var(--ink); padding-top: 0.4rem; }
 .learn__secret-icon { color: var(--gold); font-family: var(--serif); font-size: 1.5rem; }
 
-/* ===== CONTENT LANGUAGE TOGGLE (cblk) ===== */
+/* ===== LONG PARAGRAPHS: small "اردو" switch (English first) ===== */
 .cblk { position: relative; }
 .cblk__tog {
-  position: absolute;
-  top: 0;
-  right: 0;
-  padding: 0.15rem 0.5rem;
-  font-size: 0.65rem;
-  line-height: 1.6;
-  border: 1px solid rgba(212,154,42,0.45);
-  color: rgba(212,154,42,0.75);
-  background: none;
-  border-radius: 3px;
-  cursor: pointer;
-  letter-spacing: 0.04em;
-  transition: border-color 0.15s, color 0.15s, opacity 0.15s;
-  z-index: 1;
+  display: block; margin: 0 0 0.35rem auto; padding: 0.1rem 0.6rem; min-height: 28px;
+  font: 600 0.9rem/1.4 var(--urdu, serif); color: var(--ink-soft); background: transparent;
+  border: 1px solid var(--line); border-radius: 99px; cursor: pointer; opacity: 0.8;
+  transition: opacity 0.15s, border-color 0.15s, color 0.15s;
 }
-.cblk__tog:hover { border-color: var(--gold); color: var(--gold); }
-/* add a little top-padding so the button doesn't overlap the first line */
-.cblk > .cblk__ur,
-.cblk > .cblk__en { padding-top: 1.6rem; }
-/* inside a p-less context (myth-claim, tour teaser) keep it tighter */
-.myth-claim.cblk > .cblk__ur,
-.myth-claim.cblk > .cblk__en,
-.tour__teaser.cblk > .cblk__ur,
-.tour__teaser.cblk > .cblk__en,
-.tour__fact.cblk > .cblk__ur,
-.tour__fact.cblk > .cblk__en { padding-top: 1.4rem; }
+.cblk[data-l="ur"] .cblk__tog { font-family: var(--sans); font-size: 0.78rem; }
+.cblk__tog:hover, .cblk__tog:focus-visible { opacity: 1; border-color: var(--gold); color: var(--gold); }
+.cblk__ur { line-height: 2; }
 
 /* =========================================================================
    HEAVY RESPONSIVE PASS — every element, every screen (320px and up)
