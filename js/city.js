@@ -104,15 +104,14 @@ LL.City = (function () {
   function foodCard(f) {
     const near = f.near.map(site).filter(Boolean);
     const ph = f.photo || (near[0] && near[0].id);
-    const note = f.phnote || (!f.photo && near[0] ? `Near ${near[0].name.en}` : "");
     return `<div class="fc">
-      <span class="fc__ph" data-xph="${esc(ph || "")}"${f.ps ? ` data-start="${f.ps}"` : ""}>${art(f.name, "cash")}${note ? `<small class="fc__phnote">${esc(note)}</small>` : ""}</span>
-      <b>${esc(f.name)}</b>
-      <span class="fc__where">${ico("pin")} ${esc(f.where)}</span>
-      <p>${esc(f.known)}</p>
+      <span class="fc__ph" data-xph="${esc(ph || "")}"${f.ps ? ` data-start="${f.ps}"` : ""}>${art(f.name, "cash")}<span class="fc__shade" aria-hidden="true"></span>
+        <span class="fc__over"><b>${esc(f.name)}</b><small>${esc(f.where)}</small></span></span>
+      <p class="fc__known">${esc(f.known)}</p>
       <span class="fc__near">Near ${near.map((s) => `<a href="#/site/${s.id}">${esc(s.name.en)}</a>`).join(", ")}</span>
-      <span class="fc__meta"><span>${esc(f.hours)}</span></span>
-      <a class="fc__map" href="${maps(f.name + ", " + f.where + ", Lahore")}" target="_blank" rel="noopener">${ico("pin")} Directions ↗</a>
+      <span class="fc__hours">${ico("clock")} ${esc(f.hours)}</span>
+      <span class="fc__foot"><a class="fc__map" href="${maps(f.name + ", " + f.where + ", Lahore")}" target="_blank" rel="noopener">${ico("pin")} Directions ↗</a>
+        <button type="button" class="fc__add" data-dayadd="${esc(f.id)}">+ My day</button></span>
     </div>`;
   }
 
@@ -194,15 +193,10 @@ LL.City = (function () {
 
       ${row("h-hist", "historical", H.map((s) => card(s)).join(""), "#/explore/historical")}
 
-      <section class="wrap weekend" id="plan-weekend">
-        <div class="weekend__text"><p class="eyebrow">Plan your day</p><h2>Tell us three things. We'll draw the day.</h2>
-          <p>How long you have, what you like and what you want to spend. You get a route with stops, timings and food on the way.</p></div>
-        <form class="weekend__form" id="weekend-form">
-          <label>How long<select name="len"><option value="2h">2 hours</option><option value="4h">4 hours</option><option value="day" selected>A whole day</option><option value="weekend">A weekend</option></select></label>
-          <label>I love<select name="int"><option value="history">History</option><option value="modern">Modern Lahore</option><option value="parks">Parks & outdoors</option><option value="food">Food</option><option value="spiritual">Shrines & spiritual places</option></select></label>
-          <label>Budget<select name="bud"><option value="low">Low — mostly free</option><option value="mid" selected>Medium</option><option value="high">No limit</option></select></label>
-          <button class="btn btn--gold">Plan my visit →</button>
-        </form>
+      <section class="wrap dpband" id="plan-weekend">
+        <div class="dpband__head"><div><p class="eyebrow">Plan your day</p><h2>Pick a day out, then make it yours</h2></div>
+          <a class="row__more" href="#/visit">Build your own ${ico("route")}</a></div>
+        <div class="dpband__grid">${LL.DayPlan.PRESETS.slice(0, 6).map((p) => `<a class="dpb" href="#/visit/preset-${p.id}"><span class="dpb__ph" data-xph="${esc(p.photo)}" data-w="500">${art(p.name)}</span><span class="dpb__shade" aria-hidden="true"></span><span class="dpb__body"><small>${esc(p.len)} · ${p.stops.length} stops</small><b>${esc(p.name)}</b></span></a>`).join("")}</div>
       </section>
 
       <section class="row xrow" id="h-food">
@@ -216,13 +210,6 @@ LL.City = (function () {
   }
   function wireHome(root) {
     photo(root);
-    const f = $("#weekend-form", root);
-    if (f) f.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const d = new FormData(f);
-      sessionStorage.setItem("ll-visit", JSON.stringify({ len: d.get("len"), ints: [d.get("int")], bud: d.get("bud") }));
-      location.hash = "#/visit";
-    });
   }
 
   /* ---------------- explore ---------------- */
@@ -323,7 +310,7 @@ LL.City = (function () {
         <div class="mystery"><span class="mystery__ico">${ico("eye")}</span><div><small>A clue before you go</small><p>${esc(p.hint)}</p></div></div>
         ${info(p)}
         <div class="actions"><a class="btn btn--gold btn--sm" href="${maps(p.q)}" target="_blank" rel="noopener">${ico("pin")} Directions ↗</a>
-          <a class="btn btn--ghost btn--sm" href="#/visit">${ico("plan")} Add to a plan</a></div>
+          <button type="button" class="btn btn--ghost btn--sm" data-dayadd="${esc(p.id)}">${ico("plan")} + Add to my day</button></div>
         ${ev.length ? `<section class="block"><h2>Happening here</h2>${ev.map((e) => eventCard(e)).join("")}</section>` : ""}
         <section class="sealed"><h2>Some things are better seen in person</h2>
           <p>We have kept the full story, ${p.notable ? "the notable names, " : ""}and our visiting tips for the end — or for the day you get there.</p>
@@ -435,142 +422,6 @@ LL.City = (function () {
     if (past) $("#ef-date").disabled = true;
   }
 
-  /* ---------------- plan a visit ---------------- */
-  const LEN = { "2h": { days: 1, min: 120, label: "2 hours" }, "4h": { days: 1, min: 240, label: "4 hours" }, day: { days: 1, min: 480, label: "a whole day" }, weekend: { days: 2, min: 450, label: "a weekend" }, week: { days: 7, min: 420, label: "a week" } };
-  const ZORDER = ["walled", "mall", "gulberg", "south", "east", "north", "out"];
-  const ZNEXT = { walled: ["mall", "north", "east", "gulberg", "south"], mall: ["walled", "gulberg", "south", "east", "north"], gulberg: ["mall", "south", "walled", "east"], south: ["gulberg", "mall", "walled"], east: ["walled", "mall"], north: ["walled", "mall"], out: ["south"] };
-  const SPIRITUAL = ["data-darbar", "iqbal-tomb", "badshahi-mosque", "wazir-khan-mosque", "sunehri-masjid"];
-  function pool(o) {
-    const mins = (s) => { const q = (LL.QUICK[s.id] || []).find(([k]) => k === "time"); const t = q ? q[1].en : ""; const h = /(\d+(?:\.\d+)?)\s*[–-]?\s*\d*\s*hour/.exec(t); return h ? Math.round(+h[1] * 60) : /min/.test(t) ? parseInt(t, 10) || 45 : 45; };
-    const sites = LL.SITES.map((s) => ({ ref: s, id: s.id, zone: siteZone(s), min: Math.min(mins(s), 150), entry: LL.ENTRY_FEES[s.id] ? "paid" : LL.ENTRY_FEES[s.id] === 0 ? "free" : "unknown", fee: LL.ENTRY_FEES[s.id], tags: ["history"].concat(SPIRITUAL.includes(s.id) ? ["spiritual"] : []), famous: ["badshahi-mosque", "lahore-fort", "wazir-khan-mosque", "shalimar-gardens", "minar-e-pakistan", "jahangir-tomb", "data-darbar", "shahi-hammam"].includes(s.id) }));
-    const places = LL.PLACES.map((p) => ({ ref: p, id: p.id, zone: p.zone, min: p.kind === "park" ? 75 : p.cat.includes("Mall") ? 90 : 60, entry: p.entry, fee: LL.ENTRY_FEES[p.id], tags: [p.kind === "modern" ? "modern" : p.kind === "park" ? "parks" : "spiritual"].concat(p.tags), famous: ["alhamra", "liberty", "wagah", "bagh-e-jinnah", "anarkali"].includes(p.id), only: p.id === "gaddafi" || p.id === "expo-centre" }));
-    return sites.concat(places).filter((x) => !x.only).map((x) => {
-      let sc = (x.famous ? 2 : 0) + o.ints.reduce((a, i) => a + (x.tags.includes(i) ? 4 : 0), 0);
-      if (o.ints.includes("food") && x.tags.includes("food")) sc += 2;
-      if (o.group === "family" && x.tags.includes("family")) sc += 2;
-      if (o.group === "family" && x.id === "shah-jamal") sc -= 4;
-      if (o.bud === "low" && x.entry === "paid" && !(x.fee <= 100)) sc -= 6;
-      if (o.bud === "low" && x.entry === "free") sc += 1;
-      if (x.zone === "out" && LEN[o.len].days < 2) sc -= 10;
-      if ((x.zone === "east" || x.zone === "north") && o.len === "2h") sc -= 3;
-      return { ...x, sc };
-    }).filter((x) => x.sc > 0);
-  }
-  function build(o) {
-    const L = LEN[o.len], used = new Set(), days = [];
-    let all = pool(o);
-    for (let d = 0; d < L.days; d++) {
-      const zoneSeq = d === 0 ? [o.start].concat(ZNEXT[o.start] || ZORDER) : ZORDER;
-      const left = all.filter((x) => !used.has(x.id));
-      if (!left.length) break;
-      // the day's anchor zone is the best-scoring zone we haven't covered yet
-      const zScore = {}; left.forEach((x) => { zScore[x.zone] = (zScore[x.zone] || 0) + x.sc; });
-      const anchor = d === 0 ? (zScore[o.start] ? o.start : Object.keys(zScore).sort((a, b) => zScore[b] - zScore[a])[0]) : Object.keys(zScore).sort((a, b) => zScore[b] - zScore[a])[0];
-      const order = [anchor].concat((ZNEXT[anchor] || []).filter((z) => z !== anchor)).filter((z, i, a) => a.indexOf(z) === i);
-      let time = 0, stops = [], zonesUsed = 0;
-      for (const z of order) {
-        if (zonesUsed >= (L.min <= 240 ? 1 : 2)) break;
-        const cand = left.filter((x) => x.zone === z && !used.has(x.id)).sort((a, b) => b.sc - a.sc);
-        if (!cand.length) continue;
-        if (stops.length) time += 25;
-        zonesUsed++;
-        for (const x of cand) {
-          const step = x.min + (stops.length ? 10 : 0);
-          if (time + step > L.min) continue;
-          stops.push(x); used.add(x.id); time += step;
-        }
-        if (time > L.min - 40) break;
-      }
-      void zoneSeq;
-      if (!stops.length) break;
-      // a meal near the stops
-      let food = null;
-      if (L.min >= 240) food = LL.FOOD.find((f) => f.near.some((n) => stops.some((s) => s.id === n))) || null;
-      days.push({ stops, time, food });
-    }
-    return days;
-  }
-  function routeLink(stops, mode) {
-    const q = stops.map((s) => (s.ref.q || s.ref.name.en + ", Lahore"));
-    const dest = q[q.length - 1], way = q.slice(0, -1).slice(0, 8);
-    const tm = mode === "walk" ? "walking" : "driving";
-    return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}${way.length ? `&waypoints=${encodeURIComponent(way.join("|"))}` : ""}&travelmode=${tm}`;
-  }
-  function visitPage() {
-    let saved = {};
-    try { saved = JSON.parse(sessionStorage.getItem("ll-visit") || "{}"); } catch (e) {}
-    const today = new Date().toISOString().slice(0, 10);
-    const o = Object.assign({ from: today, to: "", len: "day", ints: ["history"], start: "walled", bud: "mid", mode: "car", group: "solo" }, saved);
-    const opt = (name, list, cur) => list.map(([v, l]) => `<option value="${v}"${v === cur ? " selected" : ""}>${l}</option>`).join("");
-    const INTS = [["history", "History"], ["modern", "Modern Lahore"], ["parks", "Parks & outdoors"], ["food", "Food"], ["spiritual", "Shrines & spiritual places"], ["shopping", "Shopping"], ["family", "Kids & family fun"]];
-    $("#main").innerHTML = page({ back: "#/", backLabel: "Home", eyebrow: "Plan a visit", title: "Your Lahore, planned", ur: "اپنا دورہ ترتیب دیں", lead: "Pick your dates, time and budget. We build a route that keeps travel short — and leave the surprises for when you get there." }, `
-      <div class="wrap visit">
-        <form class="vform" id="vform">
-          <fieldset><legend>When</legend>
-            <label>From<input type="date" name="from" value="${esc(o.from)}" min="${today}"></label>
-            <label>To <small>(optional)</small><input type="date" name="to" value="${esc(o.to)}" min="${today}"></label>
-            <label>How long<select name="len">${opt("len", [["2h", "2 hours"], ["4h", "4 hours"], ["day", "One whole day"], ["weekend", "A weekend (2 days)"], ["week", "A week"]], o.len)}</select></label></fieldset>
-          <fieldset><legend>What you love</legend><div class="vchips">${INTS.map(([v, l]) => `<label class="vchip"><input type="checkbox" name="ints" value="${v}"${o.ints.includes(v) ? " checked" : ""}><span>${l}</span></label>`).join("")}</div></fieldset>
-          <fieldset><legend>How</legend>
-            <label>Starting area<select name="start">${opt("start", ZORDER.filter((z) => z !== "out").map((z) => [z, LL.ZONES[z].en]), o.start)}</select></label>
-            <label>Budget<select name="bud">${opt("bud", [["low", "Low — mostly free places"], ["mid", "Medium"], ["high", "Comfortable — no limit"]], o.bud)}</select></label>
-            <label>Getting around<select name="mode">${opt("mode", [["walk", "On foot"], ["rickshaw", "Rickshaw / ride-hailing"], ["car", "Car"], ["metro", "Metro bus & Orange Line"]], o.mode)}</select></label>
-            <label>Who's going<select name="group">${opt("group", [["solo", "Just me"], ["couple", "Two of us"], ["family", "Family with kids"], ["friends", "Group of friends"]], o.group)}</select></label></fieldset>
-          <button class="btn btn--gold">Build my plan →</button>
-          <p class="hint">Ready-made routes are <a href="#/plan">here</a>.</p>
-        </form>
-        <div id="vout" class="vout" aria-live="polite"></div>
-      </div>`);
-    const form = $("#vform");
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const d = new FormData(form);
-      const n = { from: d.get("from"), to: d.get("to"), len: d.get("len"), ints: d.getAll("ints"), start: d.get("start"), bud: d.get("bud"), mode: d.get("mode"), group: d.get("group") };
-      if (!n.ints.length) n.ints = ["history"];
-      if (n.to && n.from && n.to > n.from && (n.len === "2h" || n.len === "4h" || n.len === "day")) {
-        const span = Math.round((D(n.to) - D(n.from)) / DAY) + 1;
-        if (span >= 3) n.len = "week"; else if (span === 2) n.len = "weekend";
-      }
-      sessionStorage.setItem("ll-visit", JSON.stringify(n));
-      draw(n);
-      $("#vout").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-    if (saved.len) draw(o);
-  }
-  function draw(o) {
-    const out = $("#vout");
-    const days = build(o);
-    if (!days.length) { out.innerHTML = `<p class="notice">We couldn't fit anything with those choices. Try a longer time or a different budget.</p>`; return; }
-    const start = o.from ? D(o.from) : today0();
-    const feeTotal = days.reduce((a, d) => a + d.stops.reduce((b, s) => b + (s.fee || 0), 0), 0);
-    const unknownFees = days.some((d) => d.stops.some((s) => s.entry === "paid" && s.fee == null || s.entry === "unknown" || s.entry === "varies"));
-    const evs = LL.EVENTS.filter((e) => !isPast(e)).filter((e) => {
-      const end = new Date(start.getTime() + (LEN[o.len].days - 1) * DAY);
-      if (e.daily) return false;
-      if (e.weekly != null) { for (let t = new Date(start); t <= end; t = new Date(t.getTime() + DAY)) if (t.getDay() === e.weekly) return true; return false; }
-      const s = e.start ? D(e.start) : D(e.month + "-01"), en = e.end ? D(e.end) : e.start ? s : new Date(s.getFullYear(), s.getMonth() + 1, 0);
-      return s <= end && en >= start;
-    });
-    out.innerHTML = `
-      <div class="vsum"><h2>Your ${esc(LEN[o.len].label)} in Lahore</h2>
-        <p>${days.reduce((a, d) => a + d.stops.length, 0)} stops · starting ${esc(fmt(start, { weekday: "long", day: "numeric", month: "long" }))} · ${o.mode === "walk" ? "on foot" : o.mode === "metro" ? "by metro" : o.mode === "rickshaw" ? "by rickshaw" : "by car"}</p>
-        <div class="vcost"><div><small>Known entry fees</small><b>Rs ${feeTotal.toLocaleString("en-PK")}</b><span>per local adult${unknownFees ? " · some fees not confirmed" : ""}</span></div>
-          <div><small>Food & transport</small><b>Not included</b><span>${o.bud === "low" ? "Plan built around free places" : o.bud === "high" ? "Includes paid experiences" : "Mix of free and paid places"}</span></div></div>
-        ${o.mode === "walk" && days.some((d) => new Set(d.stops.map((s) => s.zone)).size > 1) ? `<p class="hint">${ico("car")} Some stops are in different parts of the city — take a rickshaw between areas.</p>` : ""}
-        ${o.group === "family" ? `<p class="hint">${ico("me")} With children: shrines get very crowded on Thursday nights, and the Walled City lanes are narrow — keep little ones close.</p>` : ""}
-      </div>
-      ${days.map((d, i) => `<section class="vday">
-        <h3>${days.length > 1 ? `Day ${i + 1} · ${esc(fmt(new Date(start.getTime() + i * DAY), { weekday: "long", day: "numeric", month: "short" }))}` : "Your route"} <small>about ${Math.round(d.time / 30) / 2} hours</small></h3>
-        <ol class="vstops">${d.stops.map((s, j) => `<li><span class="vn">${j + 1}</span><a href="${s.ref.kind ? "#/place/" : "#/site/"}${s.id}"><b>${esc(s.ref.name.en)}</b></a>
-          <small>${esc(LL.ZONES[s.zone].en)} · ~${s.min} min · ${s.fee ? "Rs " + s.fee : s.entry === "free" ? "Free" : esc(ENTRY_LABEL[s.entry] || "Fee not confirmed")}</small></li>`).join("")}
-          ${d.food ? `<li class="vfood"><span class="vn">${ico("cash")}</span><span class="vfood__ph" data-xph="${esc(d.food.photo || d.food.near[0])}"${d.food.ps ? ` data-start="${d.food.ps}"` : ""} data-w="330"></span><b>Eat at ${esc(d.food.name)}</b><small>${esc(d.food.where)} · ${esc(d.food.known)} · <span class="soon">prices coming soon</span></small></li>` : ""}</ol>
-        <a class="btn btn--ghost btn--sm" href="${routeLink(d.stops, o.mode)}" target="_blank" rel="noopener">${ico("route")} Open this route in Google Maps ↗</a>
-      </section>`).join("")}
-      ${evs.length ? `<section class="vday"><h3>On during your visit</h3><div class="elist">${evs.map((e) => eventCard(e, { compact: true })).join("")}</div></section>` : ""}
-      <p class="hint">Times are estimates. Fees as last checked (${esc(LL.BRAND.checked)}) — confirm at the gate.</p>`;
-    photo(out);
-  }
-
   /* ---------------- search across the whole city ---------------- */
   function search(term) {
     const k = String(term || "").toLowerCase().trim();
@@ -590,7 +441,7 @@ LL.City = (function () {
     if (r.page === "person") return personPage(r.param);
     if (r.page === "personall") return personAll(r.param);
     if (r.page === "events") return eventsPage(r.param);
-    if (r.page === "visit") return visitPage();
+    if (r.page === "visit") return LL.DayPlan.page($("#main"), r.param, { ico });
   }
   const PAGES = ["explore", "place", "placeall", "person", "personall", "events", "visit"];
   function title(r) {

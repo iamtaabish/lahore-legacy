@@ -202,7 +202,7 @@ LL.Motion = (function () {
   }, true);
   function transition(update) {
     if (!document.startViewTransition || reduce()) return update();
-    try { document.startViewTransition(update); } catch (e) { update(); }
+    try { const vt = document.startViewTransition(update); [vt.ready, vt.finished, vt.updateCallbackDone].forEach((pr) => pr && pr.catch(() => {})); } catch (e) { update(); }
   }
   /** mark the element that should receive the morph on the new page */
   function morphTo(el, id) {

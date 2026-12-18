@@ -117,7 +117,7 @@
 
       <nav class="tasks wrap" id="explore" aria-label="What do you want to do?">
         <a class="task" href="#/explore/historical"><span class="task__ico">${ico("places")}</span><b>See the sights</b><small>Forts, mosques & tombs</small></a>
-        <a class="task" href="#/visit"><span class="task__ico">${ico("plan")}</span><b>Plan my day</b><small>A route in one tap</small></a>
+        <a class="task" href="#/visit"><span class="task__ico">${ico("plan")}</span><b>Plan my day</b><small>Your stops, timed for you</small></a>
         <a class="task" href="#/events"><span class="task__ico">${ico("flag")}</span><b>What's on</b><small>Events & traditions</small></a>
         <a class="task" href="#/explore/food"><span class="task__ico">${ico("cash")}</span><b>Eat nearby</b><small>Food near the sights</small></a>
       </nav>
@@ -650,6 +650,7 @@
             <h1>${esc(s.name.en)}</h1>
             <div class="site__utils">
               <a class="btn btn--ghost btn--sm" href="#/map/${id}">${ico("map")} ${t("onMap")}</a>
+              <button type="button" class="btn btn--ghost btn--sm" data-dayadd="${id}">${ico("plan")} + Add to my day</button>
               <button class="btn btn--ghost btn--sm" id="share-place">${ico("share")} ${t("sharePlace")}</button>
             </div>
           </div>
