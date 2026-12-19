@@ -214,9 +214,12 @@ Commons, credited on screen and in `assets/cinema/README.md`): Badshahi Mosque,
 the Alamgiri Gate of Lahore Fort and Wazir Khan Mosque. Each photo has a depth map,
 made offline, so a small WebGL shader (`js/cinema/scene.mjs`, loaded by
 `js/cinema.js`) can move the camera through it with a gentle 3D parallax. After
-the last shot the film shrinks into one tile of a moving wall of real photos from
-every part of the guide (history, food, faith, parks, people, events, modern life);
-each tile links to its page. "Skip intro" or scrolling jumps straight to the wall,
+the last shot the film shrinks into one tile of a slowly moving wall of real photos,
+mostly places (history, modern life, parks, food) with a few important shrines,
+people and festivals; each tile links to its page. When a photo leaves the screen
+it comes back later in another column, and the middle column mostly shows the
+best-known places. On phones the opening is taller: the wall stays on screen
+while the title fades as you scroll. "Skip intro" or scrolling jumps straight to the wall,
 and later visits in the same session open on the wall. `node tools/build.mjs`
 bundles the shader into `dist/cinema.<hash>.js` (needs `npm install` in `tools/`
 once). Visitors without WebGL, or who prefer reduced motion, go straight to
