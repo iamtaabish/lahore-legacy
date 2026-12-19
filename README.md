@@ -209,10 +209,15 @@ This switches `index.html` back to the original `js/*.js` and `css/style.css` re
 - Images added via `media()` already use lazy-loading; the hero and visible cards are `eager`, everything else waits.
 
 ### Cinematic opening (home page)
-The home page opens on a 3D night scene of Badshahi Mosque built with Three.js
-(`js/cinema/scene.mjs`, loaded by `js/cinema.js`). It is drawn from simple shapes and
-canvas-made textures, so it downloads no models or images. `node tools/build.mjs`
-bundles it into `dist/cinema.<hash>.js` (needs `npm install` in `tools/` once).
-It loads only after the page has painted, stops drawing when off screen, steps
-down quality on slow devices, shows a real photo when WebGL is missing, and a
-single still frame for visitors who prefer reduced motion.
+The home page opens with a short film made from real photos of Lahore (Wikimedia
+Commons, credited on screen and in `assets/cinema/README.md`): Badshahi Mosque,
+the Alamgiri Gate of Lahore Fort and Wazir Khan Mosque. Each photo has a depth map,
+made offline, so a small WebGL shader (`js/cinema/scene.mjs`, loaded by
+`js/cinema.js`) can move the camera through it with a gentle 3D parallax. After
+the last shot the film shrinks into one tile of a moving wall of real photos from
+every part of the guide (history, food, faith, parks, people, events, modern life);
+each tile links to its page. "Skip intro" or scrolling jumps straight to the wall,
+and later visits in the same session open on the wall. `node tools/build.mjs`
+bundles the shader into `dist/cinema.<hash>.js` (needs `npm install` in `tools/`
+once). Visitors without WebGL, or who prefer reduced motion, go straight to
+the wall. The earlier Three.js scene is kept in `archive/cinema-3d-scene/`.

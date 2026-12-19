@@ -102,27 +102,27 @@
     main().innerHTML = `
       <section class="cine" id="cine" aria-label="Lahore">
         <div class="cine__stage">
-          <div class="cine__sky" aria-hidden="true"></div>
-          <div class="cine__fallback" aria-hidden="true"></div>
-          <canvas class="cine__gl" aria-hidden="true"></canvas>
-          <div class="cine__veil" aria-hidden="true"></div>
+          <div class="cine__wall"></div>
+          <div class="cine__shade" aria-hidden="true"></div>
+          <div class="cine__film" aria-hidden="true"><div class="cine__poster"></div><canvas class="cine__gl"></canvas></div>
           <div class="cine__grain" aria-hidden="true"></div>
           <div class="cine__bar cine__bar--t" aria-hidden="true"></div>
           <div class="cine__bar cine__bar--b" aria-hidden="true"></div>
-          <p class="cine__hud" aria-hidden="true"><span>31.5881° N &nbsp; 74.3100° E</span><span>Lahore · Punjab · Pakistan</span></p>
-          <p class="cine__cap" id="cine-cap" data-text="Badshahi Mosque · Lahore · 1673" aria-hidden="true"></p>
+          <p class="cine__cap" id="cine-cap" aria-hidden="true"></p>
+          <p class="cine__credit" id="cine-credit"></p>
           <div class="cine__title" id="cine-a">
             <p class="cine__eye">A guide to the city of</p>
             <h1 class="cine__h" aria-label="Lahore">${"LAHORE".split("").map((c, i) => `<span style="--i:${i}" aria-hidden="true">${c}</span>`).join("")}</h1>
-            <p class="cine__say"><i>“Jinne Lahore nahi vekhya, o jammya hi nahi.”</i><span>Whoever hasn't seen Lahore hasn't yet been born.</span></p>
+            <div class="cine__lines">
+              <p class="cine__say"><i>“Jinne Lahore nahi vekhya, o jammya hi nahi.”</i><span>Whoever hasn't seen Lahore hasn't yet been born.</span></p>
+              <p class="cine__tag">History, food, faith, parks, people and modern life.<em>All of Lahore, in one place.</em></p>
+            </div>
           </div>
           <div class="cine__cta" id="cine-c">
             <button type="button" class="cbtn cbtn--gold" data-cine-go>Enter the city</button>
             <a class="cbtn" href="#/visit">Plan my day</a>
           </div>
-          <div class="cine__line" id="cine-b" aria-hidden="true"><p>A thousand years of stories.</p><p><em>One city.</em></p></div>
-          <button type="button" class="cine__scroll" data-cine-go aria-label="Scroll down"><span>Scroll</span><i></i></button>
-          <div class="cine__fade" id="cine-fade" aria-hidden="true"></div>
+          <button type="button" class="cine__skip">Skip intro <span aria-hidden="true">›</span></button>
         </div>
       </section>
 

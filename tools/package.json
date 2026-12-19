@@ -10,7 +10,6 @@
     "terser": "^5.30.0"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2",
-    "three": "^0.187.0"
+    "esbuild": "^0.28.2"
   }
 }
