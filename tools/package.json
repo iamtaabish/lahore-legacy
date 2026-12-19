@@ -2,6 +2,15 @@
   "name": "lahore-legacy-build",
   "private": true,
   "description": "Build-time tooling only — bundles js/* into dist/",
-  "scripts": { "build": "node build.mjs", "dev": "node build.mjs --dev" },
-  "dependencies": { "terser": "^5.30.0" }
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --dev"
+  },
+  "dependencies": {
+    "terser": "^5.30.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
 }

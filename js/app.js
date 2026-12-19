@@ -100,35 +100,54 @@
     const P = LL.Progress;
     const seen = P.seenCount(), stamps = P.stampCount();
     main().innerHTML = `
-      <section class="hero hero--home">
-        <div class="hero__photo" id="hero-photo"></div>
-        <div class="hero__media-cap" id="hero-cap"><span id="hero-cap-text"></span><button class="hero__vbtn" id="hero-vbtn" hidden aria-label="Pause video">❚❚</button></div>
-        <div class="hero__inner">
-          <p class="eyebrow">Free guide to Lahore</p>
-          <h1>Lahore, <em>made easy.</em></h1>
-          <p class="hero__lead">What to see, what's on this week, where to eat nearby and a ready day plan, for visitors and Lahoris alike.</p>
-          <div class="search" role="search">
-            <span class="search__icon">${ico("search")}</span>
-            <input id="q" type="search" autocomplete="off" placeholder="Search a place, person or event" aria-label="Search Lahore">
-            <div class="search__results" id="results" hidden></div>
+      <section class="cine" id="cine" aria-label="Lahore">
+        <div class="cine__stage">
+          <div class="cine__sky" aria-hidden="true"></div>
+          <div class="cine__fallback" aria-hidden="true"></div>
+          <canvas class="cine__gl" aria-hidden="true"></canvas>
+          <div class="cine__veil" aria-hidden="true"></div>
+          <div class="cine__grain" aria-hidden="true"></div>
+          <div class="cine__bar cine__bar--t" aria-hidden="true"></div>
+          <div class="cine__bar cine__bar--b" aria-hidden="true"></div>
+          <p class="cine__hud" aria-hidden="true"><span>31.5881° N &nbsp; 74.3100° E</span><span>Lahore · Punjab · Pakistan</span></p>
+          <p class="cine__cap" id="cine-cap" data-text="Badshahi Mosque · Lahore · 1673" aria-hidden="true"></p>
+          <div class="cine__title" id="cine-a">
+            <p class="cine__eye">A guide to the city of</p>
+            <h1 class="cine__h" aria-label="Lahore">${"LAHORE".split("").map((c, i) => `<span style="--i:${i}" aria-hidden="true">${c}</span>`).join("")}</h1>
+            <p class="cine__say"><i>“Jinne Lahore nahi vekhya, o jammya hi nahi.”</i><span>Whoever hasn't seen Lahore hasn't yet been born.</span></p>
           </div>
+          <div class="cine__cta" id="cine-c">
+            <button type="button" class="cbtn cbtn--gold" data-cine-go>Enter the city</button>
+            <a class="cbtn" href="#/visit">Plan my day</a>
+          </div>
+          <div class="cine__line" id="cine-b" aria-hidden="true"><p>A thousand years of stories.</p><p><em>One city.</em></p></div>
+          <button type="button" class="cine__scroll" data-cine-go aria-label="Scroll down"><span>Scroll</span><i></i></button>
+          <div class="cine__fade" id="cine-fade" aria-hidden="true"></div>
         </div>
       </section>
 
-      <nav class="tasks wrap" id="explore" aria-label="What do you want to do?">
-        <a class="task" href="#/explore/historical"><span class="task__ico">${ico("places")}</span><b>See the sights</b><small>Forts, mosques & tombs</small></a>
-        <a class="task" href="#/visit"><span class="task__ico">${ico("plan")}</span><b>Plan my day</b><small>Your stops, timed for you</small></a>
-        <a class="task" href="#/events"><span class="task__ico">${ico("flag")}</span><b>What's on</b><small>Events & traditions</small></a>
-        <a class="task" href="#/explore/food"><span class="task__ico">${ico("cash")}</span><b>Eat nearby</b><small>Food near the sights</small></a>
-      </nav>
-      <nav class="catnav wrap" aria-label="Browse by type">
-        <a href="#/explore/modern">${ico("star")}<span>Modern places</span></a>
-        <a href="#/explore/parks">${ico("leaf")}<span>Parks</span></a>
-        <a href="#/explore/people">${ico("me")}<span>Personalities</span></a>
-        <a href="#/explore/rest">${ico("tomb")}<span>Graveyards & shrines</span></a>
-        <a href="#/trail">${ico("tour")}<span>360° Walled City</span></a>
-        <a href="#/map">${ico("map")}<span>Map</span></a>
-      </nav>
+      <div class="cine-page">
+      <section class="ways wrap" id="paths">
+        <p class="chap">Chapter I</p>
+        <h2 class="ways__h">Where to <em>first?</em></h2>
+        <div class="search" role="search">
+          <span class="search__icon">${ico("search")}</span>
+          <input id="q" type="search" autocomplete="off" placeholder="Search a place, person or event" aria-label="Search Lahore">
+          <div class="search__results" id="results" hidden></div>
+        </div>
+        <nav class="ways__grid" id="explore" aria-label="What do you want to do?">
+          ${[["#/explore/historical", "wazir-khan-mosque", "See the sights", "Forts, mosques & tombs"], ["#/visit", "shalimar-gardens", "Plan my day", "Your stops, timed for you"], ["#/events", "minar-e-pakistan", "What's on", "Events & traditions"], ["#/explore/food", "f-gawalmandi", "Eat nearby", "Food near the sights"]]
+            .map(([h, ph, b, sm], i) => `<a class="way" href="${h}"><span class="way__ph" data-xph="${ph}" data-w="800"></span><span class="way__shade" aria-hidden="true"></span><span class="way__body"><small>0${i + 1}</small><b>${b}</b><span>${sm}</span></span></a>`).join("")}
+        </nav>
+        <nav class="catnav" aria-label="Browse by type">
+          <a href="#/explore/modern">${ico("star")}<span>Modern places</span></a>
+          <a href="#/explore/parks">${ico("leaf")}<span>Parks</span></a>
+          <a href="#/explore/people">${ico("me")}<span>Personalities</span></a>
+          <a href="#/explore/rest">${ico("tomb")}<span>Graveyards & shrines</span></a>
+          <a href="#/trail">${ico("tour")}<span>360° Walled City</span></a>
+          <a href="#/map">${ico("map")}<span>Map</span></a>
+        </nav>
+      </section>
 
       ${LL.City.homeSections()}
 
@@ -138,6 +157,11 @@
           <input id="cert-name" class="input" maxlength="28" placeholder="${t("certName")}" value="${esc(P.state.name)}">
           <button class="btn btn--gold">${t("certCta")}</button></form>
       </div></section>` : ""}
+
+      <section class="interlude" aria-label="A Lahori saying">
+        <p class="interlude__big">Lahore Lahore <em>ae.</em></p>
+        <p class="interlude__small">Lahore is Lahore. There is nowhere else like it.</p>
+      </section>
 
       <section class="discover-outer">
         <div class="wrap"><div class="discover-section rv">
@@ -171,42 +195,22 @@
           ${P.state.quizBest ? `<p class="best">${t("best")}: <b>${P.state.quizBest}</b></p>` : `<p>${t("quizLead")}</p>`}</div>
           <span class="btn btn--gold">${t("quizCta")}</span>
         </a>
-      </section>`;
+      </section>
+      </div>`;
 
-    // Cinema slideshow — all sites cycle every 3 s
-    const heroBox = $("#hero-photo"), vbtn = $("#hero-vbtn");
-    if (vbtn) vbtn.hidden = true;
-    let si = 0;
-    // slides fetch their photo only just before they are shown, not all 30+ at once
-    const heroW = innerWidth > 900 ? 1280 : 960;
-    const hSlides = LL.SITES.map((s, i) => {
-      const div = document.createElement("div");
-      div.className = "slide" + (i === 0 ? " is-on" : "");
-      heroBox.appendChild(div);
-      return { el: div, s, m: null };
-    });
-    const fill = (i) => { const x = hSlides[i % hSlides.length]; if (!x.m) { x.m = media(x.s.id, { width: heroW, eager: i === 0 }); x.el.appendChild(x.m); } return x.m; };
-    fill(0); fill(1);
-    function cinemaGo(n) {
-      hSlides[si].el.classList.remove("is-on");
-      si = ((n % hSlides.length) + hSlides.length) % hSlides.length;
-      hSlides[si].el.classList.add("is-on");
-      fill(si + 1);
-    }
-    const cinemaT = setInterval(() => {
-      if (document.hidden) return;
-      for (let k = 1; k <= 3; k++) {
-        const m = fill(si + k);
-        if (m.classList.contains("is-ready")) { cinemaGo(si + k); return; }
-        if (!m.classList.contains("is-placeholder")) return;
-      }
-    }, 6000);
+    // the cinematic opening (Three.js scene loads on its own after first paint)
+    const cineOff = LL.Cinema.mount($("#cine"));
+    const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+    main().querySelectorAll(".cine-page :is(.week__head, .row__head, .dpband__head) h2").forEach((h, i) => { h.dataset.chap = "Chapter " + ROMAN[Math.min(i + 1, 11)]; });
+    main().querySelectorAll("[data-cine-go]").forEach((b) => b.addEventListener("click", () => {
+      const to = $("#paths"); if (to) scrollTo({ top: to.getBoundingClientRect().top + scrollY - 70, behavior: "smooth" });
+    }));
 
     LL.City.wireHome(main());
     LL.Ease && LL.Ease.rowArrows(main());
     const back = LL.Motion.lastMorph();
     if (back) { const c = main().querySelector(`.tile[href="#/site/${back}"] .media`); if (c) c.style.viewTransitionName = "hero-photo"; }
-    LL.Motion.reveal(main(), ".band, .glance > div, .discover-section, .all-sites__area, .sites-grid .hc");
+    LL.Motion.reveal(main(), ".band, .glance > div, .discover-section, .all-sites__area, .sites-grid .hc, .cine-page > section, .cine-page .way");
 
     // search
     const q = $("#q"), res = $("#results");
@@ -239,7 +243,7 @@
       const cv = await LL.Share.certificate(name);
       LL.Share.deliver(cv, "lahore-explore-certificate.png", t("certTitle"));
     });
-    return () => { clearInterval(cinemaT); };
+    return () => { cineOff(); };
   }
 
   /* tall photo tile used in the swipe rows */

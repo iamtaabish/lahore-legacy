@@ -20,7 +20,7 @@ const SCRIPTS = [
   "js/config/assets.js", "js/config/local-photos.js", "js/config/official-photos.js", "js/config/videos.js", "js/config/keys.js",
   "js/data/sites.js", "js/data/guide.js", "js/data/more.js", "js/data/geo.js", "js/data/trail360.js", "js/data/official.js", "js/data/discover.js", "js/data/city.js",
   "js/i18n.js", "js/ui.js", "js/commons.js", "js/share.js", "js/viewer.js", "js/game.js", "js/lahoremap.js", "js/motion.js", "js/fx.js",
-  "js/trail360.js", "js/ease.js", "js/delight.js", "js/dayplan.js", "js/city.js", "js/app.js",
+  "js/trail360.js", "js/ease.js", "js/delight.js", "js/dayplan.js", "js/city.js", "js/cinema.js", "js/app.js",
 ];
 
 const SCRIPT_START = "<!-- scripts:begin -->";
@@ -52,6 +52,21 @@ async function minifyCss(src) {
 
 const htmlPath = path.join(ROOT, "index.html");
 let html = await fs.readFile(htmlPath, "utf8");
+
+// --- 3D opening scene (Three.js) → its own file, loaded by the home page only ---
+{
+  const esbuild = require("esbuild");
+  try { for (const f of await fs.readdir(path.join(ROOT, "dist"))) if (f.startsWith("cinema.") && f.endsWith(".js")) await fs.unlink(path.join(ROOT, "dist", f)); } catch (e) {}
+  const out = await esbuild.build({
+    entryPoints: [path.join(ROOT, "js/cinema/scene.mjs")], bundle: true, format: "esm", minify: true, write: false,
+    nodePaths: [path.join(ROOT, "tools/node_modules")], target: ["es2020"], legalComments: "none",
+  });
+  const code = out.outputFiles[0].text;
+  const name = `dist/cinema.${hash(code)}.js`;
+  await write(name, code);
+  html = html.replace(/<!-- cinema:begin -->[\s\S]*?<!-- cinema:end -->/, `<!-- cinema:begin --><meta name="ll-cinema" content="${name}" /><!-- cinema:end -->`);
+  console.log(`3D:  js/cinema/scene.mjs → ${name}  (${(code.length / 1024).toFixed(1)} KB)`);
+}
 
 if (dev) {
   // restore the dev script/css lines

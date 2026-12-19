@@ -207,3 +207,12 @@ This switches `index.html` back to the original `js/*.js` and `css/style.css` re
 - `backdrop-filter: blur()` disabled on touch devices — it's ~15-30% of a frame on mid-range Android.
 - `contain: content` on long scroll lists so the browser skips off-screen layout work.
 - Images added via `media()` already use lazy-loading; the hero and visible cards are `eager`, everything else waits.
+
+### Cinematic opening (home page)
+The home page opens on a 3D night scene of Badshahi Mosque built with Three.js
+(`js/cinema/scene.mjs`, loaded by `js/cinema.js`). It is drawn from simple shapes and
+canvas-made textures, so it downloads no models or images. `node tools/build.mjs`
+bundles it into `dist/cinema.<hash>.js` (needs `npm install` in `tools/` once).
+It loads only after the page has painted, stops drawing when off screen, steps
+down quality on slow devices, shows a real photo when WebGL is missing, and a
+single still frame for visitors who prefer reduced motion.
