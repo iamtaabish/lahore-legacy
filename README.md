@@ -216,10 +216,13 @@ made offline, so a small WebGL shader (`js/cinema/scene.mjs`, loaded by
 `js/cinema.js`) can move the camera through it with a gentle 3D parallax. After
 the last shot the film shrinks into one tile of a slowly moving wall of real photos,
 mostly places (history, modern life, parks, food) with a few important shrines,
-people and festivals; each tile links to its page. When a photo leaves the screen
+people and festivals; tiles show only the place name and are not links. Side
+columns move faster than the middle one. When a photo leaves the screen
 it comes back later in another column, and the middle column mostly shows the
-best-known places. On phones the opening is taller: the wall stays on screen
-while the title fades as you scroll. "Skip intro" or scrolling jumps straight to the wall,
+best-known places. The title is just LAHORE and six words (History, Food,
+Shrines, Parks, Bazaars, Events). The opening is taller than the screen (about
+2 screens on laptops, 2.7 on phones): the wall stays on screen and moves a
+little with the scroll while the title fades. "Skip intro" or scrolling jumps straight to the wall,
 and later visits in the same session open on the wall. `node tools/build.mjs`
 bundles the shader into `dist/cinema.<hash>.js` (needs `npm install` in `tools/`
 once). Visitors without WebGL, or who prefer reduced motion, go straight to

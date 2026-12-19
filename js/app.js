@@ -102,21 +102,16 @@
     main().innerHTML = `
       <section class="cine" id="cine" aria-label="Lahore">
         <div class="cine__stage">
-          <div class="cine__wall"></div>
+          <div class="cine__wall" aria-hidden="true"></div>
           <div class="cine__shade" aria-hidden="true"></div>
           <div class="cine__film" aria-hidden="true"><div class="cine__poster"></div><canvas class="cine__gl"></canvas></div>
           <div class="cine__grain" aria-hidden="true"></div>
           <div class="cine__bar cine__bar--t" aria-hidden="true"></div>
           <div class="cine__bar cine__bar--b" aria-hidden="true"></div>
-          <p class="cine__cap" id="cine-cap" aria-hidden="true"></p>
           <p class="cine__credit" id="cine-credit"></p>
           <div class="cine__title" id="cine-a">
-            <p class="cine__eye">A guide to the city of</p>
             <h1 class="cine__h" aria-label="Lahore">${"LAHORE".split("").map((c, i) => `<span style="--i:${i}" aria-hidden="true">${c}</span>`).join("")}</h1>
-            <div class="cine__lines">
-              <p class="cine__say"><i>“Jinne Lahore nahi vekhya, o jammya hi nahi.”</i><span>Whoever hasn't seen Lahore hasn't yet been born.</span></p>
-              <p class="cine__tag">History, food, faith, parks, people and modern life.<em>All of Lahore, in one place.</em></p>
-            </div>
+            <p class="cine__cats">${["History", "Food", "Shrines", "Parks", "Bazaars", "Events"].map((w, i) => `${i === 3 ? '<i class="cine__br"></i>' : ""}<span style="--i:${i}">${w}</span>`).join("")}</p>
           </div>
           <div class="cine__cta" id="cine-c">
             <button type="button" class="cbtn cbtn--gold" data-cine-go>Enter the city</button>

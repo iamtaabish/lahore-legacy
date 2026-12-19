@@ -133,15 +133,14 @@
     function fill(tile, it) {
       if (tile.__it) shown.delete(id(tile.__it));
       tile.__it = it;
-      tile.href = it.href;
       const ph = tile.firstChild;
       ph.innerHTML = "";
       if (it.img) ph.innerHTML = `<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="${it.target ? "eager" : "lazy"}" decoding="async">`;
       else if (LL.UI && LL.UI.media) ph.appendChild(LL.UI.media(it.key, { width: 500, start: it.start || 0 }));
-      tile.lastChild.innerHTML = `<small>${esc(it.tag)}</small><b>${esc(it.name)}</b>`;
+      tile.lastChild.innerHTML = `<b>${esc(it.name)}</b>`;
     }
     function tileEl() {
-      const a = document.createElement("a");
+      const a = document.createElement("div");
       a.className = "wtile";
       a.innerHTML = `<span class="wtile__ph"></span><span class="wtile__body"></span>`;
       return a;
@@ -156,7 +155,7 @@
       track.className = "wcol__track";
       el.appendChild(track);
       wall.appendChild(el);
-      cols.push({ c, el, track, tiles: [], off: 0, step: 0, up: c % 2 === 1, sec: 10.5 + ((c * 37) % 5) * 0.8, count: 0 });
+      cols.push({ c, el, track, tiles: [], off: 0, step: 0, up: c % 2 === 1, sec: Math.max(5.4, 8.8 - 2.2 * Math.abs(c - mid)) + ((c * 37) % 3) * 0.25, count: 0 });
     }
     // enough tiles to cover each column, filled row by row so neighbours differ
     const probe = tileEl(); cols[0].track.appendChild(probe);
@@ -196,30 +195,29 @@
       }));
     }
 
-    let raf = 0, last = 0, running = false, sinceFix = 0;
+    let raf = 0, last = 0, running = false, sinceFix = 0, push = 0;
+    function shift(col, d) {
+      col.off += d;
+      while (col.off <= -col.step) {
+        const t = col.tiles.shift(); col.tiles.push(t);
+        col.track.appendChild(t); col.off += col.step; recycle(col, t);
+      }
+      while (col.off > 0) {
+        const t = col.tiles.pop(); col.tiles.unshift(t);
+        col.track.prepend(t); col.off -= col.step; recycle(col, t);
+      }
+    }
     function frame(now) {
       raf = 0;
       if (!running) return;
       const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
       last = now;
+      const p = push; push = 0;
       for (const col of cols) {
         if (!col.step || !col.tiles.length) continue;
         const v = col.step / col.sec;
-        if (col.up) {
-          col.off -= v * dt;
-          if (col.off <= -col.step) {
-            const t = col.tiles.shift(); col.tiles.push(t);
-            col.track.appendChild(t); col.off += col.step;
-            recycle(col, t);
-          }
-        } else {
-          col.off += v * dt;
-          if (col.off >= 0) {
-            const t = col.tiles.pop(); col.tiles.unshift(t);
-            col.track.prepend(t); col.off -= col.step;
-            recycle(col, t);
-          }
-        }
+        const d = v * dt + Math.min(col.step * 0.5, Math.abs(p) * (col.c === mid ? 0.22 : 0.32));
+        shift(col, col.up ? -d : d);
         col.track.style.transform = `translate3d(0, ${col.off.toFixed(2)}px, 0)`;
       }
       if ((sinceFix += dt) > 1.5) { sinceFix = 0; fixBroken(); }
@@ -229,6 +227,7 @@
       target,
       play() { if (still || running) return; running = true; last = 0; raf = requestAnimationFrame(frame); },
       pause() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; },
+      nudge(dy) { if (running) push += dy; },
       measure,
       columns: n,
     };
@@ -236,22 +235,18 @@
 
   function mount(sec) {
     const stage = $(".cine__stage", sec), wall = $(".cine__wall", sec), film = $(".cine__film", sec), cvs = $(".cine__gl", sec);
-    const cap = $("#cine-cap", sec), credit = $("#cine-credit", sec), skip = $(".cine__skip", sec);
+    const credit = $("#cine-credit", sec), skip = $(".cine__skip", sec);
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const low = matchMedia("(max-width: 760px), (pointer: coarse)").matches || (navigator.hardwareConcurrency || 8) <= 4;
     let seen = false; try { seen = sessionStorage.getItem(SEEN) === "1"; } catch (e) {}
-    let api = null, alive = true, revealed = false, capTimer = 0, revealTimer = 0;
+    let api = null, alive = true, revealed = false, revealTimer = 0;
     let W = makeWall(wall, SHOTS[2].src, still);
     document.body.classList.add("cine-on", "cine-home");
 
-    /* caption + credit for each shot */
+    /* photo credit for each shot (the licence asks for it) */
     function showShot(i) {
-      const s = SHOTS[i]; if (!s || !cap) return;
-      clearInterval(capTimer);
+      const s = SHOTS[i]; if (!s) return;
       if (credit) credit.innerHTML = `Photo: <a href="${commons(s.file)}" target="_blank" rel="noopener">${esc(s.by)}</a> · ${esc(s.lic)}`;
-      if (still) { cap.textContent = s.cap; return; }
-      let k = 0; cap.textContent = "";
-      capTimer = setInterval(() => { if (!alive) return clearInterval(capTimer); cap.textContent = s.cap.slice(0, ++k); if (k >= s.cap.length) clearInterval(capTimer); }, 60);
       if (i === SHOTS.length - 1) { clearTimeout(revealTimer); revealTimer = setTimeout(() => reveal(true), 5600); }
     }
 
@@ -283,7 +278,7 @@
     }
 
     /* header: clear over the hero */
-    let ticking = false;
+    let ticking = false, lastY = scrollY;
     function onScroll() {
       if (ticking) return; ticking = true;
       requestAnimationFrame(() => {
@@ -293,6 +288,8 @@
         // phones: the hero is taller and the wall stays put while the words fade away
         const room = r.height - innerHeight;
         const cp = room > 40 ? Math.min(1, Math.max(0, -r.top / room)) : 0;
+        if (r.bottom > 0) W.nudge(scrollY - lastY);
+        lastY = scrollY;
         sec.style.setProperty("--cp", cp.toFixed(3));
         sec.classList.toggle("cine--away", cp > 0.36);
         if (!revealed && scrollY > 30) reveal(true);
@@ -349,7 +346,7 @@
 
     return () => {
       alive = false;
-      clearInterval(capTimer); clearTimeout(revealTimer); clearTimeout(rsT);
+      clearTimeout(revealTimer); clearTimeout(rsT);
       W.pause();
       removeEventListener("scroll", onScroll);
       removeEventListener("pointermove", onMove);
