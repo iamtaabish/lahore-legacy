@@ -209,21 +209,19 @@ This switches `index.html` back to the original `js/*.js` and `css/style.css` re
 - Images added via `media()` already use lazy-loading; the hero and visible cards are `eager`, everything else waits.
 
 ### Cinematic opening (home page)
-The home page opens with a short film made from real photos of Lahore (Wikimedia
-Commons, credited on screen and in `assets/cinema/README.md`): Badshahi Mosque,
-the Alamgiri Gate of Lahore Fort and Wazir Khan Mosque. Each photo has a depth map,
-made offline, so a small WebGL shader (`js/cinema/scene.mjs`, loaded by
-`js/cinema.js`) can move the camera through it with a gentle 3D parallax. After
-the last shot the film shrinks into one tile of a slowly moving wall of real photos,
-mostly places (history, modern life, parks, food) with a few important shrines,
-people and festivals; tiles show only the place name and are not links. Side
-columns move faster than the middle one. When a photo leaves the screen
-it comes back later in another column, and the middle column mostly shows the
-best-known places. The title is just LAHORE and six words (History, Food,
-Shrines, Parks, Bazaars, Events). The opening is taller than the screen (about
-2 screens on laptops, 2.7 on phones): the wall stays on screen and moves a
-little with the scroll while the title fades. "Skip intro" or scrolling jumps straight to the wall,
-and later visits in the same session open on the wall. `node tools/build.mjs`
-bundles the shader into `dist/cinema.<hash>.js` (needs `npm install` in `tools/`
-once). Visitors without WebGL, or who prefer reduced motion, go straight to
-the wall. The earlier Three.js scene is kept in `archive/cinema-3d-scene/`.
+The home page opens on one real photo of Badshahi Mosque (Wikimedia Commons),
+with nothing written on it. After a moment it shrinks into one tile of a slowly
+moving wall of real photos, mostly places (history, modern life, parks, food)
+with a few important shrines, people and festivals. The side columns start
+moving straight away and faster; the middle column mostly shows the best-known
+places and moves a little slower. Tiles show only the place name and are not
+links. When a photo leaves the screen it comes back later in another column.
+The title is just LAHORE and six words (History, Food, Shrines, Parks, Bazaars,
+Events). The opening is taller than the screen (about 2 screens on laptops,
+2.7 on phones): the wall stays on screen and moves a little with the scroll
+while the title fades. Scrolling, or a second visit in the same session, goes
+straight to the wall; visitors who prefer reduced motion get a still wall.
+All of it is in `js/cinema.js`, with no WebGL. Photo credits are at the bottom
+of the home page and in `assets/cinema/README.md`. Earlier versions are kept in
+`archive/cinema-3d-scene/` (Three.js) and `archive/cinema-depth-film/`
+(depth-parallax film).

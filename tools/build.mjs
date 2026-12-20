@@ -53,20 +53,8 @@ async function minifyCss(src) {
 const htmlPath = path.join(ROOT, "index.html");
 let html = await fs.readFile(htmlPath, "utf8");
 
-// --- 3D opening scene (Three.js) → its own file, loaded by the home page only ---
-{
-  const esbuild = require("esbuild");
-  try { for (const f of await fs.readdir(path.join(ROOT, "dist"))) if (f.startsWith("cinema.") && f.endsWith(".js")) await fs.unlink(path.join(ROOT, "dist", f)); } catch (e) {}
-  const out = await esbuild.build({
-    entryPoints: [path.join(ROOT, "js/cinema/scene.mjs")], bundle: true, format: "esm", minify: true, write: false,
-    nodePaths: [path.join(ROOT, "tools/node_modules")], target: ["es2020"], legalComments: "none",
-  });
-  const code = out.outputFiles[0].text;
-  const name = `dist/cinema.${hash(code)}.js`;
-  await write(name, code);
-  html = html.replace(/<!-- cinema:begin -->[\s\S]*?<!-- cinema:end -->/, `<!-- cinema:begin --><meta name="ll-cinema" content="${name}" /><!-- cinema:end -->`);
-  console.log(`3D:  js/cinema/scene.mjs → ${name}  (${(code.length / 1024).toFixed(1)} KB)`);
-}
+// stale bundles of the old opening film
+try { for (const f of await fs.readdir(path.join(ROOT, "dist"))) if (f.startsWith("cinema.") && f.endsWith(".js")) await fs.unlink(path.join(ROOT, "dist", f)); } catch (e) {}
 
 if (dev) {
   // restore the dev script/css lines

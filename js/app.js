@@ -104,11 +104,10 @@
         <div class="cine__stage">
           <div class="cine__wall" aria-hidden="true"></div>
           <div class="cine__shade" aria-hidden="true"></div>
-          <div class="cine__film" aria-hidden="true"><div class="cine__poster"></div><canvas class="cine__gl"></canvas></div>
+          <div class="cine__film" aria-hidden="true"><div class="cine__poster"></div></div>
           <div class="cine__grain" aria-hidden="true"></div>
           <div class="cine__bar cine__bar--t" aria-hidden="true"></div>
           <div class="cine__bar cine__bar--b" aria-hidden="true"></div>
-          <p class="cine__credit" id="cine-credit"></p>
           <div class="cine__title" id="cine-a">
             <h1 class="cine__h" aria-label="Lahore">${"LAHORE".split("").map((c, i) => `<span style="--i:${i}" aria-hidden="true">${c}</span>`).join("")}</h1>
             <p class="cine__cats">${["History", "Food", "Shrines", "Parks", "Bazaars", "Events"].map((w, i) => `${i === 3 ? '<i class="cine__br"></i>' : ""}<span style="--i:${i}">${w}</span>`).join("")}</p>
@@ -117,7 +116,6 @@
             <button type="button" class="cbtn cbtn--gold" data-cine-go>Enter the city</button>
             <a class="cbtn" href="#/visit">Plan my day</a>
           </div>
-          <button type="button" class="cine__skip">Skip intro <span aria-hidden="true">›</span></button>
         </div>
       </section>
 
@@ -191,9 +189,10 @@
           <span class="btn btn--gold">${t("quizCta")}</span>
         </a>
       </section>
+      <p class="cine-credits wrap">${LL.Cinema.credits()}</p>
       </div>`;
 
-    // the cinematic opening (Three.js scene loads on its own after first paint)
+    // the opening: one real photo of Badshahi Mosque, then the wall of Lahore
     const cineOff = LL.Cinema.mount($("#cine"));
     const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
     main().querySelectorAll(".cine-page :is(.week__head, .row__head, .dpband__head) h2").forEach((h, i) => { h.dataset.chap = "Chapter " + ROMAN[Math.min(i + 1, 11)]; });

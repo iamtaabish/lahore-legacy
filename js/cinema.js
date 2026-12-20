@@ -1,17 +1,15 @@
 /* =========================================================================
-   LAHORE EXPLORE — HOME OPENING: a short film, then the whole city
-   1. Trailer: three real photographs of Lahore, each moving in 3D
-      (depth parallax, js/cinema/scene.mjs), dissolving like a film.
-   2. Reveal: the last shot shrinks into one tile of a wall of real photos
-      of Lahore (mostly places: history, modern life, parks, food; a few
-      shrines, people and festivals). Columns drift slowly; a photo that
-      leaves the screen comes back later in another column. The middle
-      column mostly shows the best of Lahore.
-   Real photos only: the trailer photos are from Wikimedia Commons
-   (credited on screen); the wall uses the same photos as the rest of the
-   site. Skip button, scrolling, or a second visit in the same session go
-   straight to the wall. Reduced motion: still wall, no trailer.
-   No WebGL: straight to the wall.
+   LAHORE EXPLORE — HOME OPENING: one real photo, then the whole city
+   1. A real photograph of Badshahi Mosque (Wikimedia Commons) fills the
+      screen for a moment, slowly settling.
+   2. It shrinks into one tile of a wall of real photos of Lahore (mostly
+      places; a few shrines, people and festivals). The side columns start
+      moving straight away; the middle one, which mostly shows the best of
+      Lahore, joins as soon as the photo has landed. A photo that leaves the
+      screen comes back later in another column.
+   No text on the photos; credits are at the bottom of the home page.
+   Scrolling, or a second visit in the same session, goes straight to the
+   wall. Reduced motion: still wall, no opening shot.
    ========================================================================= */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
@@ -20,34 +18,28 @@
   const C = "assets/cinema/";
   const commons = (f) => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
 
-  /* the trailer: real photographs (Wikimedia Commons) */
-  const SHOTS = [
-    { src: C + "badshahi-blue-hour.webp", depth: C + "badshahi-blue-hour-depth.webp", cap: "Badshahi Mosque · 1673", by: "Muhammad Ashar", file: "Blue Hour Reflection of Badshahi Mosque.jpg", lic: "CC BY-SA 4.0",
-      focus: 0.3, move: { from: [-0.012, -0.002, 0.0, 1.06], to: [0.012, 0.004, 0.18, 1.15] } },
-    { src: C + "fort-alamgiri-sunset.webp", depth: C + "fort-alamgiri-sunset-depth.webp", cap: "Alamgiri Gate, Lahore Fort · 1674", by: "Noor Soban", file: "Lahore Fort At Sunset DSC 0086.jpg", lic: "CC BY-SA 4.0",
-      focus: 0.4, fy: 0.46, move: { from: [0.014, 0.0, 0.04, 1.14], to: [-0.012, 0.004, 0.16, 1.07] } },
-    { src: C + "wazir-khan-dusk.webp", depth: C + "wazir-khan-dusk-depth.webp", cap: "Wazir Khan Mosque · 1641", by: "Kaleem Ullah", file: "The last light of day in the courtyard of Wazir Khan Mosque.jpg", lic: "CC BY-SA 4.0",
-      focus: 0.5, move: { from: [-0.012, 0.004, 0.0, 1.1], to: [0.006, 0.0, 0.14, 1.04] } },
+  /* the opening shot: a real photograph (Wikimedia Commons) */
+  const INTRO = { big: C + "badshahi-front.webp", small: C + "badshahi-front-1280.webp" };
+  const introSrc = () => (innerWidth <= 900 ? INTRO.small : INTRO.big);
+  /* credits for the photos in assets/cinema (shown at the bottom of the home page) */
+  const CREDITS = [
+    ["Badshahi Mosque (Front View).jpg", "Ch Humayun Hanif"],
+    ["Lahore Fort At Sunset DSC 0086.jpg", "Noor Soban"],
+    ["The last light of day in the courtyard of Wazir Khan Mosque.jpg", "Kaleem Ullah"],
+    ["Lovely Evening at Minar-e-Pakistan.jpg", "Waqas Afzal"],
+    ["Lahore sunrise seen from Wazir Khan Mosque.jpg", "Ehtasham Khan"],
   ];
+  function credits() {
+    return "Opening and wall photos: " + CREDITS.map(([f, by]) => `<a href="${commons(f)}" target="_blank" rel="noopener">${esc(by)}</a>`).join(", ") + " · Wikimedia Commons, CC BY-SA 4.0";
+  }
   /* extra real photos for the wall (also Wikimedia Commons) */
   const L = {
-    badshahi: { img: C + "badshahi-blue-hour.webp", name: "Badshahi Mosque", tag: "History", href: "#/site/badshahi-mosque" },
+    badshahi: { img: C + "badshahi-front-1280.webp", name: "Badshahi Mosque", tag: "History", href: "#/site/badshahi-mosque" },
     fort: { img: C + "fort-alamgiri-sunset.webp", name: "Lahore Fort", tag: "History", href: "#/site/lahore-fort" },
     wazir: { img: C + "wazir-khan-dusk.webp", name: "Wazir Khan Mosque", tag: "History", href: "#/site/wazir-khan-mosque" },
     minar: { img: C + "minar-e-pakistan-evening.webp", name: "Minar-e-Pakistan", tag: "Landmark", href: "#/site/minar-e-pakistan" },
     walled: { img: C + "walled-city-sunrise.webp", name: "The Walled City at sunrise", tag: "Old Lahore", href: "#/trail" },
   };
-
-  let mod = null;
-  function canGL() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl")); } catch (e) { return false; } }
-  function load() {
-    if (mod) return mod;
-    const m = $('meta[name="ll-cinema"]');
-    if (!m) return Promise.reject(new Error("no scene"));
-    mod = import(new URL(m.content, location.href).href);
-    mod.catch(() => { mod = null; });
-    return mod;
-  }
 
   /* what goes on the wall: real photos only, mostly places.
      BEST fills the middle column; the rest are shared by the other columns. */
@@ -64,7 +56,7 @@
     const best = ok([
       L.badshahi, site("lahore-fort"), L.minar, person("iqbal"), site("shalimar-gardens", "Gardens"), food("f-haveli"), L.walled,
       site("data-darbar", "Shrines"), L.wazir, site("lahore-museum", "Museum"), L.fort, place("wagah", "Landmark"),
-      food("f-gawalmandi"), site("badshahi-mosque"), site("shahi-hammam"), place("anarkali", "Bazaar"), site("jahangir-tomb"),
+      food("f-gawalmandi"), site("shahi-hammam"), place("anarkali", "Bazaar"), site("jahangir-tomb"),
       site("delhi-gate"), site("chauburji"),
     ]);
     const groups = {
@@ -83,7 +75,7 @@
       left = false;
       for (const g of pattern) { const it = groups[g].shift(); if (it) { rest.push(it); left = true; } }
     }
-    const id = (it) => it.img || it.key;
+    const id = (it) => (it.img && it.img.indexOf("badshahi-front") >= 0 ? "badshahi-front" : it.img || it.key);
     const seen = new Set();
     const uniq = (a) => a.filter((it) => !seen.has(id(it)) && seen.add(id(it)));
     return { best: uniq(best), rest: uniq(rest), id };
@@ -163,10 +155,11 @@
     probe.remove();
     const per = Math.max(4, Math.ceil(wall.clientHeight / Math.max(60, step0)) + 3);
     let target = null;
+    shown.add(id({ img: targetSrc }));   // the opening photo is already on the wall: do not repeat it
     for (let r = 0; r < per; r++) cols.forEach((col) => {
       const t = tileEl();
       if (col.c === mid && r === 1) {
-        const it = { ...L.wazir, img: targetSrc, target: true };
+        const it = { ...L.badshahi, img: targetSrc, target: true };
         shown.add(id(it)); lastCol.set(id(it), col.c);
         fill(t, it); t.dataset.target = ""; target = t;
       } else {
@@ -195,7 +188,7 @@
       }));
     }
 
-    let raf = 0, last = 0, running = false, sinceFix = 0, push = 0;
+    let raf = 0, last = 0, running = false, sinceFix = 0, push = 0, holdMid = false;
     function shift(col, d) {
       col.off += d;
       while (col.off <= -col.step) {
@@ -214,7 +207,7 @@
       last = now;
       const p = push; push = 0;
       for (const col of cols) {
-        if (!col.step || !col.tiles.length) continue;
+        if (!col.step || !col.tiles.length || (holdMid && col.c === mid)) continue;
         const v = col.step / col.sec;
         const d = v * dt + Math.min(col.step * 0.5, Math.abs(p) * (col.c === mid ? 0.22 : 0.32));
         shift(col, col.up ? -d : d);
@@ -228,44 +221,38 @@
       play() { if (still || running) return; running = true; last = 0; raf = requestAnimationFrame(frame); },
       pause() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; },
       nudge(dy) { if (running) push += dy; },
+      hold(on) { holdMid = on; },
       measure,
       columns: n,
     };
   }
 
   function mount(sec) {
-    const stage = $(".cine__stage", sec), wall = $(".cine__wall", sec), film = $(".cine__film", sec), cvs = $(".cine__gl", sec);
-    const credit = $("#cine-credit", sec), skip = $(".cine__skip", sec);
+    const stage = $(".cine__stage", sec), wall = $(".cine__wall", sec), film = $(".cine__film", sec), poster = $(".cine__poster", sec);
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const low = matchMedia("(max-width: 760px), (pointer: coarse)").matches || (navigator.hardwareConcurrency || 8) <= 4;
     let seen = false; try { seen = sessionStorage.getItem(SEEN) === "1"; } catch (e) {}
-    let api = null, alive = true, revealed = false, revealTimer = 0;
-    let W = makeWall(wall, SHOTS[2].src, still);
+    let alive = true, revealed = false, revealTimer = 0, slowTimer = 0;
+    let W = makeWall(wall, introSrc(), still);
     document.body.classList.add("cine-on", "cine-home");
 
-    /* photo credit for each shot (the licence asks for it) */
-    function showShot(i) {
-      const s = SHOTS[i]; if (!s) return;
-      if (credit) credit.innerHTML = `Photo: <a href="${commons(s.file)}" target="_blank" rel="noopener">${esc(s.by)}</a> · ${esc(s.lic)}`;
-      if (i === SHOTS.length - 1) { clearTimeout(revealTimer); revealTimer = setTimeout(() => reveal(true), 5600); }
-    }
-
-    /* the film shrinks into its tile, the wall appears around it, then everything drifts */
+    /* the photo shrinks into its tile; the side columns are already moving */
     function reveal(animate) {
       if (revealed || !alive) return;
       revealed = true;
       clearTimeout(revealTimer);
       try { sessionStorage.setItem(SEEN, "1"); } catch (e) {}
       sec.classList.add("cine--reveal");
+      const target = W.target;
       const done = () => {
         if (!alive) return;
+        W.hold(false);
         sec.classList.add("cine--wall");
         sec.classList.remove("cine--trailer");
         run();
-        if (api) { const a = api; api = null; setTimeout(() => a.dispose(), 600); }
       };
-      const target = W.target;
-      if (!animate || !target || !film.animate || !api) { film.style.opacity = "0"; done(); return; }
+      if (!animate || !target || !film.animate) { film.style.opacity = "0"; done(); return; }
+      W.hold(true);
+      run();
       const S = stage.getBoundingClientRect(), R = target.getBoundingClientRect();
       const s = R.height / S.height;
       const tx = R.left + R.width / 2 - (S.left + S.width / 2), ty = R.top + R.height / 2 - (S.top + S.height / 2);
@@ -273,11 +260,11 @@
       const anim = film.animate([
         { transform: "translate3d(0,0,0) scale(1)", clipPath: "inset(0px 0px 0px 0px round 0px)" },
         { transform: `translate3d(${tx}px, ${ty}px, 0) scale(${s})`, clipPath: `inset(0px ${ix}px 0px ${ix}px round ${rad}px)` },
-      ], { duration: 2300, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" });
-      anim.onfinish = () => { film.style.transition = "opacity .5s ease"; film.style.opacity = "0"; done(); };
+      ], { duration: 1500, easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" });
+      anim.onfinish = () => { film.style.transition = "opacity .35s ease"; film.style.opacity = "0"; done(); };
     }
 
-    /* header: clear over the hero */
+    /* header: clear over the hero; the title fades and the wall moves a little with the scroll */
     let ticking = false, lastY = scrollY;
     function onScroll() {
       if (ticking) return; ticking = true;
@@ -285,7 +272,6 @@
         ticking = false;
         const r = sec.getBoundingClientRect();
         document.body.classList.toggle("cine-on", r.bottom > 90);
-        // phones: the hero is taller and the wall stays put while the words fade away
         const room = r.height - innerHeight;
         const cp = room > 40 ? Math.min(1, Math.max(0, -r.top / room)) : 0;
         if (r.bottom > 0) W.nudge(scrollY - lastY);
@@ -296,68 +282,65 @@
       });
     }
     addEventListener("scroll", onScroll, { passive: true });
-    const onMove = (e) => { if (api) api.setPointer((e.clientX / innerWidth) * 2 - 1, -((e.clientY / innerHeight) * 2 - 1)); };
-    if (!low) addEventListener("pointermove", onMove, { passive: true });
     let rsT = 0, lastW = innerWidth;
     const onResize = () => {
-      if (api) api.resize();
       clearTimeout(rsT);
       rsT = setTimeout(() => {
         if (!alive) return;
         if (Math.abs(innerWidth - lastW) < 2) { W.measure(); return; }   // phone address bar: keep the wall as it is
         lastW = innerWidth;
-        W.pause(); W = makeWall(wall, SHOTS[2].src, still); run();
+        if (!revealed) return;
+        W.pause(); W = makeWall(wall, introSrc(), still); run();
       }, 250);
     };
     addEventListener("resize", onResize);
-    if (skip) skip.addEventListener("click", () => reveal(true));
 
-    /* pause the film or the drifting wall when nobody can see them */
+    /* pause the wall when nobody can see it */
     const run = () => {
       const on = inView && !document.hidden;
       sec.classList.toggle("is-paused", !on);
-      if (api) (on ? api.resume() : api.pause());
-      if (on && sec.classList.contains("cine--wall")) W.play(); else W.pause();
+      if (on && revealed) W.play(); else W.pause();
     };
     let inView = true;
     const io = new IntersectionObserver((es) => { inView = es[0].isIntersecting; run(); }, { threshold: 0 });
     io.observe(stage);
     document.addEventListener("visibilitychange", run);
 
-    if (still || seen || !canGL()) {
+    if (still || seen) {
       sec.classList.add("cine--reveal", "cine--wall");
       revealed = true;
       run();
     } else {
+      // show the photo as soon as it has loaded, hold it for a moment, then open the wall
       sec.classList.add("cine--trailer");
-      const go = () => {
-        if (!alive) return;
-        load().then((m) => (alive ? m.start(cvs, { low, shots: SHOTS, hold: 4.4, first: 5.4, mix: 1.6, loop: false, onShot: showShot }) : null)).then((a) => {
-          if (!a) return;
-          if (!alive || revealed) { a.dispose(); return; }
-          api = a;
-          revealTimer = setTimeout(() => reveal(true), 21000);   // never longer than this, whatever happens
-          requestAnimationFrame(() => sec.classList.add("cine--live"));
-          run();
-        }).catch((e) => { console.warn("Opening film unavailable:", e && e.message); reveal(false); });
+      const src = introSrc();
+      poster.style.backgroundImage = `url("${src}")`;
+      const img = new Image();
+      let started = false;
+      const start = () => {
+        if (started || !alive || revealed) return;
+        started = true;
+        sec.classList.add("cine--live");
+        revealTimer = setTimeout(() => reveal(true), 1700);
       };
-      setTimeout(go, 30);
+      img.onload = start; img.onerror = () => reveal(false);
+      img.src = src;
+      if (img.complete && img.naturalWidth) start();
+      slowTimer = setTimeout(() => { if (!started) reveal(false); }, 6000);   // slow network: go straight to the wall
     }
 
     return () => {
       alive = false;
-      clearTimeout(revealTimer); clearTimeout(rsT);
+      clearTimeout(revealTimer); clearTimeout(slowTimer); clearTimeout(rsT);
       W.pause();
       removeEventListener("scroll", onScroll);
-      removeEventListener("pointermove", onMove);
       removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", run);
       io.disconnect();
       document.body.classList.remove("cine-on", "cine-home");
-      if (api) { api.dispose(); api = null; }
     };
   }
 
   window.LL = window.LL || {};
-  LL.Cinema = { mount, SHOTS };
+  LL.Cinema = { mount, credits };
 })();
