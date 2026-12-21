@@ -2958,15 +2958,14 @@ body.is-scrolled .top { background: rgba(241, 230, 208, 0.98); }
    CINEMATIC OPENING (home)
    One real photo of Badshahi Mosque with letterbox bars, which shrinks
    into a tile of a slowly moving wall of real photos of Lahore (js/cinema.js).
-   Only LAHORE and six words on top. Everything animates transform/opacity
+   Only LAHORE and six words on top, no buttons. Everything animates transform/opacity
    only, and the wall stops moving when it is off screen.
    ========================================================================= */
 .cine { position: relative; height: 190vh; height: 190svh; background: #05060f; }
 .cine__stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; isolation: isolate; }
 .cine--wall .cine__title { opacity: calc(1 - var(--cp, 0) * 2.4); transform: translate3d(0, calc(var(--cp, 0) * -9vh), 0); }
-.cine--wall .cine__cta { opacity: calc(1 - var(--cp, 0) * 2.8); transform: translate3d(0, calc(var(--cp, 0) * 6vh), 0); }
 .cine--wall .cine__shade { opacity: calc(1 - var(--cp, 0) * .75); }
-.cine--away .cine__cta, .cine--away .cine__title { visibility: hidden; }
+.cine--away .cine__title { visibility: hidden; }
 
 /* the wall: real photos of every side of Lahore, drifting column by column */
 .cine__wall { position: absolute; inset: -7% -5%; display: flex; justify-content: center; gap: 14px; opacity: 0; transition: opacity 1.6s ease, transform 4s cubic-bezier(.55,0,.15,1); transform-origin: 50% 45%; }
@@ -3022,15 +3021,7 @@ body.is-scrolled .top { background: rgba(241, 230, 208, 0.98); }
   animation: cineUp 1.4s calc(1.7s + var(--i) * .14s) cubic-bezier(.2,.7,.1,1) both; }
 .cine__br { display: none; }
 .cine__cats span + span::before, .cine__br + span::before { content: ""; width: 5px; height: 5px; margin: 0 1.05em 0 .75em; transform: rotate(45deg); background: #efbd68; box-shadow: 0 0 10px rgba(239,189,104,.8); }
-.cine__cta { position: absolute; z-index: 5; left: 0; right: 0; bottom: calc(9vh + 6vh); display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; padding: 0 20px; transition: bottom 1.4s cubic-bezier(.6,0,.2,1); }
-.cine--reveal .cine__cta { bottom: 9vh; }
-.cine__cta > * { animation: cineUp 1.6s 2.6s cubic-bezier(.2,.7,.1,1) both; }
-.cine__cta > :nth-child(2) { animation-delay: 2.75s; }
-.cbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 1.7rem; border-radius: 99px; border: 1px solid rgba(255,236,205,.34); background: rgba(8,7,14,.5); color: #fff2dc;
   font: 600 .8rem/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; text-decoration: none !important; cursor: pointer; transition: background .35s, border-color .35s, transform .35s var(--ease), box-shadow .35s; }
-.cbtn:hover, .cbtn:focus-visible { border-color: #e9b45a; background: rgba(233,180,90,.14); transform: translateY(-2px); }
-.cbtn--gold { border-color: transparent; background: linear-gradient(180deg, #f3cb7c, #c98a30); color: #1c1107; box-shadow: 0 14px 44px -12px rgba(240,160,60,.75); }
-.cbtn--gold:hover, .cbtn--gold:focus-visible { background: linear-gradient(180deg, #f9d892, #d9993d); border-color: transparent; box-shadow: 0 18px 54px -12px rgba(240,160,60,.9); }
 @keyframes cineUp { from { opacity: 0; transform: translate3d(0, 22px, 0); } to { opacity: 1; transform: none; } }
 @keyframes cineIn { from { opacity: 0; } to { opacity: 1; } }
 
@@ -3102,8 +3093,6 @@ body.cine-on .top .nav a::after { background: #efbd68; }
   .cine__cats span { font-size: .7rem; letter-spacing: .26em; }
   .cine__br { display: block; flex-basis: 100%; height: 0; }
   .cine__br + span::before { display: none; }
-  .cbtn { min-height: 46px; padding: 0 1.3rem; font-size: .72rem; }
-  .cine__cta, .cine--reveal .cine__cta { bottom: calc(70px + 3vh + env(safe-area-inset-bottom)); }
   .cine__wall { gap: 10px; inset: -6% -14%; }
   /* phones: an even longer opening, so the wall has room to breathe */
   .cine { height: 270vh; height: 270svh; }
@@ -3119,7 +3108,7 @@ body.cine-on .top .nav a::after { background: #efbd68; }
 }
 @media (pointer: coarse) { .cine__grain { animation: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .cine__bar, .cine__h span, .cine__cats span, .cine__cta > *, .cine__poster { animation: none !important; }
+  .cine__bar, .cine__h span, .cine__cats span, .cine__poster { animation: none !important; }
   .cine__wall { transition: none; }
   .cine__grain { animation: none; }
 }

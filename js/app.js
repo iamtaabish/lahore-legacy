@@ -112,10 +112,6 @@
             <h1 class="cine__h" aria-label="Lahore">${"LAHORE".split("").map((c, i) => `<span style="--i:${i}" aria-hidden="true">${c}</span>`).join("")}</h1>
             <p class="cine__cats">${["History", "Food", "Shrines", "Parks", "Bazaars", "Events"].map((w, i) => `${i === 3 ? '<i class="cine__br"></i>' : ""}<span style="--i:${i}">${w}</span>`).join("")}</p>
           </div>
-          <div class="cine__cta" id="cine-c">
-            <button type="button" class="cbtn cbtn--gold" data-cine-go>Enter the city</button>
-            <a class="cbtn" href="#/visit">Plan my day</a>
-          </div>
         </div>
       </section>
 
@@ -196,9 +192,6 @@
     const cineOff = LL.Cinema.mount($("#cine"));
     const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
     main().querySelectorAll(".cine-page :is(.week__head, .row__head, .dpband__head) h2").forEach((h, i) => { h.dataset.chap = "Chapter " + ROMAN[Math.min(i + 1, 11)]; });
-    main().querySelectorAll("[data-cine-go]").forEach((b) => b.addEventListener("click", () => {
-      const to = $("#paths"); if (to) scrollTo({ top: to.getBoundingClientRect().top + scrollY - 70, behavior: "smooth" });
-    }));
 
     LL.City.wireHome(main());
     LL.Ease && LL.Ease.rowArrows(main());
